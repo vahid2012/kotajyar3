@@ -1,0 +1,20 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Button from '@/components/Button.astro';
+
+const title = 'صفحه پیدا نشد';
+const description = 'صفحه مورد نظر در کوتاژیار یافت نشد.';
+---
+<Layout title={title} description={description} pathname="/404" noindex>
+  <section class="container-site flex flex-col items-center justify-center py-24 text-center md:py-32">
+    <p class="text-7xl font-bold text-gradient-gold md:text-8xl">۴۰۴</p>
+    <h1 class="mt-6 text-2xl font-bold text-navy-900 md:text-3xl">صفحه مورد نظر پیدا نشد</h1>
+    <p class="mx-auto mt-4 max-w-md leading-8 text-muted-foreground">
+      نشانی وارد شده وجود ندارد یا جابه‌جا شده است. از دکمه‌های زیر استفاده کنید یا به صفحه اصلی بازگردید.
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <Button href="/" variant="primary">بازگشت به صفحه اصلی</Button>
+      <Button href="/contact" variant="outline">تماس با ما</Button>
+    </div>
+  </section>
+</Layout>

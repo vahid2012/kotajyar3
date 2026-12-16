@@ -1,0 +1,58 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ListingsBrowser from '@/components/listings/ListingsBrowser';
+import { supabase, supabaseConfigured } from '@/lib/supabase';
+import type { PublicListing } from '@/lib/listings';
+
+const title = 'درخواست‌های منتشرشده';
+const description =
+  'فهرست درخواست‌های تجاری منتشرشده در کوتاژیار؛ مشاهده فرصت‌های هماهنگی کوتاژ صادراتی و وارداتی پس از تأیید و انتشار رسمی.';
+
+// The snapshot below is baked at build time for crawlable HTML; ListingsBrowser
+// refreshes it from the database on mount so newly published listings appear
+// without waiting for a rebuild.
+let initialListings: PublicListing[] | null = null;
+let loadError = false;
+
+if (supabaseConfigured) {
+  const { data, error } = await supabase
+    .from('public_listings')
+    .select('*')
+    .eq('status', 'active')
+    .order('published_at', { ascending: false })
+    .range(0, 199);
+  if (error) loadError = true;
+  else initialListings = data ?? [];
+}
+---
+<Layout title={title} description={description} pathname="/requests">
+  <PageHero
+    eyebrow="بازار هماهنگی"
+    title={title}
+    description="درخواست‌های تأییدشده‌ای که صاحبان آن‌ها با انتشار موافقت کرده‌اند، در این صفحه نمایش داده می‌شود."
+    breadcrumb={[{ label: 'درخواست‌های منتشرشده' }]}
+  />
+
+  <section class="container-site section-pad">
+    <div class="mx-auto max-w-6xl">
+      {initialListings === null ? (
+        <div class="mx-auto max-w-2xl rounded-3xl border-2 border-dashed border-navy-200 bg-white p-10 text-center md:p-16">
+          <h2 class="text-xl font-bold text-navy-900 md:text-2xl">
+            {loadError ? 'خطا در بارگذاری فهرست' : 'اتصال به سامانه پیکربندی نشده است'}
+          </h2>
+          <p class="mx-auto mt-3 max-w-md leading-8 text-muted-foreground">
+            در حال حاضر امکان نمایش درخواست‌های منتشرشده وجود ندارد. لطفاً بعداً دوباره مراجعه کنید.
+          </p>
+        </div>
+      ) : (
+        <ListingsBrowser client:load listings={initialListings} />
+      )}
+    </div>
+
+    <div class="mx-auto mt-10 max-w-2xl rounded-2xl bg-navy-50 p-6 text-center text-sm leading-7 text-navy-800/80">
+      نکته: تنها درخواست‌هایی منتشر می‌شوند که مالک آن‌ها با نمایش عمومی موافقت کرده باشد.
+      اطلاعات تماس متقاضیان بدون اجازه آن‌ها منتشر نمی‌شود.
+    </div>
+  </section>
+</Layout>

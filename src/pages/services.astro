@@ -1,0 +1,131 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { CheckCircle2, HelpCircle } from 'lucide-react';
+
+const title = 'خدمات و تعرفه‌ها';
+const feesHref = '/fees';
+const description =
+  'خدمات کوتاژیار شامل ثبت و بررسی اولیه درخواست‌های کوتاژ صادراتی و وارداتی و منبع‌یابی محصولات؛ به‌همراه توضیح شفاف تعرفه‌ها.';
+---
+<Layout title={title} description={description} pathname="/services">
+  <PageHero
+    eyebrow="شفافیت در تعرفه"
+    title="خدمات و تعرفه‌های کوتاژیار"
+    description="فهرست خدمات، محدوده هر خدمت و شیوه تعیین تعرفه — بدون هزینه پنهان و بدون وعده مبهم."
+    breadcrumb={[{ label: 'خدمات و تعرفه‌ها' }]}
+  />
+
+  <section class="container-site section-pad">
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="flex flex-col rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <span class="inline-flex w-fit rounded-full bg-emerald-50 px-4 py-1 text-xs font-bold text-emerald-700">رایگان — ۰ دلار</span>
+        <h2 class="mt-4 text-xl font-bold text-navy-900">ثبت درخواست کوتاژ</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> ثبت درخواست صادراتی یا وارداتی از طریق فرم سامانه</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> بررسی اولیه completeness و امکان‌سنجی اطلاعات</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> تماس هماهنگی برای تکمیل جزئیات</li>
+        </ul>
+        <p class="mt-6 border-t border-navy-100 pt-5 text-sm font-bold text-emerald-700">هزینه: رایگان — ۰ دلار</p>
+      </div>
+
+      <div class="flex flex-col rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <span class="inline-flex w-fit rounded-full bg-gold-500/15 px-4 py-1 text-xs font-bold text-gold-700">کارمزد ثابت — ۵۰ دلار</span>
+        <h2 class="mt-4 text-xl font-bold text-navy-900">بررسی، هماهنگی و تطبیق درخواست</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> هم‌راستا کردن انتظارات طرفین</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> تسهیل گفت‌وگوهای اولیه میان متقاضی و طرف مقابل</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> پیگیری وضعیت درخواست تا مرحله مذاکره</li>
+        </ul>
+        <p class="mt-6 border-t border-navy-100 pt-5 text-sm font-bold text-navy-800">هزینه: ۵۰ دلار (فقط برای بررسی، هماهنگی و تطبیق)</p>
+      </div>
+
+      <div class="flex flex-col rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <span class="inline-flex w-fit rounded-full bg-gold-500/15 px-4 py-1 text-xs font-bold text-gold-700">خدمت تخصصی</span>
+        <h2 class="mt-4 text-xl font-bold text-navy-900">منبع‌یابی صادراتی</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> شناسایی بازار هدف و تقاضای واقعی برای کالای شما</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> شناسایی خریداران و تأمین‌کنندگان خارجی معتبر</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> گزارش مکتوب گزینه‌های شناسایی‌شده</li>
+        </ul>
+        <p class="mt-6 border-t border-navy-100 pt-5 text-sm font-bold text-navy-800">تعرفه: پس از بررسی درخواست و بر اساس دامنه کار اعلام می‌شود</p>
+      </div>
+
+      <div class="flex flex-col rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <span class="inline-flex w-fit rounded-full bg-gold-500/15 px-4 py-1 text-xs font-bold text-gold-700">خدمت تخصصی</span>
+        <h2 class="mt-4 text-xl font-bold text-navy-900">منبع‌یابی وارداتی</h2>
+        <ul class="mt-5 space-y-3 text-sm leading-7 text-muted-foreground">
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> شناسایی تولیدکنندگان و برندهای معتبر در کشور مبدأ</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> جمع‌آوری مشخصات فنی و شرایط تأمین کالا</li>
+          <li class="flex gap-2"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" /> هماهنگی ارتباط تجاری با گزینه‌های منتخب</li>
+        </ul>
+        <p class="mt-6 border-t border-navy-100 pt-5 text-sm font-bold text-navy-800">تعرفه: پس از بررسی درخواست و بر اساس دامنه کار اعلام می‌شود</p>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-3xl rounded-2xl bg-navy-50 p-6 text-sm leading-8 text-navy-800/85">
+      <strong class="font-bold">شیوه تعیین تعرفه:</strong>
+      ثبت درخواست کاملاً رایگان است (۰ دلار). کارمزد ۵۰ دلاری فقط برای بررسی، هماهنگی و تطبیق درخواست است؛
+      و پس از تکمیل موفق و بستن پروژه، کارمزد ۰٫۵ درصدی بر اساس مبلغ کوتاژ به‌صورت جداگانه از هر طرف دریافت می‌شود.
+      جزئیات کامل در صفحه <a href={feesHref} class="mx-1 font-bold text-navy-800 underline underline-offset-4">تعرفه خدمات و کارمزدها</a>.
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-site section-pad">
+      <SectionHeading
+        eyebrow="پرسش‌های پرتکرار"
+        title="سؤالات متداول درباره خدمات"
+      />
+      <div class="mx-auto mt-10 max-w-3xl space-y-4">
+        {[
+          {
+            q: 'آیا ثبت درخواست هزینه‌ای دارد؟',
+            a: 'خیر. ثبت درخواست کوتاژ صادراتی یا وارداتی کاملاً رایگان است (۰ دلار). کارمزد ۵۰ دلاری فقط برای بررسی، هماهنگی و تطبیق درخواست است و کارمزد ۰٫۵ درصدی فقط پس از تکمیل و بستن پروژه، جداگانه از هر طرف دریافت می‌شود.',
+          },
+          {
+            q: 'کارمزد ۵۰ دلاری شامل چه خدماتی است؟',
+            a: 'فقط بررسی، هماهنگی و تطبیق درخواست. این مبلغ ربطی به ثبت درخواست ندارد که رایگان است.',
+          },
+          {
+            q: 'کارمزد ۰٫۵ درصدی چگونه محاسبه می‌شود؟',
+            a: 'پس از تکمیل موفق و بستن پروژه، بر اساس مبلغ کوتاژ محاسبه و به‌صورت جداگانه از هر طرف دریافت می‌شود.',
+          },
+          {
+            q: 'آیا کوتاژیار کوتاژ می‌فروشد یا منتقل می‌کند؟',
+            a: 'خیر. کوتاژیار بستری برای ثبت، بررسی اولیه و هماهنگی درخواست‌های تجاری است و هیچ‌گونه معامله یا انتقال مدارک گمرکی انجام نمی‌دهد.',
+          },
+          {
+            q: 'آیا کوتاژیار مدارک من را تأیید می‌کند؟',
+            a: 'خیر. بررسی اولیه به معنای تأیید اصالت مدارک نیست. مسئولیت صحت و اصالت اطلاعات و مدارک ارائه‌شده با متقاضی است.',
+          },
+          {
+            q: 'نتیجه معامله تضمین می‌شود؟',
+            a: 'خیر. هیچ تضمینی برای امکان‌پذیری معامله یا نتیجه تجاری ارائه نمی‌شود؛ کوتاژیار بستر ارتباط و هماهنگی را فراهم می‌کند.',
+          },
+        ].map((item) => (
+          <details class="group rounded-2xl border border-navy-100 bg-navy-50/50 p-6 transition open:bg-white open:shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <HelpCircle className="h-5 w-5 shrink-0 text-gold-600 transition group-open:rotate-45" aria-hidden="true" />
+            </summary>
+            <p class="mt-4 leading-8 text-muted-foreground">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site section-pad text-center">
+    <h2 class="text-xl font-bold text-navy-900 md:text-2xl">آماده شروع هستید؟</h2>
+    <p class="mx-auto mt-3 max-w-xl leading-8 text-muted-foreground">
+      درخواست خود را ثبت کنید تا پس از بررسی اولیه، برای هماهنگی با شما تماس بگیریم.
+    </p>
+    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+      <Button href="/request/export" variant="gold" size="lg">درخواست کوتاژ صادراتی</Button>
+      <Button href="/request/import" variant="primary" size="lg">درخواست کوتاژ وارداتی</Button>
+    </div>
+  </section>
+</Layout>

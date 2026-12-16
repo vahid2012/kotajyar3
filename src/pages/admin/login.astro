@@ -1,0 +1,12 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import AdminLogin from '@/components/admin/AdminAuth';
+
+const title = 'ورود مدیر سامانه';
+const description = 'ورود کارشناسان کوتاژیار به پنل مدیریت درخواست‌ها.';
+---
+<Layout title={title} description={description} pathname="/admin/login" noindex>
+  <section class="container-site section-pad">
+    <AdminLogin client:only="react" />
+  </section>
+</Layout>

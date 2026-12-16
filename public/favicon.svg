@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="14" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E4C87B"/>
+      <stop offset="0.5" stop-color="#C9A227"/>
+      <stop offset="1" stop-color="#EDDBA7"/>
+    </linearGradient>
+  </defs>
+  <!-- globe -->
+  <circle cx="32" cy="32" r="24" stroke="#162148" stroke-width="4.5"/>
+  <ellipse cx="32" cy="32" rx="11" ry="24" stroke="#162148" stroke-width="3.5"/>
+  <path d="M9 24h46M9 40h46" stroke="#162148" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- trade connection orbit + node -->
+  <path d="M44 16 A22 22 0 0 1 52 40" stroke="url(#gold)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <circle cx="44" cy="16" r="5.5" fill="url(#gold)" stroke="#162148" stroke-width="2.5"/>
+  <circle cx="52" cy="40" r="4" fill="url(#gold)" stroke="#162148" stroke-width="2.5"/>
+</svg>

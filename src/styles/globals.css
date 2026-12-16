@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+ font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 220 40% 97%;
+    --foreground: 229 45% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 229 45% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 229 45% 12%;
+    --primary: 229 62% 18%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 35% 92%;
+    --secondary-foreground: 229 45% 15%;
+    --muted: 220 30% 94%;
+    --muted-foreground: 222 15% 42%;
+    --accent: 43 71% 47%;
+    --accent-foreground: 45 60% 12%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 25% 88%;
+    --input: 220 25% 85%;
+    --ring: 229 62% 30%;
+    --chart-1: 229 62% 25%;
+    --chart-2: 43 71% 47%;
+    --chart-3: 210 60% 50%;
+    --chart-4: 150 55% 40%;
+    --chart-5: 25 70% 55%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.9;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-pad {
+    @apply py-14 md:py-20;
+  }
+
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 80% 55% at 85% -10%, hsl(220 60% 30% / 0.14), transparent),
+      radial-gradient(ellipse 60% 45% at 10% 0%, hsl(43 71% 47% / 0.07), transparent),
+      hsl(var(--background));
+  }
+
+  .navy-gradient {
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 0%, hsl(220 55% 28% / 0.85), transparent),
+      hsl(229 62% 14%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(120deg, #E4C87B 0%, #C9A227 45%, #EDDBA7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-foreground/90;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-input bg-white px-4 py-3 text-sm text-foreground shadow-sm outline-none transition
+      placeholder:text-muted-foreground/70
+      focus:border-primary/60 focus:ring-2 focus:ring-primary/15;
+  }
+
+  .field-input::placeholder {
+    color: hsl(222 15% 55%);
+  }
+
+  textarea.field-input {
+    @apply min-h-32 resize-y leading-8;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  /* When a print area is open, hide the rest of the admin screen so only
+     the chosen content (request detail or request list) is printed. */
+  body:has(#admin-print-area) .admin-main-content,
+  body:has(#admin-print-list) .admin-main-content,
+  body:has(#admin-print-area) .admin-topbar,
+  body:has(#admin-print-list) .admin-topbar {
+    display: none !important;
+  }
+}
+
+/* Vazirmatn digits render nicely; keep Latin numerals option for phones */
+.latin-nums {
+  font-feature-settings: 'ss01';
+  direction: ltr;
+  unicode-bidi: embed;
+}

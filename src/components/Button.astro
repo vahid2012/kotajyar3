@@ -1,0 +1,47 @@
+---
+import Link from './Link.astro';
+
+type Variant = 'primary' | 'gold' | 'outline' | 'ghost' | 'white';
+type Size = 'md' | 'lg' | 'sm';
+
+interface Props {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { href, variant = 'primary', size = 'md', class: className = '', ...rest } = Astro.props;
+
+const variants: Record<Variant, string> = {
+  primary:
+    'bg-navy-800 text-white shadow-md shadow-navy-900/20 hover:bg-navy-700 hover:shadow-lg hover:shadow-navy-900/25 focus-visible:ring-navy-600',
+  gold:
+    'bg-gold-500 text-navy-950 shadow-md shadow-gold-700/25 hover:bg-gold-400 hover:shadow-lg hover:shadow-gold-700/30 focus-visible:ring-gold-500',
+  outline:
+    'border-2 border-navy-800/25 bg-transparent text-navy-800 hover:border-navy-800 hover:bg-navy-800/5 focus-visible:ring-navy-600',
+  ghost:
+    'bg-transparent text-foreground/80 hover:bg-navy-800/5 hover:text-navy-800 focus-visible:ring-navy-600',
+  white:
+    'bg-white text-navy-800 shadow-md hover:bg-navy-50 focus-visible:ring-white',
+};
+
+const sizes: Record<Size, string> = {
+  sm: 'px-4 py-2 text-xs',
+  md: 'px-6 py-3 text-sm',
+  lg: 'px-8 py-4 text-base',
+};
+---
+<Link
+  href={href}
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold leading-6 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-[0.98]',
+    variants[variant],
+    sizes[size],
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Link>

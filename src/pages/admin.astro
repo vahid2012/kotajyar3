@@ -1,0 +1,22 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import AdminDashboard from '@/components/admin/AdminDashboard';
+
+const title = 'پنل مدیریت';
+const description = 'پنل مدیریت درخواست‌های کوتاژیار — فقط برای کارشناسان مجاز.';
+---
+<Layout title={title} description={description} pathname="/admin" noindex>
+  <section class="container-site section-pad">
+    <AdminDashboard client:only="react" />
+  </section>
+</Layout>
+
+<style>
+  @media print {
+    body :global(header),
+    body :global(footer),
+    body :global(.whatsapp-float) {
+      display: none !important;
+    }
+  }
+</style>

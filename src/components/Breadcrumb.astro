@@ -1,0 +1,27 @@
+---
+import Link from './Link.astro';
+
+interface Props {
+  items: { label: string; href?: string }[];
+  class?: string;
+}
+
+const { items, class: className = '' } = Astro.props;
+---
+<nav aria-label="breadcrumb" class:list={['text-sm text-muted-foreground', className]}>
+  <ol class="flex flex-wrap items-center gap-2">
+    <li class="flex items-center gap-2">
+      <Link href="/" class="transition hover:text-primary">خانه</Link>
+    </li>
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2">
+        <span aria-hidden="true" class="text-muted-foreground/50">/</span>
+        {i < items.length - 1 && item.href ? (
+          <Link href={item.href} class="transition hover:text-primary">{item.label}</Link>
+        ) : (
+          <span aria-current="page" class="font-semibold text-foreground/80">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
