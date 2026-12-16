@@ -1,26 +1,53 @@
+
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const supabaseUrl = String(import.meta.env.PUBLIC_SUPABASE_URL || '').trim();
+const supabaseAnonKey = String(
+  import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || ''
+).trim();
 
-export const supabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+const urlIsValid =
+  /^https:\/\/[a-zA-Z0-9.-]+$/.test(supabaseUrl);
 
-// During the static build the PUBLIC_ env vars are absent; createClient throws on an
-// empty URL, so fall back to placeholders. Every runtime code path is gated on
-// supabaseConfigured, so the placeholder client is never actually used.
-export const supabase = createClient(
-  supabaseUrl || 'https://placeholder.supabase.co',
-  supabaseAnonKey || 'placeholder-key',
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: false,
-    },
-  },
+const keyIsValid =
+  /^[\x21-\x7E]+$/.test(supabaseAnonKey);
+
+export const supabaseConfigured = Boolean(
+  urlIsValid && keyIsValid
 );
 
-/** Internal request_type values stored in the database (existing constraint). */
+if (supabaseUrl && !urlIsValid) {
+  console.error('Supabase URL is invalid. Check PUBLIC_SUPABASE_URL.');
+}
+
+if (supabaseAnonKey && !keyIsValid) {
+  console.error(
+    'Supabase key contains unsupported characters. Check PUBLIC_SUPABASE_PUBLISHABLE_KEY.'
+  );
+}
+
+export const supabase = createClient(
+  urlIsValid
+    ? supabaseUrl
+    : 'https://placeholder.supabase.co',
+  keyIsValid
+    ? supabaseAnonKey
+    : 'placeholder-key',
+  {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+    global: {
+      headers: {
+        'X-Client-Info': 'kotajyar-web',
+      },
+    },
+  }
+);
+
+/** Internal request_type values stored in the database. */
 export type DbRequestType = 'seller' | 'buyer';
 
 export const REQUEST_TYPE_MAP: Record<'export' | 'import', DbRequestType> = {
@@ -28,7 +55,14 @@ export const REQUEST_TYPE_MAP: Record<'export' | 'import', DbRequestType> = {
   import: 'buyer',
 };
 
-export const REQUEST_STATUSES = ['new', 'reviewing', 'introduced', 'successful', 'rejected'] as const;
+export const REQUEST_STATUSES = [
+  'new',
+  'reviewing',
+  'introduced',
+  'successful',
+  'rejected',
+] as const;
+
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 
 export const STATUS_LABELS: Record<RequestStatus, string> = {
