@@ -1,0 +1,35 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import RequestForm from '@/components/forms/RequestForm';
+import { DISCLAIMER_SHORT } from '@/lib/site';
+
+const title = 'درخواست کوتاژ صادراتی';
+const description =
+  'فرم ثبت درخواست کوتاژ صادراتی در کوتاژیار؛ ثبت مشخصات کالا، کشور مقصد و شرایط معامله برای بررسی اولیه و هماهنگی ارتباط تجاری.';
+---
+<Layout title={title} description={description} pathname="/request/export">
+  <PageHero
+    eyebrow="فرم ثبت درخواست"
+    title={title}
+    description="مشخصات کالا و معامله صادراتی خود را ثبت کنید تا پس از بررسی اولیه، برای هماهنگی و ارتباط تجاری با شما تماس بگیریم."
+    breadcrumb={[{ label: 'درخواست کوتاژ صادراتی' }]}
+  />
+
+  <section class="container-site section-pad">
+    <div class="mx-auto max-w-4xl">
+      <div class="mb-8 rounded-2xl border border-gold-200 bg-gold-50 p-5 text-sm leading-7 text-gold-800">
+        <strong class="font-bold">توجه:</strong>
+        {DISCLAIMER_SHORT}
+      </div>
+
+      <div class="mb-8 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-7 text-emerald-800">
+        <strong class="font-bold">تعرفه‌ها:</strong>
+        ثبت این درخواست کاملاً رایگان است (۰ دلار).
+        کارمزد ۵۰ دلاری فقط برای بررسی، هماهنگی و تطبیق درخواست است و پس از تکمیل موفق و بستن پروژه، کارمزد ۰٫۵ درصدی بر اساس مبلغ کوتاژ جداگانه از هر طرف دریافت می‌شود.
+        جزئیات: <a href="/fees" class="font-bold underline underline-offset-4">تعرفه خدمات و کارمزدها</a>
+      </div>
+      <RequestForm client:load kind="export" />
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,123 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { ClipboardList, FileSearch, Users, Handshake, FileCheck2, Globe2 } from 'lucide-react';
+
+const title = 'مراحل همکاری';
+const description =
+  'مراحل ثبت درخواست، بررسی اولیه، هماهنگی و ارتباط تجاری در کوتاژیار؛ مسیر شفاف همکاری از ثبت تا نتیجه.';
+---
+<Layout title={title} description={description} pathname="/how-it-works">
+  <PageHero
+    eyebrow="مسیر شفاف همکاری"
+    title="مراحل همکاری با کوتاژیار"
+    description="هر درخواست مسیر مشخصی طی می‌کند. در این صفحه، هر مرحله و خروجی آن را به‌روشنی توضیح داده‌ایم."
+    breadcrumb={[{ label: 'مراحل همکاری' }]}
+  />
+
+  <section class="container-site section-pad">
+    <ol class="mx-auto max-w-3xl space-y-6">
+      <li class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <div class="flex items-start gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-500 text-lg font-bold text-navy-950">۱</span>
+          <div>
+            <h2 class="flex items-center gap-2 text-xl font-bold text-navy-900">
+              <ClipboardList className="h-5 w-5 text-gold-600" aria-hidden="true" />
+              ثبت درخواست
+            </h2>
+            <p class="mt-3 leading-8 text-muted-foreground">
+              فرم «درخواست کوتاژ صادراتی» یا «درخواست کوتاژ وارداتی» را با دقت کامل کنید؛ شامل مشخصات کالا، کشور مقصد یا مبدأ، حجم تقریبی و شرایط تحویل. ثبت درخواست کاملاً رایگان است و هیچ تعهدی برای شما ایجاد نمی‌کند.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <div class="flex items-start gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-500 text-lg font-bold text-navy-950">۲</span>
+          <div>
+            <h2 class="flex items-center gap-2 text-xl font-bold text-navy-900">
+              <FileSearch className="h-5 w-5 text-gold-600" aria-hidden="true" />
+              بررسی اولیه
+            </h2>
+            <p class="mt-3 leading-8 text-muted-foreground">
+              کارشناسان کوتاژیار اطلاعات ثبت‌شده را بررسی می‌کنند: completeness اطلاعات، وضوح شرح کالا، واقع‌بینانه بودن شرایط معامله و امکان‌سنجی اولیه. در صورت نیاز، برای تکمیل جزئیات با شما تماس می‌گیریم. توجه داشته باشید که این بررسی به معنای تأیید اصالت مدارک نیست.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <div class="flex items-start gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-500 text-lg font-bold text-navy-950">۳</span>
+          <div>
+            <h2 class="flex items-center gap-2 text-xl font-bold text-navy-900">
+              <Users className="h-5 w-5 text-gold-600" aria-hidden="true" />
+              هماهنگی ارتباط تجاری
+            </h2>
+            <p class="mt-3 leading-8 text-muted-foreground">
+              در صورت امکان‌سنجی اولیه، مسیر ارتباط میان شما و طرف مقابل (خریدار، فروشنده یا تولیدکننده) هماهنگ می‌شود. این هماهنگی شامل معرفی طرفین، هم‌راستا کردن انتظارات و تسهیل گفت‌وگوهای اولیه است.
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm">
+        <div class="flex items-start gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-500 text-lg font-bold text-navy-950">۴</span>
+          <div>
+            <h2 class="flex items-center gap-2 text-xl font-bold text-navy-900">
+              <Handshake className="h-5 w-5 text-gold-600" aria-hidden="true" />
+              ادامه مسیر مشترک
+            </h2>
+            <p class="mt-3 leading-8 text-muted-foreground">
+              پس از هماهنگی، تصمیم‌های تجاری — از جمله مذاکره قیمت، قرارداد و انعقاد نهایی — مستقیماً میان طرفین انجام می‌شود. کوتاژیار در صورت توافق، در نقش پشتیبان اطلاعات و هماهنگی ارتباطی در کنار شما باقی می‌ماند.
+            </p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-site section-pad">
+      <SectionHeading
+        eyebrow="خدمات مکمل"
+        title="منبع‌یابی محصول در کنار هماهنگی کوتاژ"
+        description="برای کسب‌وکارهایی که به دنبال کالای مشخص برای صادرات یا واردات هستند، خدمات منبع‌یابی نیز ارائه می‌شود."
+      />
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl border border-navy-100 bg-navy-50/60 p-8">
+          <Globe2 className="h-8 w-8 text-navy-700" aria-hidden="true" />
+          <h3 class="mt-4 text-lg font-bold text-navy-900">منبع‌یابی صادراتی</h3>
+          <p class="mt-3 text-sm leading-8 text-muted-foreground">
+            شناسایی بازارهای هدف و خریداران بالقوه برای محصولات ایرانی، همراه با ارزیابی اولیه تقاضا.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-navy-100 bg-navy-50/60 p-8">
+          <FileCheck2 className="h-8 w-8 text-navy-700" aria-hidden="true" />
+          <h3 class="mt-4 text-lg font-bold text-navy-900">منبع‌یابی وارداتی</h3>
+          <p class="mt-3 text-sm leading-8 text-muted-foreground">
+            شناسایی تولیدکنندگان و تأمین‌کنندگان معتبر خارجی برای کالاهای مورد نیاز بازار ایران.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site section-pad">
+    <div class="mx-auto max-w-3xl rounded-3xl border border-gold-200 bg-gold-50 p-8 text-center">
+      <h2 class="text-lg font-bold text-gold-800">یادآوری مهم</h2>
+      <p class="mt-3 leading-8 text-gold-800/90">
+        ثبت درخواست در کوتاژیار به معنای تأیید اصالت مدارک، تضمین امکان‌پذیری معامله یا تضمین نتیجه تجاری نیست.
+        همه مراحل صرفاً در چارچوب بررسی اولیه و هماهنگی ارتباط تجاری است.
+      </p>
+      <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+        <Button href="/request/export" variant="gold">درخواست کوتاژ صادراتی</Button>
+        <Button href="/request/import" variant="outline">درخواست کوتاژ وارداتی</Button>
+      </div>
+    </div>
+  </section>
+</Layout>

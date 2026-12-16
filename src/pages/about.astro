@@ -1,0 +1,140 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import { Building2, ClipboardList, Users, Search, Factory, Compass, ShieldCheck } from 'lucide-react';
+import { CONTACT } from '@/lib/site';
+
+const title = 'درباره ما';
+const description =
+  'کوتاژیار، واحدی از Akay Holding؛ بستری برای ثبت، بررسی اولیه و هماهنگی درخواست‌های کوتاژ صادراتی و وارداتی و منبع‌یابی محصولات.';
+---
+<Layout title={title} description={description} pathname="/about">
+  <PageHero
+    eyebrow="هویت ما"
+    title="کوتاژیار؛ واحدی از Akay Holding"
+    description="بستری شفاف برای ثبت و هماهنگی درخواست‌های تجاری، با تمرکز بر ارتباط درست و نظم در فرایند."
+    breadcrumb={[{ label: 'درباره ما' }]}
+  />
+
+  <section class="container-site section-pad">
+    <div class="mx-auto max-w-3xl">
+      <SectionHeading
+        align="start"
+        eyebrow="کوتاژیار چیست؟"
+        title="بستری برای ثبت و هماهنگی درخواست‌های تجاری"
+        description="کوتاژیار واحدی از Akay Holding است که به کسب‌وکارهای ایرانی و شرکای بین‌المللی کمک می‌کند درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی را به شکلی ساختارمند ثبت و پیگیری کنند. باور ما ساده است: ارتباط شفاف، پایه هر همکاری تجاری موفق است."
+      />
+
+      <div class="mt-12 space-y-10">
+        <div class="flex gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-400">
+            <ClipboardList className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">ثبت و بررسی اولیه درخواست‌ها</h3>
+            <p class="mt-2 leading-8 text-muted-foreground">
+              درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی از طریق فرم‌های استاندارد سامانه ثبت و پیش از هر اقدام، به‌صورت اولیه بررسی می‌شوند.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-400">
+            <Users className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">هماهنگی و ارتباط تجاری</h3>
+            <p class="mt-2 leading-8 text-muted-foreground">
+              پس از بررسی اولیه، فرایند هماهنگی میان متقاضی و طرف مقابل تسهیل می‌شود تا گفت‌وگوهای تجاری بر بستری روشن و منظم شکل بگیرد.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-400">
+            <Search className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">منبع‌یابی برای صادرات</h3>
+            <p class="mt-2 leading-8 text-muted-foreground">
+              شناسایی تأمین‌کنندگان و محصولات مناسب برای عرضه در بازارهای صادراتی، همراه با ارزیابی اولیه تقاضا و شرایط عرضه.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-400">
+            <Factory className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">منبع‌یابی برای واردات</h3>
+            <p class="mt-2 leading-8 text-muted-foreground">
+              شناسایی تولیدکنندگان و محصولات مورد نیاز برای واردات به کشور، با تمرکز بر اعتبار و توان تأمین.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-800 text-gold-400">
+            <Compass className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 class="text-lg font-bold text-navy-900">کمک به شناسایی فرصت‌های تجاری</h3>
+            <p class="mt-2 leading-8 text-muted-foreground">
+              کنار شما می‌ایستیم تا فرصت‌های همکاری داخلی و بین‌المللی را بهتر بشناسید و با دید بازتر تصمیم بگیرید.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white">
+    <div class="container-site section-pad">
+      <div class="grid items-center gap-10 lg:grid-cols-3">
+        <div class="rounded-3xl navy-gradient p-8 text-white lg:col-span-1">
+          <Building2 className="h-10 w-10 text-gold-400" aria-hidden="true" />
+          <h3 class="mt-4 text-xl font-bold">Akay Holding</h3>
+          <p class="mt-3 text-sm leading-8 text-navy-100/80">
+            کوتاژیار واحدی از مجموعه Akay Holding است و با پشتوانه تجربه تجاری این مجموعه فعالیت می‌کند.
+          </p>
+        </div>
+        <div class="grid gap-4 lg:col-span-2">
+          <div class="flex items-start gap-4 rounded-2xl border border-navy-100 bg-navy-50/50 p-6">
+            <ShieldCheck className="mt-1 h-6 w-6 shrink-0 text-emerald-600" aria-hidden="true" />
+            <p class="text-sm leading-8 text-foreground/80">
+              <strong class="font-bold text-navy-900">شفافیت درباره جایگاه ما:</strong>
+              کوتاژیار نه اداره‌ای دولتی است و نه نهادِ تأیید مدارک گمرکی. هیچ ادعایی درباره مجوز رسمی دولتی، تأیید گمرکی یا تضمین معامله نداریم و چنین ادعایی نمی‌کنیم.
+            </p>
+          </div>
+          <div class="flex items-start gap-4 rounded-2xl border border-navy-100 bg-navy-50/50 p-6">
+            <ClipboardList className="mt-1 h-6 w-6 shrink-0 text-gold-600" aria-hidden="true" />
+            <p class="text-sm leading-8 text-foreground/80">
+              <strong class="font-bold text-navy-900">دامنه کار ما:</strong>
+              ثبت درخواست، بررسی اولیه، هماهنگی و ارتباط تجاری. تصمیم‌ها و تعهدات نهایی هر معامله، مستقیماً میان طرفین آن معامله شکل می‌گیرد.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site section-pad text-center">
+    <h2 class="text-xl font-bold text-navy-900 md:text-2xl">آماده شروع همکاری هستید؟</h2>
+    <p class="mx-auto mt-3 max-w-xl leading-8 text-muted-foreground">
+      درخواست خود را ثبت کنید یا برای دریافت راهنمایی با ما در ارتباط باشید.
+    </p>
+    <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+      <Button href="/request/export" variant="gold">درخواست کوتاژ صادراتی</Button>
+      <Button href="/request/import" variant="primary">درخواست کوتاژ وارداتی</Button>
+      <Button href="/contact" variant="outline">تماس با ما</Button>
+    </div>
+    <p class="mt-8 text-sm text-muted-foreground">
+      تلفن دفتر: <span class="latin-nums font-bold text-navy-800">{CONTACT.office}</span>
+      {' · '}
+      نشانی: {CONTACT.address}
+    </p>
+  </section>
+</Layout>

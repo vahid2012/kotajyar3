@@ -1,0 +1,125 @@
+---
+import Link from './Link.astro';
+import Button from './Button.astro';
+import Logo from './Logo.astro';
+import { NAV_MAIN, SITE } from '@/lib/site';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
+---
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-navy-100/70 bg-white/90 backdrop-blur-md transition-shadow"
+>
+  <div class="container-site flex h-16 items-center justify-between gap-4 md:h-20">
+    <Link href="/" class="flex shrink-0 items-center gap-2.5" aria-label={`${SITE.name} — صفحه اصلی`}>
+      <Logo class="h-9 w-9 md:h-10 md:w-10" />
+      <span class="flex flex-col leading-tight">
+        <span class="text-lg font-bold text-navy-900 md:text-xl">{SITE.name}</span>
+        <span class="text-[10px] font-semibold tracking-[0.2em] text-gold-600">KOTAJYAR</span>
+      </span>
+    </Link>
+
+    <nav aria-label="ناوبری اصلی" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {NAV_MAIN.map((item) => (
+          <li>
+            <Link
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                isActive(item.href)
+                  ? 'text-navy-800'
+                  : 'text-foreground/70 hover:bg-navy-800/5 hover:text-navy-800',
+              ]}
+            >
+              {item.label}
+              {isActive(item.href) && (
+                <span
+                  class="absolute inset-x-3 -bottom-[21px] h-0.5 rounded-full bg-gold-500"
+                  aria-hidden="true"
+                ></span>
+              )}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <Button href="/request/export" variant="gold" size="sm">ثبت درخواست کوتاژ</Button>
+    </div>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-navy-800 transition hover:bg-navy-800/5 lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="باز کردن منو"
+    >
+      <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-navy-100/70 bg-white px-4 pb-6 pt-3 shadow-lg lg:hidden"
+  >
+    <nav aria-label="ناوبری موبایل">
+      <ul class="flex flex-col gap-1">
+        {NAV_MAIN.map((item) => (
+          <li>
+            <Link
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'block rounded-lg px-4 py-3 text-sm font-semibold transition-colors',
+                isActive(item.href)
+                  ? 'bg-navy-800/5 text-navy-800'
+                  : 'text-foreground/75 hover:bg-navy-800/5 hover:text-navy-800',
+              ]}
+            >
+              {item.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="mt-4 grid grid-cols-2 gap-3 border-t border-navy-100/70 pt-4">
+      <Button href="/request/export" variant="gold" size="sm" class="w-full">کوتاژ صادراتی</Button>
+      <Button href="/request/import" variant="primary" size="sm" class="w-full">کوتاژ وارداتی</Button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  function setMenu(open: boolean) {
+    if (!toggle || !menu || !iconOpen || !iconClose) return;
+    menu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+  }
+
+  toggle?.addEventListener('click', () => {
+    setMenu(menu?.classList.contains('hidden') ?? false);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMenu(false);
+  });
+</script>
