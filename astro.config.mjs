@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kotajyar.com',
+  site: 'https://kotajyar.ir',
   trailingSlash: 'ignore',
   integrations: [
     react(),
