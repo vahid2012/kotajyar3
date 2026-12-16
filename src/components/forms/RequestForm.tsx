@@ -1,3 +1,4 @@
+
 import { useMemo, useState } from 'react';
 import { CheckCircle2, ChevronDown, Copy, FileText, Loader2, ShieldAlert } from 'lucide-react';
 import { supabase, supabaseConfigured, REQUEST_TYPE_MAP } from '@/lib/supabase';
@@ -36,12 +37,48 @@ const TRANSPORT = ['زمینی (کامیون)', 'دریایی (کانتینر)',
 
 type Errors = Partial<Record<string, string>>;
 
+function getErrorDetails(error: unknown): string {
+  if (error instanceof Error) {
+    const e = error as Error & {
+      code?: string;
+      details?: string;
+      hint?: string;
+    };
+
+    return [
+      e.message,
+      e.code ? `کد خطا: ${e.code}` : '',
+      e.details ? `جزئیات: ${e.details}` : '',
+      e.hint ? `راهنما: ${e.hint}` : '',
+    ].filter(Boolean).join(' | ');
+  }
+
+  if (typeof error === 'object' && error !== null) {
+    const e = error as {
+      message?: string;
+      code?: string;
+      details?: string;
+      hint?: string;
+    };
+
+    return [
+      e.message || '',
+      e.code ? `کد خطا: ${e.code}` : '',
+      e.details ? `جزئیات: ${e.details}` : '',
+      e.hint ? `راهنما: ${e.hint}` : '',
+    ].filter(Boolean).join(' | ') || 'خطای نامشخص از سامانه دریافت شد.';
+  }
+
+  return String(error || 'خطای نامشخص');
+}
+
 export default function RequestForm({ kind }: RequestFormProps) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errors, setErrors] = useState<Errors>({});
   const [trackingCode, setTrackingCode] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
+  const [debugError, setDebugError] = useState('');
 
   const countries = useMemo(() => [...COUNTRIES].sort((a, b) => a.localeCompare(b, 'fa')), []);
   const text = KIND_TEXT[kind];
@@ -71,6 +108,7 @@ export default function RequestForm({ kind }: RequestFormProps) {
     const form = e.currentTarget;
     const errs = validate(form);
     setErrors(errs);
+
     if (Object.keys(errs).length > 0) {
       const firstError = form.querySelector<HTMLElement>('[data-invalid="true"]');
       firstError?.focus();
@@ -78,8 +116,12 @@ export default function RequestForm({ kind }: RequestFormProps) {
     }
 
     setStatus('submitting');
+    setDebugError('');
+
     try {
-      if (!supabaseConfigured) throw new Error('supabase_not_configured');
+      if (!supabaseConfigured) {
+        throw new Error('supabase_not_configured: متغیرهای اتصال Supabase در زمان اجرا تنظیم نشده‌اند.');
+      }
 
       const data = new FormData(form);
       const get = (name: string) => String(data.get(name) ?? '').trim();
@@ -90,8 +132,12 @@ export default function RequestForm({ kind }: RequestFormProps) {
           .select('id')
           .eq('request_code', code)
           .maybeSingle();
-        // An RLS-blocked read is expected for anon visitors; only a definitive match counts.
-        if (checkErr) return false;
+
+        if (checkErr) {
+          console.warn('Request code check warning:', checkErr);
+          return false;
+        }
+
         return existing !== null;
       });
 
@@ -117,21 +163,27 @@ export default function RequestForm({ kind }: RequestFormProps) {
         },
       });
 
-      if (insertError) throw insertError;
+      if (insertError) {
+        throw insertError;
+      }
 
       setTrackingCode(requestCode);
       setStatus('success');
       setValues({});
+      setDebugError('');
       form.reset();
     } catch (submitError) {
       console.error('Request submission failed:', submitError);
-      // Keep all entered data so the user can retry without retyping.
+
       const data = new FormData(form);
       const snapshot: Record<string, string> = {};
+
       data.forEach((v, k) => {
         if (typeof v === 'string') snapshot[k] = v;
       });
+
       setValues(snapshot);
+      setDebugError(getErrorDetails(submitError));
       setStatus('error');
     }
   }
@@ -143,6 +195,7 @@ export default function RequestForm({ kind }: RequestFormProps) {
         <h2 className="mt-4 text-xl font-bold text-emerald-900 md:text-2xl">
           درخواست شما با موفقیت ثبت شد
         </h2>
+
         {trackingCode && (
           <div className="mx-auto mt-5 max-w-md rounded-2xl border border-emerald-300 bg-white p-5">
             <p className="text-xs font-semibold text-emerald-700">کد پیگیری درخواست شما</p>
@@ -169,10 +222,12 @@ export default function RequestForm({ kind }: RequestFormProps) {
             </p>
           </div>
         )}
+
         <p className="mx-auto mt-5 max-w-lg leading-8 text-emerald-800/90">
           کارشناسان ما پس از بررسی اولیه، از طریق شماره تماس اعلام‌شده با شما هماهنگ می‌کنند.
           ثبت این درخواست به معنای تضمین نتیجه تجاری نیست و صرفاً آغاز فرایند بررسی اولیه است.
         </p>
+
         <button
           type="button"
           onClick={() => {
@@ -200,6 +255,7 @@ export default function RequestForm({ kind }: RequestFormProps) {
   function FieldError({ name }: { name: string }) {
     const message = err(name);
     if (!message) return null;
+
     return (
       <p className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-red-600" role="alert">
         <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
@@ -216,25 +272,29 @@ export default function RequestForm({ kind }: RequestFormProps) {
           <FileText className="h-4 w-4" aria-hidden="true" />
           اطلاعات تماس متقاضی
         </legend>
+
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div>
             <label htmlFor="fullName" className="mb-2 block text-sm font-semibold">نام و نام خانوادگی <span className="text-red-500">*</span></label>
-            <input id="fullName" name="fullName" type="text" autoComplete="name" placeholder="مثال: علی محمدی" className={fieldCls('fullName')} data-invalid={!!err('fullName')} aria-invalid={!!err('fullName')} aria-describedby={err('fullName') ? 'fullName-error' : undefined} />
-            <span id="fullName-error"><FieldError name="fullName" /></span>
+            <input id="fullName" name="fullName" type="text" autoComplete="name" defaultValue={values.fullName || ''} placeholder="مثال: علی محمدی" className={fieldCls('fullName')} data-invalid={!!err('fullName')} aria-invalid={!!err('fullName')} />
+            <FieldError name="fullName" />
           </div>
+
           <div>
             <label htmlFor="phone" className="mb-2 block text-sm font-semibold">شماره موبایل <span className="text-red-500">*</span></label>
-            <input id="phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel" placeholder="09123456789" dir="ltr" className={`${fieldCls('phone')} text-right`} data-invalid={!!err('phone')} aria-invalid={!!err('phone')} />
+            <input id="phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel" defaultValue={values.phone || ''} placeholder="09123456789" dir="ltr" className={`${fieldCls('phone')} text-right`} data-invalid={!!err('phone')} aria-invalid={!!err('phone')} />
             <FieldError name="phone" />
           </div>
+
           <div>
             <label htmlFor="email" className="mb-2 block text-sm font-semibold">ایمیل <span className="text-muted-foreground">(اختیاری)</span></label>
-            <input id="email" name="email" type="email" autoComplete="email" placeholder="example@mail.com" dir="ltr" className={`${fieldCls('email')} text-right`} data-invalid={!!err('email')} aria-invalid={!!err('email')} />
+            <input id="email" name="email" type="email" autoComplete="email" defaultValue={values.email || ''} placeholder="example@mail.com" dir="ltr" className={`${fieldCls('email')} text-right`} data-invalid={!!err('email')} aria-invalid={!!err('email')} />
             <FieldError name="email" />
           </div>
+
           <div>
             <label htmlFor="companyName" className="mb-2 block text-sm font-semibold">نام شرکت / نام تجاری <span className="text-red-500">*</span></label>
-            <input id="companyName" name="companyName" type="text" autoComplete="organization" placeholder="مثال: بازرگانی نمونه" className={fieldCls('companyName')} data-invalid={!!err('companyName')} aria-invalid={!!err('companyName')} />
+            <input id="companyName" name="companyName" type="text" autoComplete="organization" defaultValue={values.companyName || ''} placeholder="مثال: بازرگانی نمونه" className={fieldCls('companyName')} data-invalid={!!err('companyName')} aria-invalid={!!err('companyName')} />
             <FieldError name="companyName" />
           </div>
         </div>
@@ -246,16 +306,18 @@ export default function RequestForm({ kind }: RequestFormProps) {
           <FileText className="h-4 w-4" aria-hidden="true" />
           مشخصات کالا و معامله
         </legend>
+
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div>
             <label htmlFor="productName" className="mb-2 block text-sm font-semibold">نام کالا <span className="text-red-500">*</span></label>
-            <input id="productName" name="productName" type="text" placeholder="مثال: پیستاچ، خشکبار، لوازم صنعتی" className={fieldCls('productName')} data-invalid={!!err('productName')} aria-invalid={!!err('productName')} />
+            <input id="productName" name="productName" type="text" defaultValue={values.productName || ''} placeholder="مثال: پیستاچ، خشکبار، لوازم صنعتی" className={fieldCls('productName')} data-invalid={!!err('productName')} aria-invalid={!!err('productName')} />
             <FieldError name="productName" />
           </div>
+
           <div>
             <label htmlFor="productCategory" className="mb-2 block text-sm font-semibold">دسته‌بندی کالا <span className="text-red-500">*</span></label>
             <div className="relative">
-              <select id="productCategory" name="productCategory" className={`${fieldCls('productCategory')} appearance-none pl-10`} defaultValue="" data-invalid={!!err('productCategory')} aria-invalid={!!err('productCategory')}>
+              <select id="productCategory" name="productCategory" className={`${fieldCls('productCategory')} appearance-none pl-10`} defaultValue={values.productCategory || ''} data-invalid={!!err('productCategory')} aria-invalid={!!err('productCategory')}>
                 <option value="" disabled>انتخاب کنید…</option>
                 <option value="کشاورزی و خشکبار">کشاورزی و خشکبار</option>
                 <option value="مواد غذایی">مواد غذایی</option>
@@ -269,71 +331,70 @@ export default function RequestForm({ kind }: RequestFormProps) {
             </div>
             <FieldError name="productCategory" />
           </div>
+
           <div>
             <label htmlFor="counterpartCountry" className="mb-2 block text-sm font-semibold">
               {kind === 'export' ? 'کشور مقصد' : 'کشور مبدأ'} <span className="text-red-500">*</span>
             </label>
             <div className="relative">
-              <select id="counterpartCountry" name="counterpartCountry" className={`${fieldCls('counterpartCountry')} appearance-none pl-10`} defaultValue="" data-invalid={!!err('counterpartCountry')} aria-invalid={!!err('counterpartCountry')}>
+              <select id="counterpartCountry" name="counterpartCountry" className={`${fieldCls('counterpartCountry')} appearance-none pl-10`} defaultValue={values.counterpartCountry || ''} data-invalid={!!err('counterpartCountry')} aria-invalid={!!err('counterpartCountry')}>
                 <option value="" disabled>انتخاب کنید…</option>
-                {countries.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+                {countries.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
               <ChevronDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             </div>
             <FieldError name="counterpartCountry" />
           </div>
+
           <div>
             <label htmlFor="quantity" className="mb-2 block text-sm font-semibold">تعداد / حجم تقریبی <span className="text-red-500">*</span></label>
-            <input id="quantity" name="quantity" type="text" placeholder="مثال: ۲۰ کانتینر ۴۰ فوت" className={fieldCls('quantity')} data-invalid={!!err('quantity')} aria-invalid={!!err('quantity')} />
+            <input id="quantity" name="quantity" type="text" defaultValue={values.quantity || ''} placeholder="مثال: ۲۰ کانتینر ۴۰ فوت" className={fieldCls('quantity')} data-invalid={!!err('quantity')} aria-invalid={!!err('quantity')} />
             <FieldError name="quantity" />
           </div>
+
           <div>
             <label htmlFor="budgetCurrency" className="mb-2 block text-sm font-semibold">واحد پول ارزش تقریبی</label>
             <div className="relative">
-              <select id="budgetCurrency" name="budgetCurrency" className={`${fieldCls('budgetCurrency')} appearance-none pl-10`} defaultValue={CURRENCIES[0]}>
-                {CURRENCIES.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
+              <select id="budgetCurrency" name="budgetCurrency" className={`${fieldCls('budgetCurrency')} appearance-none pl-10`} defaultValue={values.budgetCurrency || CURRENCIES[0]}>
+                {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
               <ChevronDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             </div>
           </div>
+
           <div>
             <label htmlFor="budget" className="mb-2 block text-sm font-semibold">ارزش تقریبی معامله <span className="text-muted-foreground">(اختیاری)</span></label>
-            <input id="budget" name="budget" type="text" placeholder="مثال: ۵۰۰ میلیون" className={fieldCls('budget')} />
+            <input id="budget" name="budget" type="text" defaultValue={values.budget || ''} placeholder="مثال: ۵۰۰ میلیون" className={fieldCls('budget')} />
           </div>
+
           <div>
             <label htmlFor="incoterm" className="mb-2 block text-sm font-semibold">شرایط تحویل (اینکوترمز) <span className="text-red-500">*</span></label>
             <div className="relative">
-              <select id="incoterm" name="incoterm" className={`${fieldCls('incoterm')} appearance-none pl-10`} defaultValue="" data-invalid={!!err('incoterm')} aria-invalid={!!err('incoterm')}>
+              <select id="incoterm" name="incoterm" className={`${fieldCls('incoterm')} appearance-none pl-10`} defaultValue={values.incoterm || ''} data-invalid={!!err('incoterm')} aria-invalid={!!err('incoterm')}>
                 <option value="" disabled>انتخاب کنید…</option>
-                {INCOTERMS.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
+                {INCOTERMS.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
               <ChevronDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             </div>
             <FieldError name="incoterm" />
           </div>
+
           <div>
             <label htmlFor="transportMode" className="mb-2 block text-sm font-semibold">نوع حمل</label>
             <div className="relative">
-              <select id="transportMode" name="transportMode" className={`${fieldCls('transportMode')} appearance-none pl-10`} defaultValue={TRANSPORT[5]}>
-                {TRANSPORT.map((t) => (
-                  <option key={t} value={t}>{t}</option>
-                ))}
+              <select id="transportMode" name="transportMode" className={`${fieldCls('transportMode')} appearance-none pl-10`} defaultValue={values.transportMode || TRANSPORT[5]}>
+                {TRANSPORT.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
               <ChevronDown className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             </div>
           </div>
+
           <div className="md:col-span-2">
             <label htmlFor="description" className="mb-2 block text-sm font-semibold">
               توضیحات تکمیلی <span className="text-red-500">*</span>
               <span className="font-normal text-muted-foreground">— مشخصات فنی، بسته‌بندی، زمان‌بندی مورد نظر و سایر نکات</span>
             </label>
-            <textarea id="description" name="description" rows={5} placeholder="توضیحات خود را اینجا بنویسید…" className={fieldCls('description')} data-invalid={!!err('description')} aria-invalid={!!err('description')} />
+            <textarea id="description" name="description" rows={5} defaultValue={values.description || ''} placeholder="توضیحات خود را اینجا بنویسید…" className={fieldCls('description')} data-invalid={!!err('description')} aria-invalid={!!err('description')} />
             <FieldError name="description" />
           </div>
         </div>
@@ -342,7 +403,7 @@ export default function RequestForm({ kind }: RequestFormProps) {
       {/* رضایت و ارسال */}
       <div className="rounded-2xl border border-navy-100 bg-white p-6 shadow-sm md:p-8">
         <label className="flex cursor-pointer items-start gap-3" data-invalid={!!err('consent')}>
-          <input type="checkbox" name="consent" value="accepted" className="mt-1.5 h-5 w-5 shrink-0 rounded border-input accent-navy-800" aria-invalid={!!err('consent')} />
+          <input type="checkbox" name="consent" value="accepted" defaultChecked={values.consent === 'accepted'} className="mt-1.5 h-5 w-5 shrink-0 rounded border-input accent-navy-800" aria-invalid={!!err('consent')} />
           <span className="text-sm leading-7 text-foreground/85">
             <a href="/terms" className="font-bold text-navy-800 underline underline-offset-4 hover:text-navy-600">قوانین و حریم خصوصی</a> کوتاژیار را می‌پذیرم و می‌دانم که ثبت درخواست به معنای تأیید اصالت مدارک، تضمین امکان‌پذیری معامله یا تضمین نتیجه تجاری نیست.
           </span>
@@ -350,17 +411,28 @@ export default function RequestForm({ kind }: RequestFormProps) {
         <FieldError name="consent" />
 
         {status === 'error' && (
-          <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
-            {supabaseConfigured
-              ? 'خطا در ثبت درخواست. اطلاعات شما حفظ شده است؛ لطفاً دوباره تلاش کنید یا از طریق واتس‌اپ با ما در ارتباط باشید.'
-              : 'اتصال به سامانه برقرار نشد. لطفاً از طریق واتس‌اپ با ما در ارتباط باشید.'}
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800" role="alert">
+            <p className="font-bold">
+              {supabaseConfigured
+                ? 'ثبت درخواست انجام نشد. اطلاعات واردشده حفظ شده است.'
+                : 'تنظیمات اتصال سامانه کامل نیست.'}
+            </p>
+
+            <p className="mt-2 text-xs leading-6" dir="ltr">
+              {debugError || 'جزئیات خطا دریافت نشد.'}
+            </p>
+
+            <p className="mt-2 text-xs leading-6">
+              لطفاً از متن خطای بالا عکس بگیرید و برای بررسی ارسال کنید. تا مشخص شدن علت، درخواست شما ثبت‌شده محسوب نمی‌شود.
+            </p>
           </div>
         )}
 
-          <div className="mt-6 flex flex-col-reverse items-stretch justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col-reverse items-stretch justify-between gap-4 sm:flex-row sm:items-center">
           <p className="text-xs leading-6 text-muted-foreground sm:max-w-md">
             اطلاعات شما فقط برای بررسی اولیه و هماهنگی استفاده می‌شود و در اختیار اشخاص ثالث قرار نمی‌گیرد.
           </p>
+
           <button
             type="submit"
             disabled={status === 'submitting'}
