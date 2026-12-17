@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Copy, FileText, Loader2, ShieldAlert } from 'lucide-react';
 import { supabase, supabaseConfigured, REQUEST_TYPE_MAP } from '@/lib/supabase';
 import { generateUniqueRequestCode } from '@/lib/request-code';
@@ -79,6 +79,19 @@ export default function RequestForm({ kind }: RequestFormProps) {
   const [copied, setCopied] = useState(false);
   const [values, setValues] = useState<Record<string, string>>({});
   const [debugError, setDebugError] = useState('');
+
+  // مرجع کادر پیام موفقیت برای اسکرول خودکار
+  const successRef = useRef<HTMLDivElement>(null);
+
+  // اسکرول خودکار پس از ثبت موفق درخواست
+  useEffect(() => {
+    if (status === 'success') {
+      successRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }
+  }, [status]);
 
   const countries = useMemo(() => [...COUNTRIES].sort((a, b) => a.localeCompare(b, 'fa')), []);
   const text = KIND_TEXT[kind];
@@ -190,7 +203,10 @@ export default function RequestForm({ kind }: RequestFormProps) {
 
   if (status === 'success') {
     return (
-      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center md:p-12">
+      <div
+        ref={successRef}
+        className="rounded-2xl border border-emerald-200 bg-emerald-50 p-8 text-center md:p-12"
+      >
         <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" aria-hidden="true" />
         <h2 className="mt-4 text-xl font-bold text-emerald-900 md:text-2xl">
           درخواست شما با موفقیت ثبت شد
