@@ -1,4 +1,17 @@
+
 User-agent: *
 Allow: /
 
-Sitemap: https://kotajyar.com/sitemap-index.xml
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://kotajyar.ir/sitemap-0.xml
