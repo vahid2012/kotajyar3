@@ -1,0 +1,518 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'صادرات انواع نوشیدنی مجاز | HS Code، شرایط و بازارهای هدف';
+const description =
+  'صادرات نوشیدنی‌های مجاز شامل آب معدنی، آبمیوه، نوشابه، ماءالشعیر، نوشیدنی‌های گیاهی و سایر محصولات غیرالکلی؛ بررسی HS Code، استاندارد، مجوزها، بسته‌بندی و شرایط صادرات با کوتاژیار.';
+
+const articleUrl = 'https://kotajyar.ir/knowledge/beverage-export/';
+const whatsapp = 'https://wa.me/989143403431';
+
+const faqs = [
+  {
+    question: 'چه نوشیدنی‌هایی قابلیت صادرات دارند؟',
+    answer:
+      'آب معدنی و آب آشامیدنی بسته‌بندی‌شده، آبمیوه، نکتار، نوشابه‌های غیرالکلی، ماءالشعیر بدون الکل، نوشیدنی‌های گیاهی و برخی نوشیدنی‌های فوری و آماده مصرف، در صورت رعایت مقررات مبدأ و مقصد، می‌توانند موضوع صادرات باشند.',
+  },
+  {
+    question: 'کد HS انواع نوشیدنی‌ها چیست؟',
+    answer:
+      'کدهای اصلی شامل 2201 برای آب، 2009 برای آبمیوه و آب سبزیجات، 2202 برای بسیاری از نوشیدنی‌های غیرالکلی و 2101 برای برخی عصاره‌ها و فرآورده‌های قهوه، چای و مشابه آن است. کد دقیق به ترکیب، فرآوری، بسته‌بندی و شرح تعرفه بستگی دارد.',
+  },
+  {
+    question: 'برای صادرات نوشیدنی چه مجوزهایی لازم است؟',
+    answer:
+      'بسته به نوع محصول و کشور مقصد، ممکن است مجوزهای بهداشتی و تولید، گواهی سلامت، گواهی آنالیز، برچسب‌گذاری، اسناد گمرکی و مدارک مبدأ لازم باشد. الزامات باید پیش از ارسال با مراجع رسمی بررسی شوند.',
+  },
+  {
+    question: 'آیا صادرات نوشیدنی به کشورهای همسایه امکان‌پذیر است؟',
+    answer:
+      'بازارهای همسایه می‌توانند از نظر فاصله حمل و دسترسی تجاری قابل بررسی باشند؛ اما امکان ورود هر محصول به کشور مقصد به مقررات واردات، استانداردهای غذایی، ثبت محصول و شرایط خریدار بستگی دارد.',
+  },
+  {
+    question: 'برای دریافت قیمت صادراتی نوشیدنی چه اطلاعاتی لازم است؟',
+    answer:
+      'نوع نوشیدنی، برند یا مشخصات تولیدکننده، حجم سفارش، نوع و اندازه بسته‌بندی، کشور مقصد، زبان برچسب و شرایط تحویل باید مشخص شود.',
+  },
+  {
+    question: 'آیا نوشیدنی‌های الکلی نیز در این صفحه بررسی می‌شوند؟',
+    answer:
+      'خیر. تمرکز این صفحه بر نوشیدنی‌های غیرالکلی و محصولات مجاز برای صادرات است. هر محصول باید از نظر قوانین مبدأ، مقصد و محدودیت‌های تجاری به‌صورت جداگانه بررسی شود.',
+  },
+];
+
+const beverageGroups = [
+  {
+    code: '2201',
+    name: 'آب معدنی و آب آشامیدنی',
+    products: 'آب طبیعی یا مصنوعی، آب معدنی و آب گازدار بدون افزودن شکر یا طعم‌دهنده',
+    note: 'کدهای تفصیلی بر اساس نوع آب و ویژگی محصول تعیین می‌شوند.',
+  },
+  {
+    code: '2202',
+    name: 'نوشیدنی‌های غیرالکلی آماده مصرف',
+    products: 'نوشابه‌های غیرالکلی، آب‌های طعم‌دار و برخی نوشیدنی‌های آماده مصرف',
+    note: 'ترکیب، میزان شیرین‌کننده و ماهیت محصول در تعیین ردیف دقیق مؤثر است.',
+  },
+  {
+    code: '2009',
+    name: 'آبمیوه و آب سبزیجات',
+    products: 'آب پرتقال، سیب، انگور، انار و سایر آبمیوه‌ها و آب سبزیجات',
+    note: 'درصد آبمیوه، غلظت، تخمیر و افزودنی‌ها باید بررسی شوند.',
+  },
+  {
+    code: '2101',
+    name: 'عصاره و فرآورده‌های قهوه و چای',
+    products: 'برخی عصاره‌ها، کنسانتره‌ها و فرآورده‌های پایه قهوه، چای و مشابه',
+    note: 'این فصل شامل همه نوشیدنی‌های آماده قهوه و چای نیست.',
+  },
+  {
+    code: '2106',
+    name: 'برخی فرآورده‌های غذایی و پودرهای نوشیدنی',
+    products: 'برخی پودرها و ترکیبات آماده تهیه نوشیدنی',
+    note: 'طبقه‌بندی به ترکیب و ماهیت فرآورده بستگی دارد.',
+  },
+];
+---
+
+<Layout title={title} description={description} pathname="/knowledge/beverage-export/">
+  <Fragment slot="head">
+    <link rel="canonical" href={articleUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={articleUrl} />
+    <meta property="og:locale" content="fa_IR" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: title,
+        description,
+        mainEntityOfPage: articleUrl,
+        author: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+        publisher: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+        inLanguage: 'fa-IR',
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'صفحه اصلی', item: 'https://kotajyar.ir/' },
+          { '@type': 'ListItem', position: 2, name: 'مرکز دانش', item: 'https://kotajyar.ir/knowledge/' },
+          { '@type': 'ListItem', position: 3, name: 'صادرات انواع نوشیدنی مجاز', item: articleUrl },
+        ],
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      })}
+    />
+  </Fragment>
+
+  <main dir="rtl" class="bg-slate-50 text-slate-800">
+    <section class="relative overflow-hidden bg-slate-950 text-white">
+      <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl"></div>
+      <div class="absolute -bottom-32 -right-20 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <nav class="mb-7 flex flex-wrap gap-2 text-sm text-slate-300" aria-label="مسیر صفحه">
+          <a href="/" class="hover:text-emerald-300">صفحه اصلی</a>
+          <span>/</span>
+          <a href="/knowledge/" class="hover:text-emerald-300">مرکز دانش</a>
+          <span>/</span>
+          <span class="text-emerald-300">صادرات نوشیدنی</span>
+        </nav>
+
+        <div class="max-w-3xl">
+          <span class="inline-flex rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2 text-sm font-bold text-emerald-300">
+            خدمات بازرگانی و صادرات محصولات غذایی
+          </span>
+
+          <h1 class="mt-6 text-3xl font-black leading-tight md:text-5xl">
+            صادرات انواع نوشیدنی مجاز؛ از آب معدنی و آبمیوه تا نوشیدنی‌های غیرالکلی
+          </h1>
+
+          <p class="mt-6 text-base leading-9 text-slate-300 md:text-lg">
+            تولیدکننده نوشیدنی هستید یا به دنبال خریدار خارجی برای محصولات خود می‌گردید؟
+            کوتاژیار مسیر بررسی بازار هدف، مشخصات محصول، کد تعرفه HS، مدارک صادراتی،
+            بسته‌بندی و شرایط حمل را برای درخواست تجاری شما بررسی می‌کند.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer"
+              class="rounded-xl bg-emerald-400 px-7 py-4 font-extrabold text-slate-950 hover:bg-emerald-300">
+              ثبت درخواست صادرات نوشیدنی
+            </a>
+            <a href="#hs-codes"
+              class="rounded-xl border border-white/25 px-7 py-4 font-bold text-white hover:bg-white/10">
+              مشاهده کدهای HS
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="text-sm text-slate-400">گروه محصول</div>
+            <div class="mt-2 font-extrabold">نوشیدنی‌های غیرالکلی</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="text-sm text-slate-400">بررسی تجاری</div>
+            <div class="mt-2 font-extrabold">بازار هدف و خریدار</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="text-sm text-slate-400">بررسی فنی</div>
+            <div class="mt-2 font-extrabold">HS Code و استاندارد</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article class="min-w-0 space-y-10">
+
+        <section class="rounded-3xl border border-emerald-200 bg-emerald-50 p-6 md:p-8">
+          <h2 class="text-xl font-black text-slate-900">
+            چه نوشیدنی‌هایی برای صادرات قابل بررسی هستند؟
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            انواع آب معدنی و آشامیدنی بسته‌بندی‌شده، آبمیوه و نکتار، نوشابه‌های غیرالکلی،
+            ماءالشعیر بدون الکل، نوشیدنی‌های گیاهی، چای و قهوه آماده و برخی پودرهای
+            نوشیدنی می‌توانند در سبد صادراتی قرار بگیرند؛ مشروط بر اینکه محصول،
+            تولیدکننده و مسیر صادرات با مقررات مبدأ و کشور مقصد سازگار باشند.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            خدمات صادرات انواع نوشیدنی با کوتاژیار
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            صادرات نوشیدنی فقط ارسال یک محصول از کارخانه به مقصد خارجی نیست.
+            خریدار باید از کیفیت، ترکیبات، تاریخ مصرف، شرایط نگهداری، بسته‌بندی
+            و انطباق محصول با استانداردهای کشور واردکننده اطمینان داشته باشد.
+            از سوی دیگر، تولیدکننده نیز به اطلاعات دقیق درباره بازار هدف،
+            هزینه‌های لجستیک و الزامات ورود کالا نیاز دارد.
+          </p>
+          <p class="mt-3 leading-9 text-slate-700">
+            کوتاژیار درخواست‌های تجاری مرتبط با صادرات نوشیدنی را بر اساس نوع محصول،
+            حجم سفارش، کشور مقصد و شرایط موردنظر طرفین بررسی می‌کند. هدف، کمک به
+            شفاف‌سازی مسیر معامله و کاهش خطا در مراحل اولیه مذاکره و تأمین است.
+          </p>
+
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            {[
+              ['آب معدنی و آب آشامیدنی', 'بررسی صادرات آب بسته‌بندی‌شده، آب گازدار و محصولات مشابه'],
+              ['آبمیوه و نکتار', 'بررسی آبمیوه طبیعی، کنسانتره و نوشیدنی‌های میوه‌ای'],
+              ['نوشابه‌های غیرالکلی', 'بررسی نوشابه گازدار، نوشیدنی طعم‌دار و محصولات آماده مصرف'],
+              ['ماءالشعیر بدون الکل', 'بررسی مشخصات محصول، ترکیبات و الزامات بازار مقصد'],
+              ['نوشیدنی‌های گیاهی', 'بررسی دمنوش‌های آماده، عصاره‌ها و نوشیدنی‌های گیاهی'],
+              ['چای و قهوه آماده', 'بررسی نوشیدنی‌های آماده و برخی ترکیبات فوری چای و قهوه'],
+            ].map(([heading, detail]) => (
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 class="font-extrabold text-slate-900">{heading}</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">{detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="hs-codes">
+          <span class="text-sm font-bold text-emerald-700">طبقه‌بندی گمرکی</span>
+          <h2 class="mt-2 text-2xl font-black text-slate-900">
+            جدول HS Code انواع نوشیدنی و فرآورده‌های مرتبط
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            کد تعرفه HS برای شناسایی کالا در تجارت بین‌المللی استفاده می‌شود.
+            جدول زیر کدهای شش‌رقمی یا سطح فصل و ردیف اصلی مرتبط با گروه‌های
+            مختلف نوشیدنی را نشان می‌دهد. این کدها راهنمای اولیه‌اند و جایگزین
+            استعلام ردیف ملی کشور مبدأ و مقصد نیستند.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div class="grid grid-cols-[90px_1fr] bg-slate-900 px-5 py-4 font-bold text-white">
+              <div>HS Code</div>
+              <div>گروه محصول و دامنه کاربرد</div>
+            </div>
+            {beverageGroups.map((item) => (
+              <div class="grid grid-cols-[90px_1fr] gap-3 border-b border-slate-100 px-5 py-5 last:border-0">
+                <div class="font-black text-emerald-700" dir="ltr">{item.code}</div>
+                <div>
+                  <h3 class="font-extrabold text-slate-900">{item.name}</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-600">{item.products}</p>
+                  <p class="mt-2 text-xs leading-6 text-amber-800">{item.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+            <h3 class="font-extrabold text-amber-950">نکته مهم درباره کد تعرفه ماءالشعیر و نوشیدنی‌های مالت</h3>
+            <p class="mt-2 text-sm leading-8 text-amber-900">
+              ماءالشعیر بدون الکل و نوشیدنی‌های پایه مالت، بسته به ترکیب، فرآوری،
+              میزان الکل و مشخصات محصول ممکن است در ردیف‌های متفاوتی طبقه‌بندی شوند.
+              نباید صرفاً بر اساس نام تجاری محصول، کد تعرفه تعیین شود.
+            </p>
+          </div>
+
+          <p class="mt-5 text-sm leading-8 text-slate-600">
+            کدهای بالا برای شناسایی اولیه خانواده کالا هستند. تعیین HS Code شش‌رقمی
+            و ردیف هشت یا ده‌رقمی نهایی باید با بررسی ترکیبات، فرمولاسیون،
+            درصد مواد اولیه، فرآیند تولید و متن تعرفه رسمی انجام شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            مدارک و مجوزهای موردنیاز برای صادرات نوشیدنی
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            محصولات نوشیدنی به دلیل ارتباط مستقیم با سلامت مصرف‌کننده، ممکن است
+            مشمول الزامات بهداشتی و کنترل کیفیت باشند. نوع مدارک به محصول،
+            تولیدکننده، کشور مقصد و مقررات روز بستگی دارد.
+          </p>
+
+          <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            {[
+              ['مجوزهای تولید و بهداشت', 'مدارک قانونی تولید و عرضه محصول در مبدأ، حسب مورد'],
+              ['گواهی سلامت', 'گواهی‌های بهداشتی موردنیاز برای صادرات یا ورود به کشور مقصد'],
+              ['گواهی آنالیز (COA)', 'نتایج آزمون‌های مرتبط با ترکیبات و ویژگی‌های محصول'],
+              ['مشخصات فنی (TDS)', 'اطلاعات فنی، ترکیبات، ویژگی‌ها و شرایط نگهداری'],
+              ['گواهی مبدأ', 'مدرک تعیین کشور مبدأ کالا طبق مقررات مربوط'],
+              ['فاکتور و فهرست بسته‌بندی', 'اسناد تجاری شامل مقدار، ارزش، تعداد و نوع بسته‌ها'],
+              ['اسناد حمل و گمرکی', 'مدارک حمل و تشریفات صادراتی متناسب با مسیر معامله'],
+            ].map(([heading, detail]) => (
+              <div class="grid gap-2 border-b border-slate-100 px-5 py-4 last:border-0 sm:grid-cols-[180px_1fr]">
+                <div class="font-bold text-slate-900">{heading}</div>
+                <div class="text-sm leading-7 text-slate-600">{detail}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            استاندارد کیفیت و برچسب‌گذاری نوشیدنی صادراتی
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            یکی از عوامل مهم در پذیرش محصول در بازار خارجی، کامل و صحیح بودن
+            اطلاعات روی بسته‌بندی است. برچسب محصول باید مطابق مقررات کشور مقصد
+            تنظیم شود و اطلاعاتی مانند نام محصول، ترکیبات، حجم خالص، تاریخ تولید
+            و انقضا، شرایط نگهداری، مشخصات تولیدکننده و اطلاعات تغذیه‌ای را
+            در صورت الزام شامل شود.
+          </p>
+          <p class="mt-3 leading-9 text-slate-700">
+            زبان برچسب، نحوه درج آلرژن‌ها، افزودنی‌ها، شیرین‌کننده‌ها و ادعاهای
+            تغذیه‌ای نیز باید بررسی شود. درج عبارت‌هایی مانند طبیعی، ارگانیک،
+            بدون قند یا غنی‌شده بدون مدارک و انطباق با ضوابط مقصد می‌تواند
+            باعث بروز مشکل در پذیرش کالا شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            بسته‌بندی و حمل‌ونقل نوشیدنی برای صادرات
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            بسته‌بندی نوشیدنی باید متناسب با نوع محصول، وزن، حساسیت به نور و دما،
+            مدت حمل و روش جابه‌جایی انتخاب شود. بطری شیشه‌ای، بطری PET،
+            قوطی فلزی، پاکت چندلایه و بسته‌بندی‌های صنعتی از گزینه‌های رایج
+            در گروه‌های مختلف نوشیدنی هستند.
+          </p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-cyan-50 p-5">
+              <h3 class="font-extrabold text-slate-900">بسته‌بندی مقاوم</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">کاهش احتمال شکستگی، نشتی و آسیب در مسیر حمل</p>
+            </div>
+            <div class="rounded-2xl bg-emerald-50 p-5">
+              <h3 class="font-extrabold text-slate-900">کنترل دما</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">رعایت شرایط نگهداری برای محصولات حساس به دما</p>
+            </div>
+            <div class="rounded-2xl bg-amber-50 p-5">
+              <h3 class="font-extrabold text-slate-900">مدیریت تاریخ مصرف</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">هماهنگی عمر مفید محصول با زمان حمل و توزیع</p>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            بازارهای هدف صادرات نوشیدنی
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            انتخاب بازار هدف باید بر اساس تقاضای واقعی، قیمت رقبا، هزینه حمل،
+            تعرفه واردات، مقررات بهداشتی و قدرت توزیع خریدار انجام شود.
+            نزدیکی جغرافیایی به‌تنهایی دلیل کافی برای انتخاب یک کشور نیست.
+          </p>
+          <p class="mt-3 leading-9 text-slate-700">
+            کشورهای همسایه ایران و بازارهای منطقه‌ای می‌توانند برای بررسی اولیه
+            مناسب باشند؛ اما برای هر کشور باید شرایط ورود محصول، زبان و قالب
+            برچسب، ثبت یا تأییدیه‌های لازم، تعرفه واردات و کانال توزیع جداگانه
+            ارزیابی شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            قیمت صادراتی نوشیدنی چگونه محاسبه می‌شود؟
+          </h2>
+          <p class="mt-4 leading-9 text-slate-700">
+            قیمت صادراتی به نوع نوشیدنی، برند، کیفیت، مواد اولیه، ظرفیت تولید،
+            نوع بسته‌بندی، تعداد در کارتن، حجم سفارش، هزینه حمل، بیمه،
+            تعرفه‌ها و شرایط تحویل وابسته است. قیمت یک محصول بدون تعیین
+            حجم و محل تحویل، مبنای قابل اتکایی برای قرارداد نیست.
+          </p>
+          <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6">
+            <h3 class="font-extrabold text-slate-900">برای دریافت پیشنهاد تجاری آماده کنید:</h3>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+              <li>• نام و نوع دقیق نوشیدنی</li>
+              <li>• برند و مشخصات تولیدکننده</li>
+              <li>• حجم هر بطری، قوطی یا بسته</li>
+              <li>• تعداد کارتن یا مقدار سفارش</li>
+              <li>• کشور و شهر مقصد</li>
+              <li>• شرایط تحویل و روش پرداخت</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-slate-900">
+            مراحل همکاری برای صادرات نوشیدنی با کوتاژیار
+          </h2>
+          <div class="mt-6 space-y-4">
+            {[
+              ['۱', 'دریافت درخواست', 'نوع محصول، حجم، برند و کشور مقصد دریافت می‌شود.'],
+              ['۲', 'بررسی مشخصات و تعرفه', 'مشخصات کالا و HS Code احتمالی برای بررسی اولیه مشخص می‌شود.'],
+              ['۳', 'ارزیابی الزامات بازار', 'مقررات بهداشتی، برچسب‌گذاری، اسناد و شرایط ورود کالا بررسی می‌شوند.'],
+              ['۴', 'بررسی قیمت و لجستیک', 'هزینه‌های تجاری و روش حمل متناسب با سفارش ارزیابی می‌شوند.'],
+              ['۵', 'پیگیری مذاکره تجاری', 'در صورت امکان اجرا، شرایط معامله و تعهدات طرفین پیگیری می‌شود.'],
+            ].map(([number, heading, detail]) => (
+              <div class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-600 font-black text-white">
+                  {number}
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-slate-900">{heading}</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-600">{detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section class="rounded-3xl bg-slate-900 p-7 text-white md:p-9">
+          <span class="text-sm font-bold text-emerald-300">فرصت همکاری تجاری</span>
+          <h2 class="mt-3 text-2xl font-black">
+            تولیدکننده یا تأمین‌کننده نوشیدنی هستید؟
+          </h2>
+          <p class="mt-4 leading-9 text-slate-300">
+            برای بررسی صادرات آب معدنی، آبمیوه، نوشابه غیرالکلی، ماءالشعیر
+            بدون الکل و سایر نوشیدنی‌های مجاز، مشخصات محصول و مقصد موردنظر
+            را برای کوتاژیار ارسال کنید. درخواست شما از نظر اطلاعات فنی،
+            بازار هدف، تعرفه و شرایط اجرایی بررسی خواهد شد.
+          </p>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer"
+            class="mt-6 inline-flex rounded-xl bg-emerald-400 px-7 py-4 font-extrabold text-slate-950 hover:bg-emerald-300">
+            ارسال مشخصات محصول در واتساپ
+          </a>
+        </section>
+
+        <section id="faq">
+          <h2 class="text-2xl font-black text-slate-900">
+            سوالات متداول صادرات انواع نوشیدنی
+          </h2>
+          <div class="mt-6 space-y-3">
+            {faqs.map((faq) => (
+              <details class="group rounded-2xl border border-slate-200 bg-white p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  <span>{faq.question}</span>
+                  <span class="text-xl text-emerald-700 transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 class="text-xl font-black text-slate-900">
+            مطالب مرتبط در مرکز دانش کوتاژیار
+          </h2>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2">
+            <a href="/knowledge/" class="rounded-xl bg-slate-50 p-4 font-bold text-emerald-800 hover:bg-emerald-50">
+              مرکز دانش تجارت بین‌الملل
+            </a>
+            <a href="/knowledge/export-declaration/" class="rounded-xl bg-slate-50 p-4 font-bold text-emerald-800 hover:bg-emerald-50">
+              راهنمای اظهارنامه صادراتی
+            </a>
+            <a href="/knowledge/sodium-sulfate-export/" class="rounded-xl bg-slate-50 p-4 font-bold text-emerald-800 hover:bg-emerald-50">
+              صادرات سولفات سدیم
+            </a>
+            <a href="/knowledge/diesel-export/" class="rounded-xl bg-slate-50 p-4 font-bold text-emerald-800 hover:bg-emerald-50">
+              راهنمای صادرات گازوئیل
+            </a>
+          </div>
+        </section>
+
+        <p class="text-xs leading-7 text-slate-500">
+          سلب مسئولیت: اطلاعات تعرفه‌ای این صفحه برای راهنمایی اولیه است و
+          تعیین کد قطعی گمرکی محسوب نمی‌شود. کد نهایی باید با توجه به ترکیب،
+          فرآوری، مشخصات کالا و مقررات روز کشور مربوط از مرجع رسمی استعلام شود.
+          صادرات هر محصول نیز منوط به رعایت قوانین، مجوزها و محدودیت‌های
+          مبدأ و مقصد است. درج این محتوا به معنای تضمین خرید، فروش، تأمین
+          یا صدور مجوز صادرات نیست.
+        </p>
+      </article>
+
+      <aside class="space-y-5">
+        <div class="sticky top-6 space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="text-lg font-black text-slate-900">استعلام صادرات نوشیدنی</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-600">
+              برای بررسی درخواست، این اطلاعات را ارسال کنید:
+            </p>
+            <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+              <li>• نوع نوشیدنی</li>
+              <li>• برند یا تولیدکننده</li>
+              <li>• حجم و نوع بسته‌بندی</li>
+              <li>• مقدار قابل عرضه</li>
+              <li>• کشور مقصد</li>
+              <li>• قیمت پیشنهادی در مبدأ، در صورت وجود</li>
+            </ul>
+            <a href={whatsapp} target="_blank" rel="noopener noreferrer"
+              class="mt-6 block rounded-xl bg-emerald-600 px-5 py-3 text-center font-bold text-white hover:bg-emerald-700">
+              ثبت درخواست در واتساپ
+            </a>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 p-6 text-white">
+            <div class="text-sm font-bold text-emerald-300">کوتاژیار</div>
+            <h2 class="mt-3 text-lg font-black">خدمات تجارت بین‌الملل</h2>
+            <p class="mt-3 text-sm leading-7 text-slate-300">
+              بررسی درخواست‌های تأمین، صادرات، واردات و توسعه بازار بر اساس
+              اطلاعات واقعی هر پرونده تجاری.
+            </p>
+            <a href="/" class="mt-5 inline-block font-bold text-emerald-300 hover:text-emerald-200">
+              آشنایی با خدمات کوتاژیار ←
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</Layout>ج
