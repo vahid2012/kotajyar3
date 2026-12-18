@@ -3,8 +3,8 @@ export const SITE = {
   nameLatin: 'Kotajyar',
   tagline: 'Akay Holding',
   slogan: 'شفافیت در ارتباط، اطمینان در مسیر همکاری',
-  domain: 'kotajyar.com',
-  url: 'https://kotajyar.com',
+  domain: 'kotajyar.ir',
+  url: 'https://kotajyar.ir',
   description:
     'سامانه ثبت، بررسی اولیه و هماهنگی درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی، همراه با خدمات منبع‌یابی انواع محصولات برای بازارهای صادراتی و وارداتی.',
   ogImage: '/og-image.svg',
@@ -25,8 +25,9 @@ export type NavItem = { label: string; href: string };
 export const NAV_MAIN: NavItem[] = [
   { label: 'خانه', href: '/' },
   { label: 'درخواست‌ها', href: '/requests' },
-  { label: 'مراحل همکاری', href: '/how-it-works' },
   { label: 'خدمات و تعرفه‌ها', href: '/services' },
+  { label: 'مراحل همکاری', href: '/how-it-works' },
+  { label: 'مرکز دانش', href: '/knowledge/' },
   { label: 'درباره ما', href: '/about' },
   { label: 'تماس با ما', href: '/contact' },
 ];
@@ -38,7 +39,6 @@ export const NAV_FOOTER: NavItem[] = [
   { label: 'تعرفه خدمات و کارمزدها', href: '/fees' },
   { label: 'راهنمای بررسی مدارک', href: '/document-review' },
   { label: 'قوانین و حریم خصوصی', href: '/terms' },
-  { label: 'مرکز دانش', href: '/knowledge' },
 ];
 
 export const LEGAL_NOTE = `
