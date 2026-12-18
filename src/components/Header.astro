@@ -6,6 +6,7 @@ import Logo from './Logo.astro';
 import { NAV_MAIN, SITE } from '@/lib/site';
 
 const currentPath = Astro.url.pathname;
+
 const isActive = (href: string) =>
   href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href + '/');
 
@@ -16,6 +17,7 @@ const tradeMenus = [
     requestHref: '/request/import',
     requestLabel: 'ثبت درخواست واردات',
     description: 'راهنمای واردات، تأمین کالا و فرایندهای گمرکی',
+    children: [],
   },
   {
     label: 'صادرات و توسعه بازار',
@@ -23,6 +25,12 @@ const tradeMenus = [
     requestHref: '/request/export',
     requestLabel: 'ثبت درخواست صادرات',
     description: 'راهنمای صادرات، توسعه بازار و تشریفات گمرکی',
+    children: [
+      {
+        label: 'صادرات گازوئیل',
+        href: '/knowledge/diesel-export/',
+      },
+    ],
   },
 ];
 ---
@@ -63,10 +71,10 @@ const tradeMenus = [
           <li class="group relative">
             <Link
               href={item.href}
-              aria-current={isActive(item.href) ? 'page' : undefined}
+              aria-current={isActive(item.href) || item.children.some((child) => currentPath === child.href) ? 'page' : undefined}
               class:list={[
                 'flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
-                isActive(item.href) || currentPath.startsWith(item.requestHref)
+                isActive(item.href) || currentPath.startsWith(item.requestHref) || item.children.some((child) => currentPath === child.href)
                   ? 'text-navy-800'
                   : 'text-foreground/70 hover:bg-navy-800/5 hover:text-navy-800',
               ]}
@@ -79,12 +87,29 @@ const tradeMenus = [
 
             <div class="invisible absolute right-0 top-full z-50 w-72 translate-y-2 rounded-2xl border border-navy-100 bg-white p-3 opacity-0 shadow-xl transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
               <p class="px-3 py-2 text-xs leading-6 text-muted-foreground">{item.description}</p>
+
               <Link
                 href={item.href}
                 class="block rounded-xl px-3 py-3 text-sm font-bold text-navy-900 transition hover:bg-navy-50 hover:text-gold-600"
               >
                 مشاهده راهنمای تخصصی
               </Link>
+
+              {item.children.map((child) => (
+                <Link
+                  href={child.href}
+                  aria-current={currentPath === child.href ? 'page' : undefined}
+                  class:list={[
+                    'block rounded-xl px-3 py-3 text-sm font-semibold transition',
+                    currentPath === child.href
+                      ? 'bg-gold-50 text-gold-700'
+                      : 'text-navy-700 hover:bg-gold-50 hover:text-gold-700',
+                  ]}
+                >
+                  {child.label}
+                </Link>
+              ))}
+
               <Link
                 href={item.requestHref}
                 class="block rounded-xl px-3 py-3 text-sm font-semibold text-navy-700 transition hover:bg-gold-50 hover:text-gold-700"
@@ -149,7 +174,25 @@ const tradeMenus = [
             >
               {item.label}
             </Link>
+
             <p class="px-4 text-xs leading-6 text-muted-foreground">{item.description}</p>
+
+            {item.children.map((child) => (
+              <Link
+                href={child.href}
+                aria-current={currentPath === child.href ? 'page' : undefined}
+                class:list={[
+                  'block rounded-lg px-7 py-3 text-sm font-semibold transition',
+                  currentPath === child.href
+                    ? 'bg-gold-50 text-gold-700'
+                    : 'text-navy-700 hover:bg-gold-50 hover:text-gold-700',
+                ]}
+              >
+                <span class="ml-2 text-gold-600">↳</span>
+                {child.label}
+              </Link>
+            ))}
+
             <Link
               href={item.requestHref}
               class="block rounded-lg px-4 py-2 text-sm font-semibold text-gold-700 hover:bg-gold-50"
