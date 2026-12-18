@@ -1,0 +1,784 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'صادرات سولفات سدیم | HS Code، بازارهای هدف و شرایط صادرات';
+const description =
+  'راهنمای صادرات سولفات سدیم از ایران؛ بررسی HS Code 2833.11 و 2833.19، مشخصات فنی، کاربردها، مدارک صادرات، بسته‌بندی، حمل‌ونقل و روش پیدا کردن خریدار خارجی.';
+const pathname = '/knowledge/sodium-sulfate-export/';
+
+const faqs = [
+  {
+    question: 'کد تعرفه گمرکی سولفات سدیم چیست؟',
+    answer:
+      'در نظام هماهنگ‌شده گمرکی، کد 2833.11 برای دی‌سدیم سولفات و کد 2833.19 برای سایر سولفات‌های سدیم در نظر گرفته شده است. کد تعرفه نهایی و ردیف‌های ملی باید بر اساس مشخصات دقیق کالا و مقررات کشور مقصد بررسی شوند.',
+  },
+  {
+    question: 'سولفات سدیم در چه صنایعی مصرف می‌شود؟',
+    answer:
+      'سولفات سدیم در صنایع شوینده، شیشه‌سازی، نساجی، کاغذسازی و برخی فرایندهای شیمیایی کاربرد دارد. نوع مصرف به گرید، خلوص و مشخصات فنی محصول بستگی دارد.',
+  },
+  {
+    question: 'برای صادرات سولفات سدیم چه مدارکی لازم است؟',
+    answer:
+      'مدارک متداول شامل کارت بازرگانی معتبر، فاکتور تجاری، فهرست بسته‌بندی، اظهارنامه صادراتی، گواهی مبدأ و مدارک فنی محصول است. مدارک دقیق به مقررات ایران، کشور مقصد و شرایط قرارداد بستگی دارد.',
+  },
+  {
+    question: 'آیا سولفات سدیم بدون آب و سولفات سدیم آبدار کد یکسانی دارند؟',
+    answer:
+      'نباید صرفاً بر اساس نام تجاری محصول کد تعرفه تعیین کرد. ترکیب شیمیایی، شکل محصول، توضیحات ردیف تعرفه و قواعد طبقه‌بندی گمرکی باید بررسی شوند. برای تعیین کد قطعی، مشخصات فنی و نظر گمرک کشور مربوط ملاک است.',
+  },
+  {
+    question: 'چگونه می‌توان برای سولفات سدیم خریدار خارجی پیدا کرد؟',
+    answer:
+      'ابتدا باید بازار هدف و صنایع مصرف‌کننده مشخص شوند. سپس با تهیه مشخصات فنی، نمونه محصول، ظرفیت تأمین، شرایط بسته‌بندی و قیمت تحویل، می‌توان با واردکنندگان و مصرف‌کنندگان صنعتی مذاکره کرد.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'fa-IR',
+  mainEntityOfPage: `https://kotajyar.ir${pathname}`,
+  author: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+  about: [
+    { '@type': 'Thing', name: 'صادرات سولفات سدیم' },
+    { '@type': 'Thing', name: 'Sodium Sulfate' },
+    { '@type': 'Thing', name: 'HS Code 2833.11' },
+    { '@type': 'Thing', name: 'HS Code 2833.19' },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'صفحه اصلی',
+      item: 'https://kotajyar.ir/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'مرکز دانش',
+      item: 'https://kotajyar.ir/knowledge/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'صادرات سولفات سدیم',
+      item: `https://kotajyar.ir${pathname}`,
+    },
+  ],
+};
+---
+
+<Layout title={title} description={description} pathname={pathname}>
+  <Fragment slot="head">
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`https://kotajyar.ir${pathname}`} />
+    <meta property="og:locale" content="fa_IR" />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+  </Fragment>
+
+  <main dir="rtl" class="overflow-hidden bg-white text-slate-800">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-[#102b3f] text-white">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[35px] border-cyan-300"></div>
+        <div class="absolute -bottom-36 left-10 h-96 w-96 rounded-full border-[45px] border-emerald-300"></div>
+      </div>
+
+      <div class="container-site relative mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.3fr_0.7fr] md:items-center md:py-24">
+        <div>
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-100/10 px-4 py-2 text-xs font-bold text-cyan-100">
+            راهنمای تجارت مواد شیمیایی و معدنی
+          </div>
+
+          <h1 class="mb-6 text-3xl font-black leading-[1.8] md:text-5xl">
+            صادرات سولفات سدیم؛
+            <span class="text-cyan-300">از شناخت محصول تا فروش بین‌المللی</span>
+          </h1>
+
+          <p class="max-w-2xl text-base leading-9 text-slate-200 md:text-lg">
+            صادرات سولفات سدیم فقط پیدا کردن یک خریدار خارجی نیست. خریدار صنعتی
+            به کیفیت ثابت، آنالیز معتبر، قیمت قابل رقابت و تحویل قابل اتکا نیاز
+            دارد. اگر قصد ورود به این بازار را دارید، قبل از مذاکره باید بدانید
+            دقیقاً چه محصولی عرضه می‌کنید و مشتری در مقصد چه انتظاری دارد.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="/request/export"
+              class="rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-black text-[#102b3f] transition hover:bg-cyan-300"
+            >
+              بررسی درخواست صادرات
+            </a>
+            <a
+              href="#hs-code"
+              class="rounded-xl border border-white/30 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              مشاهده HS Code
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur">
+          <div class="mb-5 flex items-center justify-between">
+            <span class="text-sm font-bold text-cyan-200">شناسه محصول</span>
+            <span class="rounded-full bg-emerald-300/15 px-3 py-1 text-xs text-emerald-200">
+              کالای صنعتی
+            </span>
+          </div>
+
+          <div class="mb-5 rounded-2xl bg-white p-5 text-center text-[#102b3f]">
+            <div class="text-xs font-bold text-slate-500">نام انگلیسی</div>
+            <div class="mt-2 text-2xl font-black">Sodium Sulfate</div>
+            <div class="mt-3 text-sm font-semibold text-slate-500">Na₂SO₄</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-white/10 p-4">
+              <div class="text-xs text-slate-300">HS Code</div>
+              <div class="mt-2 text-xl font-black text-cyan-300">2833.11</div>
+              <div class="mt-1 text-xs text-slate-300">Disodium sulfate</div>
+            </div>
+            <div class="rounded-xl bg-white/10 p-4">
+              <div class="text-xs text-slate-300">HS Code</div>
+              <div class="mt-2 text-xl font-black text-cyan-300">2833.19</div>
+              <div class="mt-1 text-xs text-slate-300">Other sodium sulfates</div>
+            </div>
+          </div>
+
+          <p class="mt-4 text-xs leading-6 text-slate-300">
+            کد نهایی باید با توجه به ماهیت کالا، مشخصات فنی و تعرفه ملی کشور مقصد
+            تأیید شود.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="container-site mx-auto max-w-7xl px-5 py-14 md:py-20">
+      <div class="grid gap-10 md:grid-cols-[1fr_300px]">
+        <article class="min-w-0">
+          <div class="mb-4 text-sm font-bold text-cyan-700">راهنمای کاربردی صادرکنندگان</div>
+          <h2 class="mb-5 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+            سولفات سدیم چیست و چرا در تجارت بین‌المللی اهمیت دارد؟
+          </h2>
+
+          <p class="mb-5 leading-9 text-slate-600">
+            سولفات سدیم (Sodium Sulfate) یک ترکیب معدنی با فرمول شیمیایی
+            Na₂SO₄ است که در صنایع مختلف به‌عنوان ماده اولیه یا ماده کمکی
+            استفاده می‌شود. این محصول ممکن است به شکل بدون آب (Anhydrous) یا
+            آبدار، از جمله دکاهیدرات، عرضه شود. تفاوت این شکل‌ها فقط در نام
+            محصول نیست؛ مشخصات فنی و نیاز مصرف‌کننده نیز می‌تواند متفاوت باشد.
+          </p>
+
+          <p class="mb-5 leading-9 text-slate-600">
+            برای یک صادرکننده، اولین قدم شناخت بازار مصرف است. کارخانه شوینده،
+            تولیدکننده شیشه و واحد نساجی لزوماً یک نوع محصول با یک سطح خلوص،
+            اندازه ذرات یا میزان ناخالصی نمی‌خواهند. بنابراین فروش موفق از
+            جایی شروع می‌شود که محصول عرضه‌شده با نیاز واقعی خریدار تطبیق داده
+            شود.
+          </p>
+
+          <p class="leading-9 text-slate-600">
+            اگر هنوز در مرحله بررسی بازار هستید، مطالعه
+            <a href="/knowledge/sourcing/" class="font-bold text-cyan-700 underline decoration-cyan-300 underline-offset-4">
+              راهنمای تأمین و شناسایی منابع کالا
+            </a>
+            می‌تواند به ارزیابی تأمین‌کننده، کیفیت محصول و امکان اجرای معامله
+            کمک کند.
+          </p>
+        </article>
+
+        <aside class="h-fit rounded-2xl border border-slate-200 bg-slate-50 p-5">
+          <h3 class="mb-4 font-black text-slate-900">در این راهنما می‌خوانید</h3>
+          <ul class="space-y-3 text-sm leading-7 text-slate-600">
+            <li><a href="#applications" class="hover:text-cyan-700">کاربردهای صنعتی</a></li>
+            <li><a href="#hs-code" class="hover:text-cyan-700">کد تعرفه گمرکی</a></li>
+            <li><a href="#quality" class="hover:text-cyan-700">مشخصات و کنترل کیفیت</a></li>
+            <li><a href="#markets" class="hover:text-cyan-700">بازارهای هدف</a></li>
+            <li><a href="#documents" class="hover:text-cyan-700">مدارک صادرات</a></li>
+            <li><a href="#pricing" class="hover:text-cyan-700">قیمت‌گذاری و حمل</a></li>
+            <li><a href="#faq" class="hover:text-cyan-700">سؤالات متداول</a></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Applications -->
+    <section id="applications" class="bg-slate-50 py-16">
+      <div class="container-site mx-auto max-w-7xl px-5">
+        <div class="mb-10 max-w-3xl">
+          <span class="text-sm font-bold text-cyan-700">شناخت مشتری</span>
+          <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+            سولفات سدیم در چه صنایعی مصرف می‌شود؟
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            شناخت کاربردهای محصول به صادرکننده کمک می‌کند به‌جای ارسال پیام
+            تبلیغاتی عمومی، مستقیماً با واحد خرید صنعت مرتبط مذاکره کند.
+          </p>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-2xl">🧴</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">صنایع شوینده</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              در برخی فرمولاسیون‌های پودرهای شوینده، سولفات سدیم به‌عنوان ماده
+              پرکننده و تنظیم‌کننده ترکیب استفاده می‌شود. میزان خلوص و ویژگی‌های
+              فیزیکی محصول برای تولیدکننده اهمیت دارد.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-2xl">🪟</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">صنایع شیشه‌سازی</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              سولفات سدیم در برخی فرایندهای تولید شیشه به‌عنوان عامل کمک‌فرایندی
+              مصرف می‌شود. ناخالصی‌ها و ترکیب شیمیایی محصول باید با نیاز خط
+              تولید مطابقت داشته باشد.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-violet-50 text-2xl">🧵</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">صنایع نساجی</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              در بعضی فرایندهای رنگرزی و تکمیل نساجی از سولفات سدیم استفاده
+              می‌شود. کیفیت و یکنواختی محصول می‌تواند بر نتیجه فرایند اثرگذار باشد.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl">📄</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">صنایع کاغذسازی</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              ترکیبات سولفات سدیم در برخی فرایندهای شیمیایی مرتبط با تولید خمیر
+              کاغذ و بازیابی مواد شیمیایی مورد استفاده قرار می‌گیرند.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-2xl">⚗️</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">صنایع شیمیایی</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              سولفات سدیم می‌تواند ماده اولیه یا ماده کمکی در برخی فرایندهای
+              شیمیایی و آزمایشگاهی باشد. گرید موردنیاز باید پیش از عرضه مشخص شود.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">🏭</div>
+            <h3 class="mb-3 text-lg font-black text-slate-900">مصارف صنعتی دیگر</h3>
+            <p class="text-sm leading-8 text-slate-600">
+              بسته به مشخصات محصول و فرایند تولید، صنایع دیگری نیز ممکن است
+              خریدار این ماده باشند. تأیید کاربرد باید با واحد فنی مشتری انجام شود.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HS Code -->
+    <section id="hs-code" class="container-site mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="mb-8">
+        <span class="text-sm font-bold text-cyan-700">طبقه‌بندی گمرکی</span>
+        <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+          HS Code سولفات سدیم چیست؟
+        </h2>
+        <p class="mt-4 max-w-4xl leading-9 text-slate-600">
+          یکی از پرسش‌های مهم صادرکنندگان، کد تعرفه گمرکی سولفات سدیم است.
+          در نظام هماهنگ‌شده بین‌المللی (HS)، سولفات‌های سدیم در زیرعنوان‌های
+          2833.11 و 2833.19 طبقه‌بندی می‌شوند. انتخاب ردیف صحیح به ماهیت دقیق
+          محصول بستگی دارد.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-slate-200">
+        <div class="grid grid-cols-[125px_1fr] bg-[#102b3f] px-5 py-4 text-sm font-bold text-white">
+          <div>کد HS</div>
+          <div>شرح تعرفه</div>
+        </div>
+
+        <div class="grid grid-cols-[125px_1fr] items-center border-b border-slate-200 px-5 py-5">
+          <div class="text-lg font-black text-cyan-700">2833.11</div>
+          <div>
+            <div class="font-bold text-slate-900">Disodium sulphate</div>
+            <div class="mt-1 text-sm leading-7 text-slate-500">
+              دی‌سدیم سولفات
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-[125px_1fr] items-center bg-slate-50 px-5 py-5">
+          <div class="text-lg font-black text-cyan-700">2833.19</div>
+          <div>
+            <div class="font-bold text-slate-900">Other sodium sulphates</div>
+            <div class="mt-1 text-sm leading-7 text-slate-500">
+              سایر سولفات‌های سدیم
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-5">
+        <div class="font-black text-amber-900">نکته مهم درباره کد تعرفه</div>
+        <p class="mt-2 text-sm leading-8 text-amber-900/80">
+          کدهای فوق زیرعنوان‌های شش‌رقمی HS هستند. کشورها ممکن است در ادامه
+          این کدها، ردیف‌های ملی هشت‌رقمی یا ده‌رقمی داشته باشند. همچنین نباید
+          بدون بررسی اسناد فنی فرض کرد تمام شکل‌های آبدار و بدون آب محصول در
+          یک ردیف ملی قرار می‌گیرند. پیش از اظهار صادراتی، کد نهایی را با
+          کارشناس تعرفه و گمرک کشور مبدأ و مقصد تطبیق دهید.
+        </p>
+      </div>
+
+      <div class="mt-5 flex flex-wrap gap-3 text-sm">
+        <a
+          href="https://www.wcoomd.org/-/media/wco/public/global/pdf/topics/nomenclature/instruments-and-tools/hs-nomenclature-2022/2022/0628_2022e.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-cyan-700 underline underline-offset-4"
+        >
+          مشاهده طبقه‌بندی رسمی سازمان جهانی گمرک
+        </a>
+        <a
+          href="https://hts.usitc.gov/search?query=2833.11"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-cyan-700 underline underline-offset-4"
+        >
+          بررسی نمونه تعرفه ملی آمریکا
+        </a>
+      </div>
+
+      <p class="mt-5 text-sm leading-8 text-slate-500">
+        برای آشنایی بیشتر با فرایندهای گمرکی، مقاله
+        <a href="/knowledge/export-declaration/" class="font-bold text-cyan-700 underline underline-offset-4">
+          راهنمای اظهارنامه صادراتی و تشریفات گمرکی
+        </a>
+        را مطالعه کنید.
+      </p>
+    </section>
+
+    <!-- Quality -->
+    <section id="quality" class="bg-[#f2f7f8] py-16">
+      <div class="container-site mx-auto max-w-7xl px-5">
+        <div class="grid gap-10 md:grid-cols-2 md:items-center">
+          <div>
+            <span class="text-sm font-bold text-cyan-700">استاندارد محصول</span>
+            <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+              خریدار خارجی قبل از سفارش چه مشخصاتی را بررسی می‌کند؟
+            </h2>
+            <p class="mt-5 leading-9 text-slate-600">
+              در معاملات مواد شیمیایی، عبارت «سولفات سدیم با کیفیت بالا»
+              برای خریدار صنعتی کافی نیست. خریدار می‌خواهد بداند دقیقاً چه
+              محصولی تحویل می‌گیرد و آیا می‌تواند آن را در خط تولید خود استفاده کند.
+            </p>
+            <p class="mt-4 leading-9 text-slate-600">
+              به همین دلیل بهتر است پیش از ارسال پیشنهاد قیمت، برگه مشخصات فنی
+              (TDS) و گواهی آنالیز (COA) آماده باشد و اطلاعات آن با نمونه واقعی
+              محموله مطابقت داشته باشد.
+            </p>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 class="mb-5 text-lg font-black text-slate-900">موارد مهم در ارزیابی محصول</h3>
+            <div class="space-y-4">
+              {[
+                ['درصد خلوص', 'میزان Na₂SO₄ و حدود ناخالصی‌ها'],
+                ['رطوبت', 'میزان آب موجود در محصول'],
+                ['مواد نامحلول', 'میزان مواد نامحلول در آب'],
+                ['ترکیبات فرعی', 'کلرید، آهن و سایر ناخالصی‌های مورد توافق'],
+                ['اندازه ذرات', 'توزیع دانه‌بندی و شکل ظاهری محصول'],
+                ['رنگ و ظاهر', 'مطابقت با نمونه تأییدشده خریدار'],
+              ].map(([label, detail]) => (
+                <div class="flex items-start gap-3 border-b border-slate-100 pb-4 last:border-0 last:pb-0">
+                  <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-black text-emerald-700">✓</span>
+                  <div>
+                    <div class="font-bold text-slate-900">{label}</div>
+                    <div class="mt-1 text-sm leading-7 text-slate-500">{detail}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-cyan-200 bg-white p-5">
+          <p class="text-sm leading-8 text-slate-600">
+            <strong class="text-slate-900">توصیه اجرایی:</strong>
+            اعداد مربوط به خلوص، رطوبت، دانه‌بندی و ناخالصی‌ها را از روی
+            آنالیز واقعی تولیدکننده وارد پیشنهاد تجاری کنید. مشخصات فرضی یا
+            کپی‌شده از محصول دیگر می‌تواند باعث اختلاف در زمان تحویل و رد محموله شود.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Markets -->
+    <section id="markets" class="container-site mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="max-w-3xl">
+        <span class="text-sm font-bold text-cyan-700">توسعه بازار</span>
+        <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+          برای صادرات سولفات سدیم چه بازارهایی را بررسی کنیم؟
+        </h2>
+        <p class="mt-4 leading-9 text-slate-600">
+          انتخاب کشور مقصد باید بر اساس تقاضای واقعی، قیمت تمام‌شده، هزینه حمل،
+          تعرفه واردات، محدودیت‌های تجاری و امکان دریافت وجه انجام شود. صرفاً
+          همسایه بودن یک کشور به معنی بازار مناسب بودن آن نیست.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 p-6">
+          <div class="text-2xl">🌍</div>
+          <h3 class="mt-4 font-black text-slate-900">بازارهای منطقه‌ای</h3>
+          <p class="mt-3 text-sm leading-8 text-slate-600">
+            کشورهای همسایه و منطقه می‌توانند برای بررسی اولیه مناسب باشند؛
+            اما باید هزینه حمل زمینی، مقررات ورود کالا و رقبای تأمین‌کننده
+            ارزیابی شوند.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-6">
+          <div class="text-2xl">🏭</div>
+          <h3 class="mt-4 font-black text-slate-900">مراکز صنعتی</h3>
+          <p class="mt-3 text-sm leading-8 text-slate-600">
+            شناسایی کارخانه‌های شوینده، شیشه‌سازی و نساجی می‌تواند مسیر
+            مذاکره مستقیم با مصرف‌کننده نهایی را فراهم کند.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 p-6">
+          <div class="text-2xl">🚢</div>
+          <h3 class="mt-4 font-black text-slate-900">بازارهای دورتر</h3>
+          <p class="mt-3 text-sm leading-8 text-slate-600">
+            در بازارهای دورتر، مزیت قیمت باید هزینه حمل دریایی، بیمه،
+            بسته‌بندی، زمان تحویل و شرایط پرداخت را پوشش دهد.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-8 rounded-2xl bg-slate-900 p-6 text-white md:p-8">
+        <h3 class="text-xl font-black">چطور بازار هدف را انتخاب کنیم؟</h3>
+        <p class="mt-4 leading-9 text-slate-300">
+          قبل از انتخاب کشور، آمار واردات سولفات سدیم را با کدهای 2833.11 و
+          2833.19 در پایگاه‌های تجارت بین‌المللی بررسی کنید. سپس واردکنندگان
+          واقعی، تولیدکنندگان داخلی رقیب، تعرفه و هزینه لجستیک را مقایسه کنید.
+          آمار یک کد تعرفه را بدون بررسی شرح کالا به کل بازار سولفات سدیم تعمیم ندهید.
+        </p>
+      </div>
+    </section>
+
+    <!-- Documents -->
+    <section id="documents" class="bg-slate-50 py-16">
+      <div class="container-site mx-auto max-w-7xl px-5">
+        <div class="mb-9">
+          <span class="text-sm font-bold text-cyan-700">آمادگی صادرات</span>
+          <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+            مدارک و مراحل صادرات سولفات سدیم
+          </h2>
+          <p class="mt-4 max-w-3xl leading-8 text-slate-600">
+            آماده بودن اسناد از ابتدا، احتمال اختلاف در سفارش، ترخیص و تحویل را
+            کاهش می‌دهد. فهرست نهایی باید با مقررات روز و شرایط قرارداد تطبیق داده شود.
+          </p>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-2">
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="mb-5 font-black text-slate-900">مدارک متداول معامله</h3>
+            <ul class="space-y-4 text-sm leading-7 text-slate-600">
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> کارت بازرگانی و مجوزهای لازم صادرکننده</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> پیش‌فاکتور و قرارداد فروش</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> فاکتور تجاری (Commercial Invoice)</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> فهرست بسته‌بندی (Packing List)</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> گواهی مبدأ (Certificate of Origin)</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> گواهی آنالیز و برگه مشخصات فنی</li>
+              <li class="flex gap-3"><span class="text-emerald-600">✓</span> اظهارنامه صادراتی و اسناد حمل</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="mb-5 font-black text-slate-900">مراحل پیشنهادی اجرا</h3>
+            <ol class="space-y-5">
+              {[
+                ['۱', 'تأیید مشخصات محصول', 'دریافت آنالیز و بررسی نمونه با خریدار'],
+                ['۲', 'استعلام بازار و قیمت', 'مقایسه قیمت رقبا و هزینه‌های صادرات'],
+                ['۳', 'مذاکره و قرارداد', 'توافق بر مقدار، کیفیت، ارز و شرایط تحویل'],
+                ['۴', 'آماده‌سازی محموله', 'بسته‌بندی، کنترل کیفیت و تهیه اسناد'],
+                ['۵', 'اظهار و ارسال', 'انجام تشریفات گمرکی و حمل به مقصد'],
+              ].map(([number, heading, detail]) => (
+                <li class="flex gap-4">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 font-black text-cyan-800">{number}</span>
+                  <div>
+                    <div class="font-bold text-slate-900">{heading}</div>
+                    <div class="mt-1 text-sm leading-7 text-slate-500">{detail}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <p class="mt-6 text-sm leading-8 text-slate-500">
+          برای شناخت بهتر اسناد و تشریفات، این مطلب را هم ببینید:
+          <a href="/knowledge/export-declaration/" class="font-bold text-cyan-700 underline underline-offset-4">
+            راهنمای اظهارنامه صادراتی
+          </a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pricing and logistics -->
+    <section id="pricing" class="container-site mx-auto max-w-7xl px-5 py-16 md:py-20">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <span class="text-sm font-bold text-cyan-700">محاسبه اقتصادی معامله</span>
+          <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+            قیمت صادرات سولفات سدیم چگونه تعیین می‌شود؟
+          </h2>
+          <p class="mt-5 leading-9 text-slate-600">
+            قیمت صادراتی را نمی‌توان فقط از روی قیمت خرید کارخانه محاسبه کرد.
+            هزینه بسته‌بندی، بارگیری، حمل داخلی، تشریفات گمرکی، بیمه، حمل بین‌المللی،
+            هزینه‌های بانکی و حاشیه سود باید در محاسبه لحاظ شوند.
+          </p>
+          <p class="mt-4 leading-9 text-slate-600">
+            همچنین قیمت محصول بدون مشخص بودن گرید، خلوص، مقدار سفارش و محل تحویل،
+            برای تصمیم‌گیری خریدار کافی نیست. بهتر است پیشنهاد قیمت بر اساس
+            مشخصات دقیق کالا و یکی از قواعد تحویل مورد توافق در قرارداد تنظیم شود.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-[#102b3f] p-7 text-white">
+          <h3 class="mb-5 text-lg font-black">اجزای اصلی قیمت تمام‌شده</h3>
+          <div class="space-y-4">
+            {[
+              ['قیمت خرید محصول', 'قیمت درب کارخانه یا انبار'],
+              ['بسته‌بندی و بارگیری', 'کیسه، جامبوبگ و عملیات بارگیری'],
+              ['حمل داخلی', 'انتقال از محل تولید تا مرز یا بندر'],
+              ['هزینه‌های صادرات', 'اسناد، تشریفات و هزینه‌های مرتبط'],
+              ['حمل و بیمه بین‌المللی', 'بر اساس مسیر و نوع قرارداد'],
+              ['سود و ریسک معامله', 'هزینه سرمایه و ریسک‌های اجرایی'],
+            ].map(([label, detail]) => (
+              <div class="flex items-start justify-between gap-4 border-b border-white/15 pb-3 last:border-0">
+                <div class="font-bold">{label}</div>
+                <div class="max-w-40 text-left text-xs leading-6 text-slate-300">{detail}</div>
+              </div>
+            ))}
+          </div>
+          <p class="mt-5 rounded-xl bg-white/10 p-4 text-sm leading-7 text-cyan-100">
+            هیچ قیمت ثابتی را بدون استعلام روز، مشخصات فنی و مسیر حمل به‌عنوان
+            قیمت قطعی صادرات اعلام نکنید.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-slate-200 p-6">
+        <h3 class="text-lg font-black text-slate-900">بسته‌بندی و حمل سولفات سدیم</h3>
+        <p class="mt-4 leading-9 text-slate-600">
+          نوع بسته‌بندی باید با سفارش خریدار، روش حمل، امکانات تخلیه و شرایط
+          نگهداری هماهنگ باشد. کیسه‌های صنعتی، بسته‌بندی‌های بزرگ و حمل فله‌ای
+          ممکن است در معاملات مختلف مطرح شوند؛ اما انتخاب نهایی باید بر اساس
+          مشخصات محصول و توافق طرفین صورت گیرد. جلوگیری از نفوذ رطوبت، آلودگی
+          و آسیب بسته‌ها در طول حمل اهمیت دارد.
+        </p>
+      </div>
+    </section>
+
+    <!-- AI search optimization -->
+    <section class="bg-[#eaf4f5] py-16">
+      <div class="container-site mx-auto max-w-7xl px-5">
+        <div class="max-w-3xl">
+          <span class="text-sm font-bold text-cyan-700">پاسخ سریع و قابل استناد</span>
+          <h2 class="mt-3 text-2xl font-black leading-10 text-slate-900 md:text-3xl">
+            خلاصه صادرات سولفات سدیم برای تصمیم‌گیری سریع
+          </h2>
+          <p class="mt-4 leading-8 text-slate-600">
+            اگر می‌خواهید در زمان کوتاه تصویر روشنی از این کالا داشته باشید،
+            نکات زیر را در نظر بگیرید:
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">نام محصول</div>
+            <p class="mt-2 font-black text-slate-900">سولفات سدیم (Sodium Sulfate)</p>
+          </div>
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">فرمول شیمیایی</div>
+            <p class="mt-2 font-black text-slate-900">Na₂SO₄</p>
+          </div>
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">کدهای HS مرتبط</div>
+            <p class="mt-2 font-black text-slate-900">2833.11 و 2833.19</p>
+          </div>
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">صنایع مصرف‌کننده</div>
+            <p class="mt-2 font-black text-slate-900">شوینده، شیشه، نساجی و کاغذ</p>
+          </div>
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">اسناد فنی مهم</div>
+            <p class="mt-2 font-black text-slate-900">COA و TDS</p>
+          </div>
+          <div class="rounded-xl border border-cyan-100 bg-white p-5">
+            <div class="text-xs font-bold text-cyan-700">عامل کلیدی فروش</div>
+            <p class="mt-2 font-black text-slate-900">کیفیت ثابت، قیمت رقابتی و تحویل مطمئن</p>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl border-r-4 border-cyan-600 bg-white p-5">
+          <p class="text-sm leading-8 text-slate-600">
+            پاسخ کوتاه: صادرات سولفات سدیم زمانی توجیه اقتصادی دارد که مشخصات
+            فنی محصول با نیاز خریدار خارجی تطبیق داشته باشد و پس از محاسبه
+            تمام هزینه‌های حمل، گمرک و تحویل، حاشیه سود قابل قبول باقی بماند.
+            کد تعرفه نیز باید بر اساس نوع دقیق محصول تأیید شود.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Internal links -->
+    <section class="container-site mx-auto max-w-7xl px-5 py-16">
+      <h2 class="text-2xl font-black text-slate-900">مطالب مرتبط در مرکز دانش کوتاژیار</h2>
+      <p class="mt-3 leading-8 text-slate-600">
+        برای تکمیل مسیر صادرات، پیشنهاد می‌شود راهنماهای مرتبط با تأمین کالا،
+        اظهارنامه و توسعه تجارت را نیز مطالعه کنید.
+      </p>
+
+      <div class="mt-7 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <a href="/knowledge/export-declaration/" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+          <div class="text-xs font-bold text-cyan-700">تشریفات گمرکی</div>
+          <h3 class="mt-3 font-black text-slate-900 group-hover:text-cyan-700">راهنمای اظهارنامه صادراتی</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">آشنایی با فرایند اظهار کالا و اسناد صادرات.</p>
+        </a>
+
+        <a href="/knowledge/sourcing/" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+          <div class="text-xs font-bold text-cyan-700">تأمین کالا</div>
+          <h3 class="mt-3 font-black text-slate-900 group-hover:text-cyan-700">راهنمای تأمین و شناسایی منابع کالا</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">ارزیابی تأمین‌کننده و بررسی قابلیت عرضه محصول.</p>
+        </a>
+
+        <a href="/knowledge/diesel-export/" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+          <div class="text-xs font-bold text-cyan-700">تجارت صادراتی</div>
+          <h3 class="mt-3 font-black text-slate-900 group-hover:text-cyan-700">راهنمای صادرات گازوئیل</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">آشنایی با ملاحظات تأمین و صادرات یک کالای دیگر.</p>
+        </a>
+
+        <a href="/knowledge/import-declaration/" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+          <div class="text-xs font-bold text-cyan-700">واردات و گمرک</div>
+          <h3 class="mt-3 font-black text-slate-900 group-hover:text-cyan-700">راهنمای اظهارنامه وارداتی</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">آشنایی با اسناد و فرایندهای مرتبط با گمرک.</p>
+        </a>
+
+        <a href="/knowledge/" class="group rounded-2xl border border-slate-200 p-5 transition hover:-translate-y-1 hover:border-cyan-300 hover:shadow-lg">
+          <div class="text-xs font-bold text-cyan-700">آموزش تجارت</div>
+          <h3 class="mt-3 font-black text-slate-900 group-hover:text-cyan-700">مرکز دانش کوتاژیار</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-500">مطالعه سایر راهنماهای تجارت بین‌الملل.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-[#102b3f] py-16 text-white">
+      <div class="container-site mx-auto max-w-5xl px-5 text-center">
+        <span class="text-sm font-bold text-cyan-300">شروع مذاکره تجاری</span>
+        <h2 class="mt-4 text-2xl font-black leading-10 md:text-3xl">
+          برای صادرات سولفات سدیم برنامه دارید؟
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl leading-9 text-slate-300">
+          اگر تولیدکننده، تأمین‌کننده یا خریدار سولفات سدیم هستید، اطلاعات
+          اولیه محصول، مقدار موردنظر، مشخصات فنی و کشور مقصد را ارسال کنید
+          تا امکان بررسی مسیر تجاری و الزامات معامله ارزیابی شود.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a
+            href="/request/export"
+            class="rounded-xl bg-cyan-400 px-7 py-4 font-black text-[#102b3f] transition hover:bg-cyan-300"
+          >
+            ثبت درخواست صادرات
+          </a>
+          <a
+            href="https://wa.me/989143403431?text=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C%20%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA%20%D8%B3%D9%88%D9%84%D9%81%D8%A7%D8%AA%20%D8%B3%D8%AF%DB%8C%D9%85"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-xl border border-white/30 px-7 py-4 font-bold text-white transition hover:bg-white/10"
+          >
+            ارتباط در واتساپ
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container-site mx-auto max-w-5xl px-5 py-16">
+      <div class="mb-8 text-center">
+        <span class="text-sm font-bold text-cyan-700">پرسش و پاسخ</span>
+        <h2 class="mt-3 text-2xl font-black text-slate-900 md:text-3xl">
+          سؤالات متداول درباره صادرات سولفات سدیم
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        {faqs.map((faq) => (
+          <details class="group rounded-2xl border border-slate-200 bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold leading-8 text-slate-900">
+              {faq.question}
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-lg text-cyan-700 transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+              {faq.answer}
+            </p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="border-t border-slate-200 bg-slate-50 py-8">
+      <div class="container-site mx-auto max-w-7xl px-5">
+        <p class="text-xs leading-7 text-slate-500">
+          توضیح حقوقی و تجاری: این مقاله با هدف آشنایی اولیه با صادرات سولفات
+          سدیم تهیه شده است و به‌معنای اعلام موجودی، نمایندگی تولیدکننده،
+          تضمین خرید، تضمین فروش یا تضمین مجوز و ترخیص نیست. کد تعرفه، مقررات
+          صادرات، محدودیت‌های تجاری، اسناد و شرایط ورود کالا ممکن است بر اساس
+          کشور و زمان تغییر کنند. پیش از انجام معامله، اطلاعات را از مراجع
+          رسمی و کارشناسان مربوط استعلام کنید.
+        </p>
+      </div>
+    </section>
+  </main>
+</Layout>
