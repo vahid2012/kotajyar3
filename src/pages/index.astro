@@ -1,3 +1,4 @@
+
 ---
 import Layout from '@/layouts/Layout.astro';
 import Link from '@/components/Link.astro';
@@ -16,91 +17,184 @@ import {
   Eye,
   FileCheck2,
   ArrowLeft,
-  Inbox,
   Phone,
   Mail,
   MapPin,
   Factory,
   Search,
+  BookOpen,
+  ArrowUpLeft,
+  HelpCircle,
+  FileText,
 } from 'lucide-react';
 
-const title = 'کوتاژیار؛ بستری برای ثبت و هماهنگی درخواست‌های تجاری';
-const description = SITE.description;
+const title = 'کوتاژیار | سامانه ثبت درخواست‌های صادرات و واردات';
+const description =
+  'کوتاژیار، سامانه ثبت و بررسی اولیه درخواست‌های مرتبط با کوتاژ صادراتی و وارداتی، منبع‌یابی کالا و هماهنگی ارتباط میان خریداران، فروشندگان و تأمین‌کنندگان تجاری.';
 
 const steps = [
   {
     icon: ClipboardList,
-    title: 'ثبت درخواست',
-    text: 'مشخصات کالا، کشور مورد نظر و شرایط معامله را در فرم کوتاژ صادراتی یا وارداتی ثبت می‌کنید.',
+    title: '۱. ثبت درخواست تجاری',
+    text: 'نوع درخواست صادراتی یا وارداتی، مشخصات کالا، مقدار، کشور مبدأ یا مقصد و اطلاعات موردنیاز را در فرم اختصاصی سامانه ثبت کنید.',
   },
   {
     icon: FileCheck2,
-    title: 'بررسی اولیه',
-    text: 'کارشناسان کوتاژیار اطلاعات درخواست را بررسی و در صورت نیاز برای تکمیل جزئیات با شما تماس می‌گیرند.',
+    title: '۲. بررسی اولیه اطلاعات',
+    text: 'اطلاعات ثبت‌شده از نظر کامل بودن و امکان پیگیری اولیه بررسی می‌شود. در صورت نیاز، برای دریافت توضیحات بیشتر با شما تماس می‌گیریم.',
   },
   {
     icon: Handshake,
-    title: 'هماهنگی و ارتباط تجاری',
-    text: 'در صورت امکان‌سنجی اولیه، مسیر ارتباط تجاری بین طرفین هماهنگ و مراحل بعدی مشخص می‌شود.',
+    title: '۳. هماهنگی ارتباط تجاری',
+    text: 'در صورت امکان، درخواست برای بررسی فرصت همکاری و هماهنگی ارتباط میان طرف‌های تجاری پیگیری می‌شود.',
+  },
+];
+
+const services = [
+  {
+    icon: Ship,
+    title: 'درخواست‌های صادراتی',
+    text: 'ثبت مشخصات کالا و شرایط عرضه برای معرفی فرصت‌های صادراتی و پیگیری ارتباط با خریداران بالقوه.',
+    href: '/request/export',
+    label: 'ثبت درخواست صادراتی',
+  },
+  {
+    icon: PackageSearch,
+    title: 'درخواست‌های وارداتی',
+    text: 'ثبت کالای موردنیاز، کشور تأمین و مشخصات اولیه برای پیگیری منبع‌یابی و ارتباط با تأمین‌کنندگان.',
+    href: '/request/import',
+    label: 'ثبت درخواست وارداتی',
+  },
+  {
+    icon: Search,
+    title: 'منبع‌یابی محصولات',
+    text: 'پیگیری شناسایی کالا، تولیدکننده، تأمین‌کننده یا بازار هدف متناسب با نیاز تجاری متقاضی.',
+    href: '/services',
+    label: 'مشاهده خدمات',
+  },
+  {
+    icon: FileCheck2,
+    title: 'بررسی اولیه اسناد',
+    text: 'دریافت اطلاعات و بررسی اولیه درخواست‌های مرتبط با اسناد تجاری در محدوده خدمات سامانه.',
+    href: '/document-review',
+    label: 'درخواست بررسی اسناد',
   },
 ];
 
 const trustItems = [
   {
     icon: Eye,
-    title: 'شفافیت در ارتباط',
-    text: 'در هر مرحله می‌دانید درخواست شما در چه وضعیتی است و گام بعدی چیست. شعار ما، روش کار ماست.',
+    title: 'شفافیت در فرایند',
+    text: 'مراحل ثبت و پیگیری درخواست مشخص است و تلاش می‌کنیم وضعیت درخواست و گام بعدی را به متقاضی اطلاع دهیم.',
   },
   {
     icon: ShieldCheck,
-    title: 'بدون ادعای بی‌مورد',
-    text: 'کوتاژیار بازوی تجاری Akay Holding است؛ نه اداره‌ای دولتی و نه واسطهٔ تأیید مدارک گمرکی. ادعای تأیید رسمی نمی‌کنیم.',
+    title: 'مرزبندی روشن خدمات',
+    text: 'کوتاژیار یک بستر تجاری خصوصی است و جایگزین گمرک، بانک، سازمان‌های دولتی یا مراجع رسمی تأیید اسناد نیست.',
   },
   {
     icon: MessageSquare,
-    title: 'پشتیبانی پاسخ‌گو',
-    text: 'تیم پشتیبانی از طریق واتس‌اپ و تلفن دفتر در دسترس است و روند بررسی درخواست شما را توضیح می‌دهد.',
+    title: 'ارتباط و پشتیبانی',
+    text: 'برای راهنمایی درباره ثبت درخواست، تکمیل اطلاعات و مراحل پیگیری می‌توانید از راه‌های ارتباطی سامانه استفاده کنید.',
+  },
+];
+
+const faqs = [
+  {
+    question: 'کوتاژیار چه خدماتی ارائه می‌دهد؟',
+    answer:
+      'کوتاژیار بستری برای ثبت و بررسی اولیه درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی، منبع‌یابی محصولات و هماهنگی ارتباط تجاری میان متقاضیان است.',
+  },
+  {
+    question: 'چگونه درخواست صادراتی ثبت کنم؟',
+    answer:
+      'از بخش درخواست کوتاژ صادراتی وارد فرم شوید و اطلاعات کالا، مقدار، کشور مقصد و مشخصات موردنیاز را ثبت کنید. پس از ارسال، درخواست برای بررسی اولیه پیگیری می‌شود.',
+  },
+  {
+    question: 'چگونه کالای موردنیاز برای واردات را اعلام کنم؟',
+    answer:
+      'از صفحه درخواست کوتاژ وارداتی استفاده کنید و مشخصات کالای موردنیاز، مقدار، کشور یا شرایط تأمین را تا حد امکان دقیق وارد کنید.',
+  },
+  {
+    question: 'آیا ثبت درخواست به معنی تضمین انجام معامله است؟',
+    answer:
+      'خیر. ثبت درخواست فقط آغاز فرایند بررسی اولیه و پیگیری ارتباط تجاری است. انجام معامله، توافق طرفین و تحقق شرایط تجاری تضمین نمی‌شود.',
+  },
+  {
+    question: 'آیا کوتاژیار مرجع رسمی تأیید اسناد گمرکی است؟',
+    answer:
+      'خیر. کوتاژیار یک بستر خصوصی برای ثبت درخواست و هماهنگی تجاری است و تأیید رسمی اسناد یا اصالت مدارک توسط مراجع قانونی را انجام نمی‌دهد.',
+  },
+  {
+    question: 'برای پیگیری درخواست چه کاری باید انجام دهم؟',
+    answer:
+      'پس از ثبت درخواست، در صورت نیاز به اطلاعات تکمیلی یا هماهنگی، تیم پشتیبانی از راه‌های ارتباطی اعلام‌شده با شما تماس می‌گیرد.',
   },
 ];
 ---
+
 <Layout title={title} description={description} pathname="/">
   <!-- Hero -->
   <section class="hero-gradient relative overflow-hidden">
-    <div class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-navy-200/30 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-gold-300/20 blur-3xl" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-navy-200/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-gold-300/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
 
     <div class="container-site relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
       <div class="animate-fade-up">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/70 px-4 py-1.5 text-xs font-bold text-navy-700">
-            <Globe2 className="h-4 w-4 text-gold-600" aria-hidden="true" />
-            سامانه هماهنگی درخواست‌های تجاری
-          </span>
-        </div>
-        <h1 class="mt-6 text-3xl font-bold leading-[1.6] text-navy-950 md:text-[2.6rem] md:leading-[1.6]">
-          کوتاژیار؛ بستری برای ثبت و هماهنگی
-          <span class="text-gradient-gold">درخواست‌های تجاری</span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/70 px-4 py-2 text-xs font-bold text-navy-700">
+          <Globe2 class="h-4 w-4 text-gold-600" aria-hidden="true" />
+          سامانه ثبت و هماهنگی درخواست‌های تجاری
+        </span>
+
+        <h1 class="mt-6 text-3xl font-bold leading-[1.7] text-navy-950 md:text-[2.6rem] md:leading-[1.6]">
+          کوتاژیار؛ سامانه‌ای برای
+          <span class="text-gradient-gold">صادرات، واردات و ارتباط تجاری</span>
         </h1>
-        <p class="mt-5 max-w-xl leading-9 text-foreground/75 md:text-lg">
-          سامانه ثبت، بررسی اولیه و هماهنگی درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی، همراه با خدمات منبع‌یابی انواع محصولات برای بازارهای صادراتی و وارداتی.
+
+        <p class="mt-5 max-w-xl text-base leading-9 text-foreground/75 md:text-lg">
+          درخواست‌های مرتبط با کوتاژ صادراتی و وارداتی خود را به‌صورت ساختارمند ثبت کنید.
+          از بررسی اولیه اطلاعات تا منبع‌یابی محصولات و هماهنگی ارتباط با خریداران،
+          فروشندگان و تأمین‌کنندگان تجاری، مسیر پیگیری را در کوتاژیار آغاز کنید.
         </p>
+
         <p class="mt-6 flex items-center gap-2 text-sm font-bold text-navy-700">
           <span class="inline-block h-px w-8 bg-gold-500" aria-hidden="true"></span>
           {SITE.slogan}
         </p>
+
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button href="/request/export" variant="gold" size="lg">درخواست کوتاژ صادراتی</Button>
-          <Button href="/request/import" variant="primary" size="lg">درخواست کوتاژ وارداتی</Button>
+          <Button href="/request/export" variant="gold" size="lg">
+            ثبت درخواست صادراتی
+          </Button>
+          <Button href="/request/import" variant="primary" size="lg">
+            ثبت درخواست وارداتی
+          </Button>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link href="/how-it-works" class="font-semibold text-navy-700 hover:text-gold-600">
+            راهنمای مراحل همکاری ←
+          </Link>
+          <Link href="/services" class="font-semibold text-navy-700 hover:text-gold-600">
+            خدمات کوتاژیار ←
+          </Link>
         </div>
       </div>
 
-      <!-- Logo emblem visual -->
       <div class="relative mx-auto hidden w-full max-w-md lg:block" aria-hidden="true">
         <div class="animate-float-slow relative rounded-[2.5rem] border border-navy-100 bg-white/60 p-10 shadow-2xl shadow-navy-900/10 backdrop-blur">
           <Logo class="mx-auto h-40 w-40 text-navy-900" />
           <div class="mt-6 text-center">
             <p class="text-2xl font-bold text-navy-900">کوتاژیار</p>
-            <p class="mt-1 text-xs font-semibold tracking-[0.35em] text-gold-600">KOTAJYAR</p>
+            <p class="mt-1 text-xs font-semibold tracking-[0.35em] text-gold-600">
+              KOTAJYAR
+            </p>
             <p class="mt-3 text-xs text-muted-foreground">واحدی از Akay Holding</p>
           </div>
         </div>
@@ -112,44 +206,67 @@ const trustItems = [
     </div>
   </section>
 
-  <!-- Entry cards -->
-  <section class="container-site relative z-10 -mt-4 pb-4 md:-mt-8">
+  <!-- Main services -->
+  <section class="container-site relative z-10 -mt-4 pb-8 md:-mt-8">
     <div class="grid gap-6 md:grid-cols-2">
-      <Link
-        href="/request/export"
-        class="group relative overflow-hidden rounded-3xl border border-navy-100 bg-navy-800 p-8 shadow-xl shadow-navy-900/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl md:p-10"
-      >
-        <div class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gold-500/15 blur-2xl transition group-hover:bg-gold-500/25" aria-hidden="true"></div>
-        <div class="flex items-start justify-between">
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
-            <Ship className="h-7 w-7" aria-hidden="true" />
-          </span>
-          <ArrowLeft className="h-6 w-6 text-navy-100/50 transition-all group-hover:-translate-x-1 group-hover:text-gold-400" aria-hidden="true" />
-        </div>
-        <h2 class="mt-6 text-2xl font-bold text-white">درخواست کوتاژ صادراتی</h2>
-        <p class="mt-3 leading-8 text-navy-100/80">
-          کالای خود را برای بازارهای مقصد ثبت کنید؛ از بررسی اولیه تا هماهنگی ارتباط تجاری با خریداران خارجی.
-        </p>
-        <span class="mt-6 inline-block text-sm font-bold text-gold-400">ثبت درخواست صادراتی ←</span>
-      </Link>
+      {services.slice(0, 2).map((item, index) => (
+        <Link
+          href={item.href}
+          class:list={[
+            'group relative overflow-hidden rounded-3xl border p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl md:p-10',
+            index === 0
+              ? 'border-navy-100 bg-navy-800 shadow-navy-900/20'
+              : 'border-navy-100 bg-white shadow-navy-900/10',
+          ]}
+        >
+          <div class="flex items-start justify-between">
+            <span
+              class:list={[
+                'flex h-14 w-14 items-center justify-center rounded-2xl',
+                index === 0
+                  ? 'bg-gold-500/15 text-gold-400'
+                  : 'bg-navy-50 text-navy-700',
+              ]}
+            >
+              <item.icon class="h-7 w-7" aria-hidden="true" />
+            </span>
+            <ArrowLeft
+              class:list={[
+                'h-6 w-6 transition-all group-hover:-translate-x-1',
+                index === 0 ? 'text-gold-400' : 'text-navy-300',
+              ]}
+              aria-hidden="true"
+            />
+          </div>
 
-      <Link
-        href="/request/import"
-        class="group relative overflow-hidden rounded-3xl border border-navy-100 bg-white p-8 shadow-xl shadow-navy-900/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl md:p-10"
-      >
-        <div class="pointer-events-none absolute -left-10 -top-10 h-40 w-40 rounded-full bg-navy-100/60 blur-2xl transition group-hover:bg-navy-200/70" aria-hidden="true"></div>
-        <div class="flex items-start justify-between">
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 text-navy-700">
-            <PackageSearch className="h-7 w-7" aria-hidden="true" />
+          <h2
+            class:list={[
+              'mt-6 text-2xl font-bold',
+              index === 0 ? 'text-white' : 'text-navy-900',
+            ]}
+          >
+            {item.title}
+          </h2>
+
+          <p
+            class:list={[
+              'mt-3 leading-8',
+              index === 0 ? 'text-navy-100/80' : 'text-foreground/70',
+            ]}
+          >
+            {item.text}
+          </p>
+
+          <span
+            class:list={[
+              'mt-6 inline-block text-sm font-bold',
+              index === 0 ? 'text-gold-400' : 'text-navy-700',
+            ]}
+          >
+            {item.label} ←
           </span>
-          <ArrowLeft className="h-6 w-6 text-navy-200 transition-all group-hover:-translate-x-1 group-hover:text-navy-700" aria-hidden="true" />
-        </div>
-        <h2 class="mt-6 text-2xl font-bold text-navy-900">درخواست کوتاژ وارداتی</h2>
-        <p class="mt-3 leading-8 text-foreground/70">
-          کالای مورد نیاز خود را برای واردات ثبت کنید؛ از منبع‌یابی تولیدکننده تا هماهنگی ارتباط تجاری.
-        </p>
-        <span class="mt-6 inline-block text-sm font-bold text-navy-700">ثبت درخواست وارداتی ←</span>
-      </Link>
+        </Link>
+      ))}
     </div>
   </section>
 
@@ -159,22 +276,39 @@ const trustItems = [
       <SectionHeading
         align="start"
         eyebrow="کوتاژیار چیست؟"
-        title="پیوند شفاف میان متقاضیان و فرصت‌های تجاری"
-        description="کوتاژیار واحدی از Akay Holding است که به‌عنوان بستری ساختارمند عمل می‌کند: درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی را ثبت، به‌صورت اولیه بررسی و فرایند هماهنگی ارتباط تجاری را آغاز می‌کند. تمرکز ما بر شفافیت در ارتباط و نظم در فرایند است، نه وعده‌های مبهم."
+        title="بستری برای ارتباط هدفمند در تجارت خارجی"
+        description="کوتاژیار واحدی از Akay Holding است که با هدف ساختارمند کردن ثبت درخواست‌های تجاری فعالیت می‌کند. صادرکنندگان، واردکنندگان، خریداران و فروشندگان می‌توانند نیاز یا فرصت تجاری خود را ثبت کنند تا اطلاعات آن بررسی اولیه شده و در صورت امکان، فرایند هماهنگی ارتباط تجاری پیگیری شود."
       />
+
       <div class="grid gap-4 sm:grid-cols-2">
         {[
-          { icon: ClipboardList, t: 'ثبت ساختارمند', d: 'فرم‌های استاندارد به‌جای گفت‌وگوهای پراکنده' },
-          { icon: FileCheck2, t: 'بررسی اولیه', d: 'بازبینی اطلاعات پیش از هر هماهنگی' },
-          { icon: Handshake, t: 'هماهنگی تجاری', d: 'ایجاد ارتباط میان طرفین در صورت امکان‌سنجی' },
-          { icon: Search, t: 'منبع‌یابی محصول', d: 'شناسایی کالا، تولیدکننده و تأمین‌کننده' },
+          {
+            icon: ClipboardList,
+            title: 'ثبت ساختارمند',
+            text: 'ثبت اطلاعات درخواست در فرم‌های اختصاصی صادرات و واردات.',
+          },
+          {
+            icon: FileCheck2,
+            title: 'بررسی اولیه',
+            text: 'بازبینی اطلاعات ثبت‌شده برای مشخص شدن مراحل پیگیری.',
+          },
+          {
+            icon: Handshake,
+            title: 'هماهنگی تجاری',
+            text: 'پیگیری امکان ارتباط میان متقاضیان و طرف‌های تجاری.',
+          },
+          {
+            icon: Search,
+            title: 'منبع‌یابی کالا',
+            text: 'پیگیری شناسایی محصول، تولیدکننده و تأمین‌کننده.',
+          },
         ].map((item) => (
           <div class="rounded-2xl border border-navy-100 bg-white p-5 shadow-sm transition hover:border-navy-200 hover:shadow-md">
             <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/10 text-gold-600">
-              <item.icon className="h-5 w-5" aria-hidden="true" />
+              <item.icon class="h-5 w-5" aria-hidden="true" />
             </span>
-            <h3 class="mt-4 font-bold text-navy-900">{item.t}</h3>
-            <p class="mt-1.5 text-sm leading-7 text-muted-foreground">{item.d}</p>
+            <h3 class="mt-4 font-bold text-navy-900">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-7 text-muted-foreground">{item.text}</p>
           </div>
         ))}
       </div>
@@ -187,32 +321,92 @@ const trustItems = [
       <SectionHeading
         dark
         eyebrow="خدمات منبع‌یابی"
-        title="منبع‌یابی محصولات برای بازارهای صادراتی و وارداتی"
-        description="در کنار هماهنگی درخواست‌های کوتاژ، تیم تجاری کوتاژیار فرایند شناسایی کالا و طرف‌های تأمین را برای بازارهای هدف انجام می‌دهد."
+        title="منبع‌یابی محصولات برای صادرات و واردات"
+        description="پیدا کردن خریدار، فروشنده یا تأمین‌کننده مناسب یکی از مراحل مهم تجارت خارجی است. کوتاژیار امکان ثبت نیاز تجاری و پیگیری اولیه فرایند منبع‌یابی را فراهم می‌کند."
       />
+
       <div class="mt-10 grid gap-6 md:grid-cols-2">
         <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
           <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
-            <Ship className="h-7 w-7" aria-hidden="true" />
+            <Ship class="h-7 w-7" aria-hidden="true" />
           </span>
           <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای صادرات</h3>
           <p class="mt-3 leading-8 text-navy-100/80">
-            شناسایی بازارهای هدف و خریداران برای محصولات تولیدکنندگان و تاجران ایرانی؛ از ارزیابی اولیه تقاضا تا هماهنگی ارتباط تجاری.
+            اگر تولیدکننده یا فروشنده کالایی هستید و به دنبال بازار هدف یا خریدار بالقوه می‌گردید،
+            می‌توانید مشخصات محصول و شرایط عرضه را در سامانه ثبت کنید.
           </p>
+          <Link
+            href="/request/export"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
+          >
+            ثبت درخواست صادراتی
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
+
         <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
           <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
-            <Factory className="h-7 w-7" aria-hidden="true" />
+            <Factory class="h-7 w-7" aria-hidden="true" />
           </span>
           <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای واردات</h3>
           <p class="mt-3 leading-8 text-navy-100/80">
-            شناسایی تولیدکنندگان و تأمین‌کنندگان معتبر خارجی برای کالاهای مورد نیاز بازرگانان و بنگاه‌های داخلی، همراه با بررسی اولیه شرایط.
+            اگر برای کسب‌وکار خود به دنبال کالای مشخص، تولیدکننده یا تأمین‌کننده خارجی هستید،
+            نیاز وارداتی و مشخصات کالا را ثبت کنید تا امکان پیگیری آن بررسی شود.
           </p>
+          <Link
+            href="/request/import"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
+          >
+            ثبت درخواست وارداتی
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </div>
+
       <div class="mt-8 text-center">
-        <Button href="/services" variant="white">مشاهده خدمات و تعرفه‌ها</Button>
+        <Button href="/services" variant="white">مشاهده خدمات کوتاژیار</Button>
       </div>
+    </div>
+  </section>
+
+  <!-- Additional services -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="خدمات سامانه"
+      title="مسیرهای مختلف برای نیازهای تجاری شما"
+      description="متناسب با نوع نیاز خود، از خدمات و فرم‌های اختصاصی کوتاژیار استفاده کنید."
+    />
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <Link
+        href="/document-review"
+        class="group rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-md"
+      >
+        <FileText class="h-8 w-8 text-gold-600" aria-hidden="true" />
+        <h3 class="mt-4 font-bold text-navy-900">بررسی اولیه اسناد</h3>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">
+          ثبت درخواست مرتبط با بررسی اولیه اطلاعات و اسناد تجاری در محدوده خدمات سامانه.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+          اطلاعات بیشتر
+          <ArrowLeft class="h-4 w-4 transition group-hover:-translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
+
+      <Link
+        href="/requests"
+        class="group rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-md"
+      >
+        <Globe2 class="h-8 w-8 text-gold-600" aria-hidden="true" />
+        <h3 class="mt-4 font-bold text-navy-900">مشاهده درخواست‌های تجاری</h3>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">
+          درخواست‌ها و فرصت‌های تجاری منتشرشده در سامانه را مشاهده و بررسی کنید.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+          ورود به فهرست درخواست‌ها
+          <ArrowLeft class="h-4 w-4 transition group-hover:-translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
     </div>
   </section>
 
@@ -220,9 +414,10 @@ const trustItems = [
   <section class="container-site section-pad">
     <SectionHeading
       eyebrow="فرایند کار"
-      title="همکاری با کوتاژیار در سه گام روشن"
-      description="مسیر هر درخواست از ثبت تا هماهنگی، شفاف و مرحله‌به‌مرحله مشخص است."
+      title="همکاری با کوتاژیار در سه گام"
+      description="از ثبت اطلاعات تا پیگیری ارتباط تجاری، مراحل کار به‌صورت روشن تعریف شده‌اند."
     />
+
     <ol class="mt-12 grid gap-6 md:grid-cols-3">
       {steps.map((step, i) => (
         <li class="relative rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
@@ -230,79 +425,181 @@ const trustItems = [
             {i + 1}
           </span>
           <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 p-3 text-navy-700">
-            <step.icon className="h-7 w-7" aria-hidden="true" />
+            <step.icon class="h-7 w-7" aria-hidden="true" />
           </span>
           <h3 class="mt-5 text-lg font-bold text-navy-900">{step.title}</h3>
           <p class="mt-3 text-sm leading-8 text-muted-foreground">{step.text}</p>
         </li>
       ))}
     </ol>
+
     <div class="mt-10 text-center">
-      <Button href="/how-it-works" variant="outline">جزئیات مراحل همکاری</Button>
+      <Button href="/how-it-works" variant="outline">مشاهده راهنمای کامل همکاری</Button>
     </div>
   </section>
 
-  <!-- Latest published requests (empty state) -->
+  <!-- Public requests -->
   <section class="bg-white">
     <div class="container-site section-pad">
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading
-          align="start"
-          eyebrow="بازار هماهنگی"
-          title="آخرین درخواست‌های منتشرشده"
-          description="درخواست‌هایی که پس از بررسی اولیه و با موافقت متقاضی به‌صورت عمومی منتشر شده‌اند."
-        />
-        <Button href="/requests" variant="ghost" size="sm">مشاهده همه ←</Button>
-      </div>
-
-      <div class="mt-10 rounded-3xl border-2 border-dashed border-navy-200 bg-navy-50/50 p-10 text-center md:p-14">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-sm">
-          <Inbox className="h-8 w-8 text-navy-400" aria-hidden="true" />
+      <div class="grid items-center gap-8 rounded-3xl bg-navy-50 p-8 md:grid-cols-2 md:p-12">
+        <div>
+          <span class="text-xs font-bold text-gold-700">فرصت‌های تجاری</span>
+          <h2 class="mt-3 text-2xl font-bold leading-relaxed text-navy-950">
+            درخواست‌های تجاری و فرصت‌های همکاری را بررسی کنید
+          </h2>
+          <p class="mt-4 leading-8 text-foreground/70">
+            در فهرست درخواست‌های منتشرشده، فرصت‌های قابل مشاهده را بررسی کنید.
+            اگر نیاز یا پیشنهاد تجاری دارید، درخواست خود را نیز در سامانه ثبت کنید.
+          </p>
         </div>
-        <h3 class="mt-5 text-lg font-bold text-navy-900">هنوز درخواستی منتشر نشده است</h3>
-        <p class="mx-auto mt-2 max-w-md text-sm leading-7 text-muted-foreground">
-          به‌محض انتشار نخستین درخواست‌های تأییدشده، فهرست آن‌ها در این بخش نمایش داده می‌شود.
-        </p>
+
+        <div class="flex flex-col gap-3">
+          <Button href="/requests" variant="primary" size="lg">
+            مشاهده درخواست‌های منتشرشده
+          </Button>
+          <Button href="/request/export" variant="outline" size="lg">
+            ثبت فرصت صادراتی
+          </Button>
+          <Button href="/request/import" variant="outline" size="lg">
+            ثبت نیاز وارداتی
+          </Button>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Trust & transparency -->
+  <!-- Trust -->
   <section class="container-site section-pad">
     <SectionHeading
       eyebrow="اعتماد و شفافیت"
-      title="چرا کوتاژیار؟"
-      description="هیچ ادعایی نمی‌کنیم که نتوانیم توضیح دهیم. آنچه ارائه می‌دهیم، بستری منظم و پاسخ‌گو برای ارتباط تجاری است."
+      title="چرا از کوتاژیار استفاده کنیم؟"
+      description="هدف کوتاژیار ایجاد مسیر منظم‌تری برای ثبت درخواست، بررسی اولیه و پیگیری ارتباط تجاری است؛ بدون وعده‌های غیرواقعی."
     />
+
     <div class="mt-12 grid gap-6 md:grid-cols-3">
       {trustItems.map((item) => (
         <div class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:border-gold-300 hover:shadow-md">
           <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-800 p-3 text-gold-400">
-            <item.icon className="h-7 w-7" aria-hidden="true" />
+            <item.icon class="h-7 w-7" aria-hidden="true" />
           </span>
           <h3 class="mt-5 text-lg font-bold text-navy-900">{item.title}</h3>
           <p class="mt-3 text-sm leading-8 text-muted-foreground">{item.text}</p>
         </div>
       ))}
     </div>
+
     <p class="mx-auto mt-10 max-w-3xl rounded-2xl bg-gold-50 p-5 text-center text-sm leading-8 text-gold-800">
-      ثبت درخواست در کوتاژیار به معنای تأیید اصالت مدارک، تضمین امکان‌پذیری معامله یا تضمین نتیجه تجاری نیست؛
-      این فرایند صرفاً آغاز بررسی اولیه و هماهنگی است.
+      ثبت درخواست در کوتاژیار به معنای تأیید اصالت مدارک، تضمین امکان‌پذیری معامله،
+      تضمین اعتبار طرف مقابل یا تضمین نتیجه تجاری نیست. بررسی اولیه و هماهنگی ارتباط
+      تجاری، جایگزین استعلام رسمی از مراجع ذی‌صلاح نخواهد بود.
     </p>
   </section>
 
-  <!-- Contact / WhatsApp -->
+  <!-- Educational content -->
+  <section class="bg-navy-50/70">
+    <div class="container-site section-pad">
+      <SectionHeading
+        eyebrow="راهنمای تجارت خارجی"
+        title="برای شروع همکاری تجاری، اطلاعات دقیق‌تری داشته باشید"
+        description="پیش از ثبت درخواست، با مراحل فعالیت در سامانه و خدمات قابل ارائه آشنا شوید."
+      />
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <Link
+          href="/how-it-works"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <BookOpen class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">راهنمای استفاده از کوتاژیار</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            مراحل ثبت، بررسی و پیگیری درخواست تجاری را بشناسید.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مطالعه راهنما
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+
+        <Link
+          href="/services"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <Factory class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">خدمات صادرات و واردات</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            با مسیرهای ثبت درخواست، منبع‌یابی و خدمات سامانه آشنا شوید.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مشاهده خدمات
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+
+        <Link
+          href="/document-review"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <FileCheck2 class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">بررسی اولیه اسناد تجاری</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            درباره ثبت درخواست بررسی اولیه اسناد و اطلاعات بیشتر بدانید.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مشاهده صفحه
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="سؤالات متداول"
+      title="پاسخ پرسش‌های شما درباره کوتاژیار"
+      description="پاسخ پرسش‌های رایج درباره ثبت درخواست‌های صادراتی، وارداتی و نحوه فعالیت سامانه."
+    />
+
+    <div class="mx-auto mt-10 max-w-4xl space-y-4">
+      {faqs.map((faq) => (
+        <details class="group rounded-2xl border border-navy-100 bg-white p-5 shadow-sm">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold leading-8 text-navy-900">
+            <span>{faq.question}</span>
+            <HelpCircle class="h-5 w-5 shrink-0 text-gold-600 transition group-open:rotate-12" aria-hidden="true" />
+          </summary>
+          <p class="mt-4 border-t border-navy-100 pt-4 text-sm leading-8 text-muted-foreground">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- Contact -->
   <section class="navy-gradient relative overflow-hidden text-white">
-    <div class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl" aria-hidden="true"></div>
+    <div
+      class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
     <div class="container-site section-pad">
       <div class="grid items-center gap-10 lg:grid-cols-2">
         <div>
-          <span class="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold text-gold-300">ارتباط با ما</span>
-          <h2 class="mt-4 text-2xl font-bold md:text-3xl">پیش از ثبت درخواست سؤالی دارید؟</h2>
+          <span class="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold text-gold-300">
+            ارتباط با کوتاژیار
+          </span>
+
+          <h2 class="mt-4 text-2xl font-bold md:text-3xl">
+            برای ثبت درخواست یا دریافت راهنمایی آماده‌اید؟
+          </h2>
+
           <p class="mt-4 max-w-lg leading-8 text-navy-100/80">
-            تیم پشتیبانی کوتاژیار از طریق واتس‌اپ در دسترس است. برای راهنمایی درباره فرم‌ها، مراحل بررسی و هماهنگی، پیام بگذارید.
-            واتس‌اپ فقط برای پشتیبانی است؛ ثبت رسمی درخواست فقط از طریق فرم‌های سامانه انجام می‌شود.
+            اگر درباره ثبت درخواست صادراتی، وارداتی، منبع‌یابی محصولات یا مراحل پیگیری
+            سؤالی دارید، از راه‌های ارتباطی سامانه با ما در تماس باشید.
+            ثبت رسمی درخواست از طریق فرم‌های اختصاصی سایت انجام می‌شود.
           </p>
+
           <div class="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href={CONTACT.whatsapp}
@@ -310,29 +607,48 @@ const trustItems = [
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1fa855] px-8 py-4 text-sm font-bold text-white shadow-md transition hover:bg-[#189347]"
             >
-              <MessageSquare className="h-5 w-5" aria-hidden="true" />
-              ارتباط با کوتاژیار در واتس‌اپ
+              <MessageSquare class="h-5 w-5" aria-hidden="true" />
+              ارتباط در واتس‌اپ
             </a>
-            <Button href="/contact" variant="white">صفحه تماس با ما</Button>
+            <Button href="/contact" variant="white">تماس با ما</Button>
           </div>
         </div>
+
         <ul class="space-y-4">
           <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400"><Phone className="h-5 w-5" aria-hidden="true" /></span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <Phone class="h-5 w-5" aria-hidden="true" />
+            </span>
             <div>
               <p class="text-xs text-navy-100/60">موبایل / واتس‌اپ</p>
-              <a href={`tel:${CONTACT.mobile}`} class="latin-nums font-bold text-white hover:text-gold-300">{CONTACT.mobile}</a>
+              <a
+                href={`tel:${CONTACT.mobile}`}
+                class="latin-nums font-bold text-white hover:text-gold-300"
+              >
+                {CONTACT.mobile}
+              </a>
             </div>
           </li>
+
           <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400"><Mail className="h-5 w-5" aria-hidden="true" /></span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <Mail class="h-5 w-5" aria-hidden="true" />
+            </span>
             <div>
               <p class="text-xs text-navy-100/60">ایمیل</p>
-              <a href={`mailto:${CONTACT.email}`} class="font-bold text-white hover:text-gold-300">{CONTACT.email}</a>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                class="font-bold text-white hover:text-gold-300"
+              >
+                {CONTACT.email}
+              </a>
             </div>
           </li>
+
           <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400"><MapPin className="h-5 w-5" aria-hidden="true" /></span>
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <MapPin class="h-5 w-5" aria-hidden="true" />
+            </span>
             <div>
               <p class="text-xs text-navy-100/60">نشانی دفتر</p>
               <p class="font-bold text-white">{CONTACT.address}</p>
