@@ -1,564 +1,661 @@
 
 ---
 import Layout from '@/layouts/Layout.astro';
-import PageHero from '@/components/PageHero.astro';
+import Link from '@/components/Link.astro';
+import Button from '@/components/Button.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Logo from '@/components/Logo.astro';
+import { CONTACT, SITE } from '@/lib/site';
+import {
+  Globe2,
+  Ship,
+  PackageSearch,
+  ClipboardList,
+  MessageSquare,
+  Handshake,
+  ShieldCheck,
+  Eye,
+  FileCheck2,
+  ArrowLeft,
+  Phone,
+  Mail,
+  MapPin,
+  Factory,
+  Search,
+  BookOpen,
+  ArrowUpLeft,
+  HelpCircle,
+  FileText,
+} from 'lucide-react';
 
-const title = 'صادرات گازوئیل | خرید و تأمین گازوئیل صادراتی';
+const title = 'کوتاژیار | سامانه ثبت درخواست‌های صادرات و واردات';
 const description =
-  'برای خرید گازوئیل صادراتی و بررسی شرایط تأمین، قیمت و مشخصات فنی، کشور مقصد و حجم سفارش خود را از طریق واتساپ کوتاژیار ارسال کنید.';
+  'کوتاژیار، سامانه ثبت و بررسی اولیه درخواست‌های مرتبط با کوتاژ صادراتی و وارداتی، منبع‌یابی کالا و هماهنگی ارتباط میان خریداران، فروشندگان و تأمین‌کنندگان تجاری.';
 
-const canonical = 'https://kotajyar.ir/knowledge/diesel-export/';
+const steps = [
+  {
+    icon: ClipboardList,
+    title: '۱. ثبت درخواست تجاری',
+    text: 'نوع درخواست صادراتی یا وارداتی، مشخصات کالا، مقدار، کشور مبدأ یا مقصد و اطلاعات موردنیاز را در فرم اختصاصی سامانه ثبت کنید.',
+  },
+  {
+    icon: FileCheck2,
+    title: '۲. بررسی اولیه اطلاعات',
+    text: 'اطلاعات ثبت‌شده از نظر کامل بودن و امکان پیگیری اولیه بررسی می‌شود. در صورت نیاز، برای دریافت توضیحات بیشتر با شما تماس می‌گیریم.',
+  },
+  {
+    icon: Handshake,
+    title: '۳. هماهنگی ارتباط تجاری',
+    text: 'در صورت امکان، درخواست برای بررسی فرصت همکاری و هماهنگی ارتباط میان طرف‌های تجاری پیگیری می‌شود.',
+  },
+];
 
-const whatsappMessage =
-  'سلام، برای خرید گازوئیل صادراتی از طریق سایت کوتاژیار پیام می‌دهم. لطفاً درخواست خرید من را بررسی کنید.';
+const services = [
+  {
+    icon: Ship,
+    title: 'درخواست‌های صادراتی',
+    text: 'ثبت مشخصات کالا و شرایط عرضه برای معرفی فرصت‌های صادراتی و پیگیری ارتباط با خریداران بالقوه.',
+    href: '/request/export',
+    label: 'ثبت درخواست صادراتی',
+  },
+  {
+    icon: PackageSearch,
+    title: 'درخواست‌های وارداتی',
+    text: 'ثبت کالای موردنیاز، کشور تأمین و مشخصات اولیه برای پیگیری منبع‌یابی و ارتباط با تأمین‌کنندگان.',
+    href: '/request/import',
+    label: 'ثبت درخواست وارداتی',
+  },
+  {
+    icon: Search,
+    title: 'منبع‌یابی محصولات',
+    text: 'پیگیری شناسایی کالا، تولیدکننده، تأمین‌کننده یا بازار هدف متناسب با نیاز تجاری متقاضی.',
+    href: '/services',
+    label: 'مشاهده خدمات',
+  },
+  {
+    icon: FileCheck2,
+    title: 'بررسی اولیه اسناد',
+    text: 'دریافت اطلاعات و بررسی اولیه درخواست‌های مرتبط با اسناد تجاری در محدوده خدمات سامانه.',
+    href: '/document-review',
+    label: 'درخواست بررسی اسناد',
+  },
+];
 
-const whatsapp =
-  `https://wa.me/989143403431?text=${encodeURIComponent(whatsappMessage)}`;
+const trustItems = [
+  {
+    icon: Eye,
+    title: 'شفافیت در فرایند',
+    text: 'مراحل ثبت و پیگیری درخواست مشخص است و تلاش می‌کنیم وضعیت درخواست و گام بعدی را به متقاضی اطلاع دهیم.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'مرزبندی روشن خدمات',
+    text: 'کوتاژیار یک بستر تجاری خصوصی است و جایگزین گمرک، بانک، سازمان‌های دولتی یا مراجع رسمی تأیید اسناد نیست.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'ارتباط و پشتیبانی',
+    text: 'برای راهنمایی درباره ثبت درخواست، تکمیل اطلاعات و مراحل پیگیری می‌توانید از راه‌های ارتباطی سامانه استفاده کنید.',
+  },
+];
 
 const faqs = [
   {
-    question: 'چگونه برای خرید گازوئیل صادراتی اقدام کنیم؟',
+    question: 'کوتاژیار چه خدماتی ارائه می‌دهد؟',
     answer:
-      'برای شروع، از طریق واتساپ کوتاژیار پیام دهید و کشور مقصد، مقدار موردنیاز، مشخصات فنی محصول و شرایط تحویل را اعلام کنید. درخواست شما برای بررسی اولیه تجاری دریافت می‌شود.'
+      'کوتاژیار بستری برای ثبت و بررسی اولیه درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی، منبع‌یابی محصولات و هماهنگی ارتباط تجاری میان متقاضیان است.',
   },
   {
-    question: 'قیمت گازوئیل صادراتی چگونه مشخص می‌شود؟',
+    question: 'چگونه درخواست صادراتی ثبت کنم؟',
     answer:
-      'قیمت گازوئیل صادراتی به کیفیت و استاندارد محصول، حجم سفارش، مبدأ تأمین، مقصد، هزینه حمل، شرایط تحویل و شرایط پرداخت بستگی دارد. قیمت نهایی باید بر اساس درخواست مشخص و شرایط واقعی معامله اعلام شود.'
+      'از بخش درخواست کوتاژ صادراتی وارد فرم شوید و اطلاعات کالا، مقدار، کشور مقصد و مشخصات موردنیاز را ثبت کنید. پس از ارسال، درخواست برای بررسی اولیه پیگیری می‌شود.',
   },
   {
-    question: 'برای خرید گازوئیل چه اطلاعاتی باید ارسال کنیم؟',
+    question: 'چگونه کالای موردنیاز برای واردات را اعلام کنم؟',
     answer:
-      'نام شرکت، کشور مقصد، حجم موردنیاز، استاندارد و مشخصات فنی، محل تحویل، زمان موردنظر و شرایط تجاری پیشنهادی اطلاعات مهم برای بررسی درخواست هستند.'
+      'از صفحه درخواست کوتاژ وارداتی استفاده کنید و مشخصات کالای موردنیاز، مقدار، کشور یا شرایط تأمین را تا حد امکان دقیق وارد کنید.',
   },
   {
-    question: 'گازوئیل صادراتی چه مشخصات فنی دارد؟',
+    question: 'آیا ثبت درخواست به معنی تضمین انجام معامله است؟',
     answer:
-      'میزان گوگرد، چگالی، عدد ستان، ویسکوزیته، نقطه اشتعال و استاندارد مورد توافق از شاخص‌های مهم بررسی کیفیت گازوئیل هستند. مشخصات واقعی باید با اسناد فنی معتبر تأیید شوند.'
+      'خیر. ثبت درخواست فقط آغاز فرایند بررسی اولیه و پیگیری ارتباط تجاری است. انجام معامله، توافق طرفین و تحقق شرایط تجاری تضمین نمی‌شود.',
   },
   {
-    question: 'آیا امکان بررسی سفارش‌های عمده گازوئیل وجود دارد؟',
+    question: 'آیا کوتاژیار مرجع رسمی تأیید اسناد گمرکی است؟',
     answer:
-      'درخواست‌های خرید باید بر اساس مقدار موردنیاز، شرایط عرضه، مقصد و الزامات قانونی بررسی شوند. اعلام حجم سفارش در پیام اولیه به ارزیابی دقیق‌تر درخواست کمک می‌کند.'
+      'خیر. کوتاژیار یک بستر خصوصی برای ثبت درخواست و هماهنگی تجاری است و تأیید رسمی اسناد یا اصالت مدارک توسط مراجع قانونی را انجام نمی‌دهد.',
   },
   {
-    question: 'آیا صادرات گازوئیل به تمام کشورها امکان‌پذیر است؟',
+    question: 'برای پیگیری درخواست چه کاری باید انجام دهم؟',
     answer:
-      'خیر. صادرات و واردات فرآورده‌های نفتی تابع قوانین، مجوزها، محدودیت‌های تجاری و مالی و الزامات کشور مبدأ و مقصد است. امکان انجام هر معامله باید به‌صورت جداگانه بررسی شود.'
+      'پس از ثبت درخواست، در صورت نیاز به اطلاعات تکمیلی یا هماهنگی، تیم پشتیبانی از راه‌های ارتباطی اعلام‌شده با شما تماس می‌گیرد.',
   },
-  {
-    question: 'آیا کوتاژیار موجودی و تحویل قطعی گازوئیل را تضمین می‌کند؟',
-    answer:
-      'ثبت درخواست در کوتاژیار به معنای تضمین موجودی، ظرفیت تأمین، قیمت یا تحویل قطعی نیست. این موارد باید پیش از عقد قرارداد و از طریق اسناد و مراجع معتبر احراز شوند.'
-  }
 ];
-
-const articleSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: title,
-  description,
-  mainEntityOfPage: {
-    '@type': 'WebPage',
-    '@id': canonical
-  },
-  author: {
-    '@type': 'Organization',
-    name: 'کوتاژیار',
-    url: 'https://kotajyar.ir/'
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'کوتاژیار',
-    url: 'https://kotajyar.ir/'
-  },
-  inLanguage: 'fa-IR',
-  about: [
-    { '@type': 'Thing', name: 'صادرات گازوئیل' },
-    { '@type': 'Thing', name: 'خرید گازوئیل صادراتی' },
-    { '@type': 'Thing', name: 'تأمین گازوئیل' },
-    { '@type': 'Thing', name: 'فرآورده‌های نفتی' }
-  ],
-  keywords: [
-    'صادرات گازوئیل',
-    'خرید گازوئیل صادراتی',
-    'فروش گازوئیل',
-    'قیمت گازوئیل صادراتی',
-    'تأمین گازوئیل',
-    'تجارت فرآورده‌های نفتی'
-  ]
-};
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: faq.answer
-    }
-  }))
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  pathname="/knowledge/diesel-export/"
->
-  <PageHero
-    eyebrow="صادرات و تجارت فرآورده‌های نفتی"
-    title={title}
-    description="درخواست خرید گازوئیل صادراتی، بررسی مشخصات فنی و پیگیری شرایط تجاری از طریق کوتاژیار"
-    breadcrumb={[
-      { label: 'مرکز دانش', href: '/knowledge/' },
-      { label: 'صادرات گازوئیل' }
-    ]}
-  />
+<Layout title={title} description={description} pathname="/">
+  <!-- Hero -->
+  <section class="hero-gradient relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-navy-200/30 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-gold-300/20 blur-3xl"
+      aria-hidden="true"
+    ></div>
 
-  <article class="container-site section-pad mx-auto max-w-4xl">
+    <div class="container-site relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
+      <div class="animate-fade-up">
+        <span class="inline-flex items-center gap-2 rounded-full border border-navy-200 bg-white/70 px-4 py-2 text-xs font-bold text-navy-700">
+          <Globe2 class="h-4 w-4 text-gold-600" aria-hidden="true" />
+          سامانه ثبت و هماهنگی درخواست‌های تجاری
+        </span>
 
-    <div class="mb-8 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-      <span>موضوع: صادرات فرآورده‌های نفتی</span>
-      <span aria-hidden="true">•</span>
-      <span>مخاطب: خریداران عمده و شرکت‌های بازرگانی</span>
-    </div>
+        <h1 class="mt-6 text-3xl font-bold leading-[1.7] text-navy-950 md:text-[2.6rem] md:leading-[1.6]">
+          کوتاژیار؛ سامانه‌ای برای
+          <span class="text-gradient-gold">صادرات، واردات و ارتباط تجاری</span>
+        </h1>
 
-    <div class="rounded-3xl bg-navy-900 p-7 text-white shadow-lg md:p-10">
-      <span class="text-sm font-bold text-gold-400">
-        درخواست خرید گازوئیل صادراتی
-      </span>
-
-      <h2 class="mt-3 text-2xl font-extrabold leading-relaxed md:text-3xl">
-        به دنبال خرید گازوئیل صادراتی هستید؟
-      </h2>
-
-      <p class="mt-4 leading-9 text-navy-100">
-        اگر شرکت بازرگانی، واردکننده یا خریدار عمده فرآورده‌های
-        نفتی هستید، درخواست خرید خود را برای کوتاژیار ارسال کنید.
-        کشور مقصد، مقدار موردنیاز و مشخصات فنی محصول را اعلام کنید
-        تا امکان بررسی و هماهنگی تجاری سفارش شما پیگیری شود.
-      </p>
-
-      <a
-        href={whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-gold-500 px-6 py-4 text-center font-extrabold text-navy-950 transition hover:bg-gold-400 sm:w-auto"
-      >
-        <span>استعلام خرید از طریق واتساپ</span>
-      </a>
-
-      <p class="mt-4 text-sm text-navy-200">
-        واتساپ مستقیم کوتاژیار: 09143403431
-      </p>
-    </div>
-
-    <p class="mt-8 text-base leading-9 text-foreground/90">
-      <strong>صادرات گازوئیل</strong> یکی از زمینه‌های مهم تجارت
-      بین‌المللی فرآورده‌های نفتی است. گازوئیل یا سوخت دیزل در
-      صنایع، حمل‌ونقل، ماشین‌آلات سنگین و بخش‌های مختلف اقتصادی
-      کاربرد دارد. خریداران این محصول برای انجام یک معامله مطمئن
-      باید علاوه بر قیمت، کیفیت، استاندارد فنی، شرایط تحویل،
-      مجوزهای قانونی و اعتبار طرف معامله را بررسی کنند.
-    </p>
-
-    <p class="mt-4 leading-9">
-      کوتاژیار با هدف تسهیل ارتباطات تجاری در حوزه واردات و صادرات،
-      درخواست‌های خرید و تأمین کالا را دریافت و برای بررسی اولیه
-      پیگیری می‌کند. اگر به دنبال خرید گازوئیل صادراتی هستید،
-      می‌توانید از طریق واتساپ سایت با مجموعه ارتباط بگیرید و
-      مشخصات سفارش خود را ارسال کنید.
-    </p>
-
-    <nav class="my-9 rounded-2xl border border-navy-100 bg-navy-50 p-6" aria-label="فهرست مطالب">
-      <h2 class="text-lg font-bold text-navy-900">فهرست مطالب</h2>
-      <ul class="mt-4 grid gap-3 text-sm leading-8 sm:grid-cols-2">
-        <li><a href="#diesel" class="text-navy-700 hover:text-gold-600">گازوئیل صادراتی چیست؟</a></li>
-        <li><a href="#buyers" class="text-navy-700 hover:text-gold-600">بازار و خریداران گازوئیل</a></li>
-        <li><a href="#quality" class="text-navy-700 hover:text-gold-600">مشخصات فنی گازوئیل</a></li>
-        <li><a href="#price" class="text-navy-700 hover:text-gold-600">قیمت گازوئیل صادراتی</a></li>
-        <li><a href="#purchase" class="text-navy-700 hover:text-gold-600">مراحل خرید و سفارش</a></li>
-        <li><a href="#documents" class="text-navy-700 hover:text-gold-600">مدارک و مجوزهای صادرات</a></li>
-        <li><a href="#checklist" class="text-navy-700 hover:text-gold-600">اطلاعات موردنیاز خریدار</a></li>
-        <li><a href="#faq" class="text-navy-700 hover:text-gold-600">سؤالات متداول</a></li>
-      </ul>
-    </nav>
-
-    <section id="diesel">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        گازوئیل صادراتی چیست؟
-      </h2>
-
-      <p class="mt-4 leading-9">
-        گازوئیل یا سوخت دیزل یکی از فرآورده‌های نفتی است که
-        در موتورهای دیزلی، ماشین‌آلات سنگین، تجهیزات صنعتی،
-        برخی واحدهای تولید انرژی و بخش حمل‌ونقل استفاده می‌شود.
-        این محصول در بازارهای بین‌المللی بر اساس مشخصات فنی،
-        کیفیت، مبدأ تأمین و شرایط قرارداد خریدوفروش می‌شود.
-      </p>
-
-      <p class="mt-4 leading-9">
-        منظور از گازوئیل صادراتی، محصولی است که عرضه آن برای
-        بازار خارجی و مطابق مقررات صادراتی مبدأ و الزامات
-        وارداتی کشور مقصد انجام می‌شود. بنابراین صرف درج عنوان
-        صادراتی برای یک محصول کافی نیست و مشخصات واقعی کالا،
-        اسناد فنی و مجوزهای قانونی باید بررسی شوند.
-      </p>
-
-      <p class="mt-4 leading-9">
-        برای خریداران عمده، تطبیق کیفیت محصول با نیاز مصرفی
-        اهمیت زیادی دارد. پیش از توافق تجاری باید نوع سوخت،
-        استاندارد موردنیاز، مقدار سفارش و محل تحویل مشخص باشد.
-      </p>
-    </section>
-
-    <section id="buyers">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        خریداران گازوئیل صادراتی چه مجموعه‌هایی هستند؟
-      </h2>
-
-      <p class="mt-4 leading-9">
-        تقاضا برای گازوئیل در بازارهای مختلف از سوی مجموعه‌هایی
-        مطرح می‌شود که به سوخت دیزل برای مصرف صنعتی، تجاری یا
-        توزیع نیاز دارند.
-      </p>
-
-      <ul class="mt-5 list-disc space-y-3 pr-6 leading-8">
-        <li>شرکت‌های بازرگانی فعال در حوزه فرآورده‌های نفتی</li>
-        <li>واردکنندگان و توزیع‌کنندگان مجاز سوخت</li>
-        <li>مجموعه‌های صنعتی دارای مصرف سوخت دیزل</li>
-        <li>شرکت‌های حمل‌ونقل و فعالان ماشین‌آلات سنگین</li>
-        <li>شرکت‌های تأمین‌کننده انرژی و سوخت</li>
-        <li>خریداران عمده و مجموعه‌های دارای قرارداد تأمین</li>
-      </ul>
-
-      <p class="mt-4 leading-9">
-        برای بررسی درخواست این گروه‌ها، کشور مقصد، نوع مصرف،
-        مقدار موردنیاز و استاندارد محصول باید مشخص شود.
-        این اطلاعات به ارزیابی دقیق‌تر نیاز خریدار کمک می‌کند.
-      </p>
-    </section>
-
-    <section id="quality">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        مشخصات فنی و کیفیت گازوئیل صادراتی
-      </h2>
-
-      <p class="mt-4 leading-9">
-        کیفیت گازوئیل یکی از مهم‌ترین عوامل در خرید و فروش
-        فرآورده‌های نفتی است. خریدار حرفه‌ای باید مشخصات محصول
-        را با استاندارد موردنیاز بازار مقصد تطبیق دهد و صرفاً
-        به نام تجاری یا توضیحات شفاهی فروشنده اکتفا نکند.
-      </p>
-
-      <p class="mt-4 leading-9">
-        مهم‌ترین شاخص‌هایی که در بررسی مشخصات فنی سوخت دیزل
-        مورد توجه قرار می‌گیرند عبارت‌اند از:
-      </p>
-
-      <div class="my-6 overflow-x-auto rounded-2xl border border-navy-100">
-        <table class="w-full text-right text-sm">
-          <thead class="bg-navy-800 text-white">
-            <tr>
-              <th class="p-4">شاخص فنی</th>
-              <th class="p-4">کاربرد در ارزیابی محصول</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-navy-100">
-            <tr>
-              <td class="p-4 font-bold">میزان گوگرد</td>
-              <td class="p-4 leading-7">بررسی کیفیت سوخت و انطباق با استاندارد مقصد</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold">چگالی</td>
-              <td class="p-4 leading-7">ارزیابی ویژگی‌های فیزیکی محصول</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold">عدد ستان</td>
-              <td class="p-4 leading-7">بررسی ویژگی‌های احتراق سوخت دیزل</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold">ویسکوزیته</td>
-              <td class="p-4 leading-7">بررسی ویژگی جریان و رفتار سوخت</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold">نقطه اشتعال</td>
-              <td class="p-4 leading-7">بررسی یکی از ویژگی‌های ایمنی محصول</td>
-            </tr>
-            <tr>
-              <td class="p-4 font-bold">استاندارد محصول</td>
-              <td class="p-4 leading-7">تطبیق مشخصات با درخواست خریدار و مقررات مقصد</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <p class="mt-4 leading-9">
-        استاندارد EN 590 یکی از استانداردهای شناخته‌شده برای
-        سوخت دیزل در بازارهای بین‌المللی است. با این حال،
-        مشخصات موردنیاز باید بر اساس قرارداد و مقررات کشور
-        مقصد تعیین شوند. ذکر نام یک استاندارد به‌تنهایی
-        اثبات‌کننده کیفیت محموله نیست.
-      </p>
-
-      <div class="my-6 rounded-2xl border border-gold-200 bg-gold-50 p-6 leading-8">
-        <strong class="text-navy-900">توصیه مهم به خریداران:</strong>
-        <p class="mt-2">
-          پیش از خرید، برگه مشخصات فنی یا Certificate of Analysis
-          را دریافت کنید و اعتبار آن را بررسی کنید. در معاملات
-          عمده، بازرسی مستقل و نمونه‌برداری مطابق قرارداد نیز
-          می‌تواند از اختلافات احتمالی جلوگیری کند.
+        <p class="mt-5 max-w-xl text-base leading-9 text-foreground/75 md:text-lg">
+          درخواست‌های مرتبط با کوتاژ صادراتی و وارداتی خود را به‌صورت ساختارمند ثبت کنید.
+          از بررسی اولیه اطلاعات تا منبع‌یابی محصولات و هماهنگی ارتباط با خریداران،
+          فروشندگان و تأمین‌کنندگان تجاری، مسیر پیگیری را در کوتاژیار آغاز کنید.
         </p>
+
+        <p class="mt-6 flex items-center gap-2 text-sm font-bold text-navy-700">
+          <span class="inline-block h-px w-8 bg-gold-500" aria-hidden="true"></span>
+          {SITE.slogan}
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="/request/export" variant="gold" size="lg">
+            ثبت درخواست صادراتی
+          </Button>
+          <Button href="/request/import" variant="primary" size="lg">
+            ثبت درخواست وارداتی
+          </Button>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link href="/how-it-works" class="font-semibold text-navy-700 hover:text-gold-600">
+            راهنمای مراحل همکاری ←
+          </Link>
+          <Link href="/services" class="font-semibold text-navy-700 hover:text-gold-600">
+            خدمات کوتاژیار ←
+          </Link>
+        </div>
       </div>
-    </section>
 
-    <section id="price">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        قیمت گازوئیل صادراتی چگونه تعیین می‌شود؟
-      </h2>
+      <div class="relative mx-auto hidden w-full max-w-md lg:block" aria-hidden="true">
+        <div class="animate-float-slow relative rounded-[2.5rem] border border-navy-100 bg-white/60 p-10 shadow-2xl shadow-navy-900/10 backdrop-blur">
+          <Logo class="mx-auto h-40 w-40 text-navy-900" />
+          <div class="mt-6 text-center">
+            <p class="text-2xl font-bold text-navy-900">کوتاژیار</p>
+            <p class="mt-1 text-xs font-semibold tracking-[0.35em] text-gold-600">
+              KOTAJYAR
+            </p>
+            <p class="mt-3 text-xs text-muted-foreground">واحدی از Akay Holding</p>
+          </div>
+        </div>
+        <div class="absolute -bottom-5 -right-5 rounded-2xl border border-navy-100 bg-white px-5 py-3 shadow-lg">
+          <p class="text-xs font-bold text-navy-800">صادرات و واردات</p>
+          <p class="text-[11px] text-muted-foreground">ثبت · بررسی · هماهنگی</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <p class="mt-4 leading-9">
-        قیمت گازوئیل صادراتی به عوامل مختلفی وابسته است و نمی‌توان
-        یک نرخ ثابت را برای همه سفارش‌ها در نظر گرفت. کیفیت محصول،
-        مقدار سفارش، شرایط بازار، مبدأ تأمین، مقصد نهایی، روش حمل
-        و شرایط پرداخت در تعیین قیمت مؤثر هستند.
-      </p>
+  <!-- Main services -->
+  <section class="container-site relative z-10 -mt-4 pb-8 md:-mt-8">
+    <div class="grid gap-6 md:grid-cols-2">
+      {services.slice(0, 2).map((item, index) => (
+        <Link
+          href={item.href}
+          class:list={[
+            'group relative overflow-hidden rounded-3xl border p-8 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl md:p-10',
+            index === 0
+              ? 'border-navy-100 bg-navy-800 shadow-navy-900/20'
+              : 'border-navy-100 bg-white shadow-navy-900/10',
+          ]}
+        >
+          <div class="flex items-start justify-between">
+            <span
+              class:list={[
+                'flex h-14 w-14 items-center justify-center rounded-2xl',
+                index === 0
+                  ? 'bg-gold-500/15 text-gold-400'
+                  : 'bg-navy-50 text-navy-700',
+              ]}
+            >
+              <item.icon class="h-7 w-7" aria-hidden="true" />
+            </span>
+            <ArrowLeft
+              class:list={[
+                'h-6 w-6 transition-all group-hover:-translate-x-1',
+                index === 0 ? 'text-gold-400' : 'text-navy-300',
+              ]}
+              aria-hidden="true"
+            />
+          </div>
 
-      <h3 class="mt-6 text-xl font-bold text-navy-800">
-        مهم‌ترین عوامل مؤثر بر قیمت گازوئیل
-      </h3>
+          <h2
+            class:list={[
+              'mt-6 text-2xl font-bold',
+              index === 0 ? 'text-white' : 'text-navy-900',
+            ]}
+          >
+            {item.title}
+          </h2>
 
-      <ul class="mt-4 list-disc space-y-3 pr-6 leading-8">
-        <li>مشخصات فنی و استاندارد کیفیت محصول</li>
-        <li>حجم سفارش و برنامه تحویل</li>
-        <li>مبدأ تأمین و محل بارگیری</li>
-        <li>کشور مقصد و مسیر حمل مجاز</li>
-        <li>شرایط تحویل و مسئولیت هزینه‌های حمل</li>
-        <li>هزینه بیمه، بازرسی و عملیات بارگیری</li>
-        <li>شرایط پرداخت و اعتبار طرفین معامله</li>
-      </ul>
-
-      <p class="mt-4 leading-9">
-        برای مثال، قیمت در محل بارگیری با قیمت تحویل در مقصد
-        تفاوت دارد. در پیشنهاد تجاری باید دقیقاً مشخص شود
-        چه هزینه‌هایی بر عهده فروشنده و چه هزینه‌هایی بر عهده
-        خریدار است.
-      </p>
-
-      <p class="mt-4 leading-9">
-        اگر به دنبال استعلام قیمت گازوئیل صادراتی هستید،
-        مشخصات سفارش خود را از طریق واتساپ کوتاژیار ارسال کنید.
-        قیمت قابل بررسی پس از دریافت اطلاعات و بررسی شرایط
-        واقعی تأمین و معامله مشخص می‌شود.
-      </p>
-    </section>
-
-    <section id="purchase">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        مراحل درخواست خرید گازوئیل از کوتاژیار
-      </h2>
-
-      <p class="mt-4 leading-9">
-        برای شروع ارتباط تجاری، کافی است اطلاعات اولیه سفارش
-        خود را ارسال کنید. مراحل بررسی درخواست به شرح زیر است:
-      </p>
-
-      <ol class="mt-6 space-y-4">
-        <li class="rounded-2xl border border-navy-100 p-5">
-          <strong class="text-navy-900">۱. ارسال درخواست خرید</strong>
-          <p class="mt-2 leading-8 text-muted-foreground">
-            از طریق واتساپ کوتاژیار پیام دهید و موضوع خرید
-            گازوئیل صادراتی را مطرح کنید.
+          <p
+            class:list={[
+              'mt-3 leading-8',
+              index === 0 ? 'text-navy-100/80' : 'text-foreground/70',
+            ]}
+          >
+            {item.text}
           </p>
-        </li>
-        <li class="rounded-2xl border border-navy-100 p-5">
-          <strong class="text-navy-900">۲. اعلام مشخصات سفارش</strong>
-          <p class="mt-2 leading-8 text-muted-foreground">
-            مقدار موردنیاز، کشور مقصد، استاندارد فنی و محل
-            تحویل موردنظر خود را اعلام کنید.
+
+          <span
+            class:list={[
+              'mt-6 inline-block text-sm font-bold',
+              index === 0 ? 'text-gold-400' : 'text-navy-700',
+            ]}
+          >
+            {item.label} ←
+          </span>
+        </Link>
+      ))}
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="container-site section-pad">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <SectionHeading
+        align="start"
+        eyebrow="کوتاژیار چیست؟"
+        title="بستری برای ارتباط هدفمند در تجارت خارجی"
+        description="کوتاژیار واحدی از Akay Holding است که با هدف ساختارمند کردن ثبت درخواست‌های تجاری فعالیت می‌کند. صادرکنندگان، واردکنندگان، خریداران و فروشندگان می‌توانند نیاز یا فرصت تجاری خود را ثبت کنند تا اطلاعات آن بررسی اولیه شده و در صورت امکان، فرایند هماهنگی ارتباط تجاری پیگیری شود."
+      />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {[
+          {
+            icon: ClipboardList,
+            title: 'ثبت ساختارمند',
+            text: 'ثبت اطلاعات درخواست در فرم‌های اختصاصی صادرات و واردات.',
+          },
+          {
+            icon: FileCheck2,
+            title: 'بررسی اولیه',
+            text: 'بازبینی اطلاعات ثبت‌شده برای مشخص شدن مراحل پیگیری.',
+          },
+          {
+            icon: Handshake,
+            title: 'هماهنگی تجاری',
+            text: 'پیگیری امکان ارتباط میان متقاضیان و طرف‌های تجاری.',
+          },
+          {
+            icon: Search,
+            title: 'منبع‌یابی کالا',
+            text: 'پیگیری شناسایی محصول، تولیدکننده و تأمین‌کننده.',
+          },
+        ].map((item) => (
+          <div class="rounded-2xl border border-navy-100 bg-white p-5 shadow-sm transition hover:border-navy-200 hover:shadow-md">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/10 text-gold-600">
+              <item.icon class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <h3 class="mt-4 font-bold text-navy-900">{item.title}</h3>
+            <p class="mt-1.5 text-sm leading-7 text-muted-foreground">{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Sourcing services -->
+  <section class="navy-gradient relative overflow-hidden text-white">
+    <div class="container-site section-pad">
+      <SectionHeading
+        dark
+        eyebrow="خدمات منبع‌یابی"
+        title="منبع‌یابی محصولات برای صادرات و واردات"
+        description="پیدا کردن خریدار، فروشنده یا تأمین‌کننده مناسب یکی از مراحل مهم تجارت خارجی است. کوتاژیار امکان ثبت نیاز تجاری و پیگیری اولیه فرایند منبع‌یابی را فراهم می‌کند."
+      />
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
+            <Ship class="h-7 w-7" aria-hidden="true" />
+          </span>
+          <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای صادرات</h3>
+          <p class="mt-3 leading-8 text-navy-100/80">
+            اگر تولیدکننده یا فروشنده کالایی هستید و به دنبال بازار هدف یا خریدار بالقوه می‌گردید،
+            می‌توانید مشخصات محصول و شرایط عرضه را در سامانه ثبت کنید.
           </p>
-        </li>
-        <li class="rounded-2xl border border-navy-100 p-5">
-          <strong class="text-navy-900">۳. بررسی اولیه درخواست</strong>
-          <p class="mt-2 leading-8 text-muted-foreground">
-            اطلاعات خریدار و شرایط سفارش از نظر الزامات
-            قانونی و امکان پیگیری تجاری بررسی می‌شود.
+          <Link
+            href="/request/export"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
+          >
+            ثبت درخواست صادراتی
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
+            <Factory class="h-7 w-7" aria-hidden="true" />
+          </span>
+          <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای واردات</h3>
+          <p class="mt-3 leading-8 text-navy-100/80">
+            اگر برای کسب‌وکار خود به دنبال کالای مشخص، تولیدکننده یا تأمین‌کننده خارجی هستید،
+            نیاز وارداتی و مشخصات کالا را ثبت کنید تا امکان پیگیری آن بررسی شود.
           </p>
+          <Link
+            href="/request/import"
+            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
+          >
+            ثبت درخواست وارداتی
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
+      <div class="mt-8 text-center">
+        <Button href="/services" variant="white">مشاهده خدمات کوتاژیار</Button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Additional services -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="خدمات سامانه"
+      title="مسیرهای مختلف برای نیازهای تجاری شما"
+      description="متناسب با نوع نیاز خود، از خدمات و فرم‌های اختصاصی کوتاژیار استفاده کنید."
+    />
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2">
+      <Link
+        href="/document-review"
+        class="group rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-md"
+      >
+        <FileText class="h-8 w-8 text-gold-600" aria-hidden="true" />
+        <h3 class="mt-4 font-bold text-navy-900">بررسی اولیه اسناد</h3>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">
+          ثبت درخواست مرتبط با بررسی اولیه اطلاعات و اسناد تجاری در محدوده خدمات سامانه.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+          اطلاعات بیشتر
+          <ArrowLeft class="h-4 w-4 transition group-hover:-translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
+
+      <Link
+        href="/requests"
+        class="group rounded-2xl border border-navy-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-md"
+      >
+        <Globe2 class="h-8 w-8 text-gold-600" aria-hidden="true" />
+        <h3 class="mt-4 font-bold text-navy-900">مشاهده درخواست‌های تجاری</h3>
+        <p class="mt-2 text-sm leading-7 text-muted-foreground">
+          درخواست‌ها و فرصت‌های تجاری منتشرشده در سامانه را مشاهده و بررسی کنید.
+        </p>
+        <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+          ورود به فهرست درخواست‌ها
+          <ArrowLeft class="h-4 w-4 transition group-hover:-translate-x-1" aria-hidden="true" />
+        </span>
+      </Link>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="فرایند کار"
+      title="همکاری با کوتاژیار در سه گام"
+      description="از ثبت اطلاعات تا پیگیری ارتباط تجاری، مراحل کار به‌صورت روشن تعریف شده‌اند."
+    />
+
+    <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      {steps.map((step, i) => (
+        <li class="relative rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+          <span class="absolute -top-4 right-8 flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-sm font-bold text-navy-950 shadow-md" aria-hidden="true">
+            {i + 1}
+          </span>
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 p-3 text-navy-700">
+            <step.icon class="h-7 w-7" aria-hidden="true" />
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">{step.title}</h3>
+          <p class="mt-3 text-sm leading-8 text-muted-foreground">{step.text}</p>
         </li>
-        <li class="rounded-2xl border border-navy-100 p-5">
-          <strong class="text-navy-900">۴. هماهنگی شرایط تجاری</strong>
-          <p class="mt-2 leading-8 text-muted-foreground">
-            در صورت امکان، درباره مشخصات محصول، اسناد،
-            قیمت و شرایط تحویل مذاکره انجام می‌شود.
+      ))}
+    </ol>
+
+    <div class="mt-10 text-center">
+      <Button href="/how-it-works" variant="outline">مشاهده راهنمای کامل همکاری</Button>
+    </div>
+  </section>
+
+  <!-- Public requests -->
+  <section class="bg-white">
+    <div class="container-site section-pad">
+      <div class="grid items-center gap-8 rounded-3xl bg-navy-50 p-8 md:grid-cols-2 md:p-12">
+        <div>
+          <span class="text-xs font-bold text-gold-700">فرصت‌های تجاری</span>
+          <h2 class="mt-3 text-2xl font-bold leading-relaxed text-navy-950">
+            درخواست‌های تجاری و فرصت‌های همکاری را بررسی کنید
+          </h2>
+          <p class="mt-4 leading-8 text-foreground/70">
+            در فهرست درخواست‌های منتشرشده، فرصت‌های قابل مشاهده را بررسی کنید.
+            اگر نیاز یا پیشنهاد تجاری دارید، درخواست خود را نیز در سامانه ثبت کنید.
           </p>
-        </li>
-        <li class="rounded-2xl border border-navy-100 p-5">
-          <strong class="text-navy-900">۵. بررسی قرارداد و معامله</strong>
-          <p class="mt-2 leading-8 text-muted-foreground">
-            هر معامله نهایی باید پس از احراز هویت طرفین،
-            بررسی مجوزها و اسناد و توافق مکتوب بر شرایط
-            قرارداد انجام شود.
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <Button href="/requests" variant="primary" size="lg">
+            مشاهده درخواست‌های منتشرشده
+          </Button>
+          <Button href="/request/export" variant="outline" size="lg">
+            ثبت فرصت صادراتی
+          </Button>
+          <Button href="/request/import" variant="outline" size="lg">
+            ثبت نیاز وارداتی
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="اعتماد و شفافیت"
+      title="چرا از کوتاژیار استفاده کنیم؟"
+      description="هدف کوتاژیار ایجاد مسیر منظم‌تری برای ثبت درخواست، بررسی اولیه و پیگیری ارتباط تجاری است؛ بدون وعده‌های غیرواقعی."
+    />
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {trustItems.map((item) => (
+        <div class="rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:border-gold-300 hover:shadow-md">
+          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-800 p-3 text-gold-400">
+            <item.icon class="h-7 w-7" aria-hidden="true" />
+          </span>
+          <h3 class="mt-5 text-lg font-bold text-navy-900">{item.title}</h3>
+          <p class="mt-3 text-sm leading-8 text-muted-foreground">{item.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <p class="mx-auto mt-10 max-w-3xl rounded-2xl bg-gold-50 p-5 text-center text-sm leading-8 text-gold-800">
+      ثبت درخواست در کوتاژیار به معنای تأیید اصالت مدارک، تضمین امکان‌پذیری معامله،
+      تضمین اعتبار طرف مقابل یا تضمین نتیجه تجاری نیست. بررسی اولیه و هماهنگی ارتباط
+      تجاری، جایگزین استعلام رسمی از مراجع ذی‌صلاح نخواهد بود.
+    </p>
+  </section>
+
+  <!-- Educational content -->
+  <section class="bg-navy-50/70">
+    <div class="container-site section-pad">
+      <SectionHeading
+        eyebrow="راهنمای تجارت خارجی"
+        title="برای شروع همکاری تجاری، اطلاعات دقیق‌تری داشته باشید"
+        description="پیش از ثبت درخواست، با مراحل فعالیت در سامانه و خدمات قابل ارائه آشنا شوید."
+      />
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <Link
+          href="/how-it-works"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <BookOpen class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">راهنمای استفاده از کوتاژیار</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            مراحل ثبت، بررسی و پیگیری درخواست تجاری را بشناسید.
           </p>
-        </li>
-      </ol>
-    </section>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مطالعه راهنما
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
 
-    <section id="documents">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        مدارک و الزامات قانونی صادرات گازوئیل
-      </h2>
+        <Link
+          href="/services"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <Factory class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">خدمات صادرات و واردات</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            با مسیرهای ثبت درخواست، منبع‌یابی و خدمات سامانه آشنا شوید.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مشاهده خدمات
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
 
-      <p class="mt-4 leading-9">
-        تجارت فرآورده‌های نفتی به دلیل ماهیت محصول و مقررات
-        مرتبط با انرژی، نیازمند بررسی دقیق حقوقی و تجاری است.
-        مجاز بودن صادرات، مجوزهای عرضه، محدودیت‌های کشور مقصد
-        و الزامات مالی باید پیش از هرگونه تعهد نهایی بررسی شوند.
-      </p>
+        <Link
+          href="/document-review"
+          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
+        >
+          <FileCheck2 class="h-8 w-8 text-gold-600" aria-hidden="true" />
+          <h3 class="mt-4 font-bold text-navy-900">بررسی اولیه اسناد تجاری</h3>
+          <p class="mt-2 text-sm leading-7 text-muted-foreground">
+            درباره ثبت درخواست بررسی اولیه اسناد و اطلاعات بیشتر بدانید.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
+            مشاهده صفحه
+            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
+    </div>
+  </section>
 
-      <p class="mt-4 leading-9">
-        با توجه به ساختار معامله و قوانین قابل اعمال،
-        اسناد زیر ممکن است موردنیاز باشند:
-      </p>
+  <!-- FAQ -->
+  <section class="container-site section-pad">
+    <SectionHeading
+      eyebrow="سؤالات متداول"
+      title="پاسخ پرسش‌های شما درباره کوتاژیار"
+      description="پاسخ پرسش‌های رایج درباره ثبت درخواست‌های صادراتی، وارداتی و نحوه فعالیت سامانه."
+    />
 
-      <ul class="mt-4 list-disc space-y-3 pr-6 leading-8">
-        <li>مدارک ثبتی و هویتی شرکت‌های طرف معامله</li>
-        <li>مدارک اثبات اختیار قانونی فروشنده و خریدار</li>
-        <li>مجوزهای قانونی عرضه و صادرات محصول</li>
-        <li>مشخصات فنی و گواهی آنالیز محصول</li>
-        <li>پیش‌فاکتور و قرارداد تجاری</li>
-        <li>اسناد حمل و بیمه متناسب با روش تحویل</li>
-        <li>گواهی مبدأ و اسناد گمرکی در موارد لازم</li>
-        <li>مجوزهای واردات و الزامات کشور مقصد</li>
-      </ul>
+    <div class="mx-auto mt-10 max-w-4xl space-y-4">
+      {faqs.map((faq) => (
+        <details class="group rounded-2xl border border-navy-100 bg-white p-5 shadow-sm">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold leading-8 text-navy-900">
+            <span>{faq.question}</span>
+            <HelpCircle class="h-5 w-5 shrink-0 text-gold-600 transition group-open:rotate-12" aria-hidden="true" />
+          </summary>
+          <p class="mt-4 border-t border-navy-100 pt-4 text-sm leading-8 text-muted-foreground">
+            {faq.answer}
+          </p>
+        </details>
+      ))}
+    </div>
+  </section>
 
-      <p class="mt-4 leading-9">
-        همچنین هویت طرف‌های معامله، محدودیت‌های صادراتی و
-        وارداتی، الزامات بانکی و مالی و مجاز بودن مسیر حمل
-        باید مطابق قوانین قابل اعمال بررسی شوند. کوتاژیار
-        هیچ‌گونه راهکار دور زدن محدودیت‌های قانونی یا تحریمی
-        ارائه نمی‌کند.
-      </p>
-    </section>
+  <!-- Contact -->
+  <section class="navy-gradient relative overflow-hidden text-white">
+    <div
+      class="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-gold-500/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
 
-    <section id="checklist">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        برای خرید گازوئیل چه اطلاعاتی در واتساپ ارسال کنیم؟
-      </h2>
+    <div class="container-site section-pad">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <span class="inline-block rounded-full bg-white/10 px-4 py-1 text-xs font-bold text-gold-300">
+            ارتباط با کوتاژیار
+          </span>
 
-      <p class="mt-4 leading-9">
-        برای بررسی سریع‌تر درخواست خرید، پیشنهاد می‌شود
-        اطلاعات زیر را آماده کنید:
-      </p>
+          <h2 class="mt-4 text-2xl font-bold md:text-3xl">
+            برای ثبت درخواست یا دریافت راهنمایی آماده‌اید؟
+          </h2>
 
-      <div class="my-6 rounded-2xl border border-gold-200 bg-gold-50 p-6">
-        <ul class="space-y-3 leading-8 text-navy-900">
-          <li>✓ نام شرکت یا خریدار</li>
-          <li>✓ کشور مقصد</li>
-          <li>✓ مقدار موردنیاز و واحد اندازه‌گیری</li>
-          <li>✓ مشخصات فنی و استاندارد موردنظر</li>
-          <li>✓ محل بارگیری یا مقصد تحویل</li>
-          <li>✓ زمان موردنظر برای تأمین</li>
-          <li>✓ شرایط تجاری و روش پرداخت پیشنهادی</li>
-          <li>✓ اطلاعات تماس نماینده شرکت</li>
+          <p class="mt-4 max-w-lg leading-8 text-navy-100/80">
+            اگر درباره ثبت درخواست صادراتی، وارداتی، منبع‌یابی محصولات یا مراحل پیگیری
+            سؤالی دارید، از راه‌های ارتباطی سامانه با ما در تماس باشید.
+            ثبت رسمی درخواست از طریق فرم‌های اختصاصی سایت انجام می‌شود.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={CONTACT.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1fa855] px-8 py-4 text-sm font-bold text-white shadow-md transition hover:bg-[#189347]"
+            >
+              <MessageSquare class="h-5 w-5" aria-hidden="true" />
+              ارتباط در واتس‌اپ
+            </a>
+            <Button href="/contact" variant="white">تماس با ما</Button>
+          </div>
+        </div>
+
+        <ul class="space-y-4">
+          <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <Phone class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-xs text-navy-100/60">موبایل / واتس‌اپ</p>
+              <a
+                href={`tel:${CONTACT.mobile}`}
+                class="latin-nums font-bold text-white hover:text-gold-300"
+              >
+                {CONTACT.mobile}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <Mail class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-xs text-navy-100/60">ایمیل</p>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                class="font-bold text-white hover:text-gold-300"
+              >
+                {CONTACT.email}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+              <MapPin class="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <p class="text-xs text-navy-100/60">نشانی دفتر</p>
+              <p class="font-bold text-white">{CONTACT.address}</p>
+            </div>
+          </li>
         </ul>
       </div>
-
-      <p class="mt-4 leading-9">
-        اگر هنوز تمام مشخصات فنی را در اختیار ندارید،
-        می‌توانید ابتدا کشور مقصد، مقدار تقریبی و نیاز اصلی
-        خود را ارسال کنید تا اطلاعات تکمیلی موردنیاز مشخص شود.
-      </p>
-    </section>
-
-    <section id="kotajyar">
-      <h2 class="mt-10 text-2xl font-bold text-navy-900">
-        ارتباط با کوتاژیار برای خرید گازوئیل صادراتی
-      </h2>
-
-      <p class="mt-4 leading-9">
-        کوتاژیار، واحدی از Akay Holding، با هدف تسهیل ارتباطات
-        تجاری و پیگیری درخواست‌های واردات و صادرات فعالیت می‌کند.
-        این سامانه امکان ارسال اطلاعات اولیه سفارش و بررسی
-        درخواست‌های تجاری را فراهم می‌کند.
-      </p>
-
-      <p class="mt-4 leading-9">
-        اگر خریدار گازوئیل هستید، به جای ارسال پیام‌های ناقص،
-        مشخصات اصلی سفارش را در واتساپ مطرح کنید تا نیاز شما
-        روشن‌تر بررسی شود. شفافیت در اطلاعات، بررسی اسناد و
-        مشخص بودن تعهدات طرفین از عوامل مهم در معاملات
-        فرآورده‌های نفتی هستند.
-      </p>
-    </section>
-
-    <div class="my-10 rounded-3xl bg-navy-900 p-7 text-white shadow-xl md:p-10">
-      <span class="text-sm font-bold text-gold-400">
-        ارتباط مستقیم با کوتاژیار
-      </span>
-
-      <h2 class="mt-3 text-2xl font-extrabold leading-relaxed">
-        برای خرید گازوئیل صادراتی همین حالا پیام دهید
-      </h2>
-
-      <p class="mt-4 leading-9 text-navy-100">
-        خریدار عمده گازوئیل هستید؟ کشور مقصد، مقدار موردنیاز
-        و مشخصات فنی محصول را از طریق واتساپ ارسال کنید
-        تا درخواست شما برای بررسی اولیه دریافت شود.
-      </p>
-
-      <a
-        href={whatsapp}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mt-7 inline-flex w-full items-center justify-center rounded-xl bg-gold-500 px-7 py-4 text-center font-extrabold text-navy-950 transition hover:bg-gold-400 sm:w-auto"
-      >
-        درخواست خرید گازوئیل در واتساپ
-      </a>
-
-      <p class="mt-4 text-sm text-navy-200">
-        شماره واتساپ: 09143403431
-      </p>
     </div>
-
-    <h2 id="faq" class="mt-10 text-2xl font-bold text-navy-900">
-      سؤالات متداول درباره صادرات و خرید گازوئیل
-    </h2>
-
-    {faqs.map((faq) => (
-      <section class="mt-5 rounded-2xl border border-navy-100 bg-white p-5">
-        <h3 class="font-bold leading-8 text-navy-900">
-          {faq.question}
-        </h3>
-        <p class="mt-2 leading-8 text-muted-foreground">
-          {faq.answer}
-        </p>
-      </section>
-    ))}
-
-    <div class="mt-10 rounded-2xl bg-navy-50 p-6 text-sm leading-8">
-      <strong>توضیح حقوقی و تجاری:</strong>
-      این صفحه برای معرفی مسیر دریافت و بررسی درخواست‌های
-      خرید گازوئیل صادراتی تهیه شده است. انتشار این محتوا
-      به معنای اعلام موجودی قطعی، تأیید ظرفیت تأمین، اعلام
-      قیمت قطعی، داشتن مجوز خاص یا تضمین انجام معامله نیست.
-      هر درخواست باید از نظر مشخصات محصول، هویت طرفین،
-      مجوزها، مقررات صادرات و واردات، محدودیت‌های تجاری
-      و شرایط پرداخت بررسی شود.
-    </div>
-
-    <div class="mt-8 border-t border-navy-100 pt-6">
-      <a
-        href="/knowledge/"
-        class="font-bold text-gold-600 hover:text-gold-700"
-      >
-        ← بازگشت به مرکز دانش کوتاژیار
-      </a>
-    </div>
-  </article>
-
-  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </section>
 </Layout>
