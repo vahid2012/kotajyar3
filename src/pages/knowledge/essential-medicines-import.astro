@@ -1,0 +1,696 @@
+
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'واردات داروهای ضروری به ایران | تأمین و واردات قانونی دارو';
+const description =
+  'راهنمای واردات داروهای ضروری، کمیاب و فوریتی به ایران؛ بررسی مراحل واردات، مدارک موردنیاز، مجوزهای سازمان غذا و دارو، حمل تخصصی و ترخیص دارو در کوتاژیار.';
+
+const pathname = '/knowledge/essential-medicines-import/';
+const canonical = `https://kotajyar.ir${pathname}`;
+
+const whatsappMessage =
+  'سلام، برای واردات و تأمین داروهای ضروری و موردنیاز مجموعه خود درخواست مشاوره و بررسی شرایط دارم. لطفاً راهنمایی بفرمایید.';
+
+const whatsappUrl = `https://wa.me/989143403431?text=${encodeURIComponent(whatsappMessage)}`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: canonical,
+  url: canonical,
+  inLanguage: 'fa-IR',
+  author: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'صفحه اصلی',
+      item: 'https://kotajyar.ir/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'مرکز دانش',
+      item: 'https://kotajyar.ir/knowledge/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'واردات داروهای ضروری',
+      item: canonical,
+    },
+  ],
+};
+
+const faqs = [
+  {
+    question: 'شرایط واردات دارو به ایران چیست؟',
+    answer:
+      'واردات دارو به ایران تابع مقررات جاری، الزامات سازمان غذا و دارو و شرایط اختصاصی هر فرآورده است. نوع دارو، تولیدکننده، مدارک فنی، ثبت یا مجوزهای لازم و رویه ورود باید پیش از اقدام بررسی شوند.',
+  },
+  {
+    question: 'برای واردات دارو چه مدارکی لازم است؟',
+    answer:
+      'مدارک موردنیاز با توجه به نوع فرآورده و مسیر واردات متفاوت است. اسناد تجاری، اطلاعات تولیدکننده، مشخصات فنی و کیفی دارو، اسناد حمل و مجوزهای مرتبط از جمله مواردی هستند که ممکن است درخواست شوند.',
+  },
+  {
+    question: 'آیا واردات داروهای کمیاب و فوریتی امکان‌پذیر است؟',
+    answer:
+      'برای برخی داروهای خاص و فوریتی مسیرها و ضوابط اختصاصی وجود دارد. امکان اقدام برای هر محصول باید با توجه به مقررات جاری، نیاز اعلام‌شده و تأیید مراجع ذی‌صلاح بررسی شود.',
+  },
+  {
+    question: 'آیا می‌توان دارو را از ترکیه یا سایر کشورها وارد کرد؟',
+    answer:
+      'کشور مبدأ به‌تنهایی تعیین‌کننده امکان واردات نیست. تولیدکننده، اصالت محصول، شرایط ثبت و مجوزها، محدودیت‌های قانونی و امکان حمل مطابق الزامات دارویی باید بررسی شوند.',
+  },
+  {
+    question: 'هزینه واردات و ترخیص دارو چگونه محاسبه می‌شود؟',
+    answer:
+      'هزینه نهایی به نوع و ارزش دارو، کشور مبدأ، شرایط خرید، حمل تخصصی، بیمه، الزامات مجوزی، حقوق و عوارض قانونی و هزینه‌های ترخیص بستگی دارد. برآورد دقیق پس از دریافت مشخصات محصول امکان‌پذیر است.',
+  },
+  {
+    question: 'برای شروع فرایند تأمین دارو چه اطلاعاتی باید ارائه شود؟',
+    answer:
+      'نام ژنریک یا تجاری دارو، شکل دارویی، دوز، مقدار موردنیاز، کشور یا تولیدکننده پیشنهادی و اطلاعات خریدار، اطلاعات اولیه لازم برای بررسی درخواست هستند.',
+  },
+];
+
+const steps = [
+  {
+    number: '01',
+    title: 'ثبت مشخصات دارو',
+    description: 'نام دارو، دوز، شکل دارویی، مقدار و نیاز خریدار مشخص می‌شود.',
+  },
+  {
+    number: '02',
+    title: 'بررسی مسیر قانونی',
+    description: 'امکان واردات، الزامات ثبت و مجوزهای موردنیاز بررسی می‌شوند.',
+  },
+  {
+    number: '03',
+    title: 'بررسی تأمین‌کننده',
+    description: 'اطلاعات تولیدکننده، اصالت محصول، اسناد فنی و شرایط عرضه ارزیابی می‌شوند.',
+  },
+  {
+    number: '04',
+    title: 'بررسی خرید و حمل',
+    description: 'شرایط تجاری، اسناد خرید، حمل تخصصی و الزامات نگهداری بررسی می‌شوند.',
+  },
+  {
+    number: '05',
+    title: 'پیگیری اسناد و ترخیص',
+    description: 'فرایندهای قانونی ورود، کنترل‌های لازم و تشریفات گمرکی پیگیری می‌شوند.',
+  },
+];
+
+const documents = [
+  ['مشخصات دارو', 'نام ژنریک، نام تجاری، دوز و شکل دارویی'],
+  ['اطلاعات تولیدکننده', 'نام شرکت، کشور مبدأ و اطلاعات محصول'],
+  ['مدارک فنی و کیفی', 'مشخصات فنی، گواهی‌ها و مستندات قابل ارائه'],
+  ['اسناد تجاری', 'پیش‌فاکتور، فاکتور و شرایط خرید'],
+  ['اسناد حمل', 'اطلاعات بسته‌بندی، حمل و شرایط نگهداری'],
+  ['مجوزهای قانونی', 'مجوزها و تأییدیه‌های موردنیاز طبق ضوابط جاری'],
+];
+---
+
+<Layout title={title} description={description} pathname={pathname}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
+  <main class="medicine-page overflow-hidden">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-[#102B43] text-white">
+      <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
+      <div class="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-teal-400/10 blur-3xl"></div>
+
+      <div class="container-site relative grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-xs font-bold text-teal-200">
+            <span class="h-2 w-2 rounded-full bg-teal-300"></span>
+            راهنمای تجارت و تأمین دارو
+          </div>
+
+          <h1 class="max-w-2xl text-3xl font-black leading-[1.7] md:text-5xl md:leading-[1.6]">
+            واردات داروهای ضروری
+            <span class="block text-teal-300">از بررسی تأمین تا ورود قانونی</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-sm leading-8 text-slate-300 md:text-base">
+            واردات داروهای ضروری، کمیاب و موردنیاز مراکز درمانی نیازمند شناخت دقیق محصول،
+            بررسی تأمین‌کننده، رعایت ضوابط سازمان غذا و دارو و برنامه‌ریزی برای حمل و ترخیص است.
+            در این راهنما با مسیرهای اصلی واردات دارو به ایران آشنا می‌شوید.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-xl bg-teal-400 px-6 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
+            >
+              درخواست بررسی تأمین دارو
+            </a>
+            <a
+              href="#import-process"
+              class="inline-flex items-center justify-center rounded-xl border border-white/25 px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              مشاهده مراحل واردات
+            </a>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-400">
+            <span>بررسی الزامات قانونی</span>
+            <span>شناسایی تأمین‌کننده</span>
+            <span>بررسی حمل و ترخیص</span>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md">
+          <div class="rounded-3xl border border-white/15 bg-white/5 p-5 shadow-2xl backdrop-blur">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div>
+                <p class="text-xs text-slate-400">MEDICAL SUPPLY</p>
+                <h2 class="mt-1 text-lg font-black">پرونده تأمین دارو</h2>
+              </div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-300/15 text-teal-300">
+                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
+                  <path d="M9 8h6M9 12h6M9 16h3M4 7h2M4 12h2M4 17h2"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="space-y-3 py-5">
+              <div class="rounded-xl bg-white/10 p-4">
+                <p class="text-xs text-slate-400">مرحله اول</p>
+                <p class="mt-1 font-bold">شناسایی محصول و نیاز خریدار</p>
+              </div>
+              <div class="rounded-xl bg-white/10 p-4">
+                <p class="text-xs text-slate-400">مرحله دوم</p>
+                <p class="mt-1 font-bold">بررسی مجوزها و امکان واردات</p>
+              </div>
+              <div class="rounded-xl bg-white/10 p-4">
+                <p class="text-xs text-slate-400">مرحله سوم</p>
+                <p class="mt-1 font-bold">بررسی تأمین، حمل و اسناد</p>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-teal-300/20 bg-teal-300/10 p-4">
+              <p class="text-sm font-bold text-teal-200">هر درخواست، نیازمند بررسی اختصاصی است.</p>
+              <p class="mt-2 text-xs leading-6 text-slate-300">
+                امکان واردات هر دارو به نوع محصول و مقررات جاری بستگی دارد.
+              </p>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-5 -left-5 hidden rounded-2xl border border-white/10 bg-[#173D57] p-4 shadow-xl sm:block">
+            <p class="text-xs text-teal-200">KOTAJYAR</p>
+            <p class="mt-1 text-sm font-black">واردات و تأمین کالا</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="border-b border-slate-200 bg-white">
+      <div class="container-site flex flex-wrap items-center gap-2 py-4 text-xs text-slate-500">
+        <a href="/" class="hover:text-teal-700">صفحه اصلی</a>
+        <span>/</span>
+        <a href="/knowledge/" class="hover:text-teal-700">مرکز دانش</a>
+        <span>/</span>
+        <span class="font-bold text-slate-800">واردات داروهای ضروری</span>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <section class="container-site py-16">
+      <div class="grid gap-10 md:grid-cols-[1fr_300px]">
+        <article class="min-w-0">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="h-1 w-10 rounded-full bg-teal-500"></span>
+            <span class="text-xs font-black tracking-wide text-teal-700">MEDICINE IMPORT GUIDE</span>
+          </div>
+
+          <h2 class="text-2xl font-black leading-relaxed text-[#102B43] md:text-3xl">
+            چرا واردات داروهای ضروری به برنامه‌ریزی تخصصی نیاز دارد؟
+          </h2>
+
+          <p class="mt-6 text-sm leading-9 text-slate-600">
+            تأمین داروهای ضروری یکی از موضوعات مهم در زنجیره تأمین سلامت است.
+            بیمارستان‌ها، شرکت‌های پخش، مجموعه‌های دارویی و سایر خریداران سازمانی
+            برای تهیه برخی فرآورده‌های دارویی ممکن است به بازارهای بین‌المللی و
+            تولیدکنندگان خارجی مراجعه کنند. با این حال، واردات دارو با واردات
+            کالاهای معمولی تفاوت دارد و نمی‌توان آن را صرفاً به خرید خارجی و
+            حمل محموله محدود کرد.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            در فرایند واردات دارو به ایران باید موضوعاتی مانند وضعیت قانونی محصول،
+            مشخصات تولیدکننده، مستندات فنی و کیفی، مجوزهای لازم، شرایط نگهداری،
+            تاریخ مصرف، اصالت کالا و الزامات ترخیص بررسی شوند. نادیده گرفتن هر
+            یک از این موارد می‌تواند باعث تأخیر، افزایش هزینه یا توقف فرایند واردات شود.
+          </p>
+
+          <div class="my-8 rounded-2xl border-r-4 border-teal-500 bg-teal-50 p-6">
+            <h3 class="font-black text-[#102B43]">نکته مهم برای خریداران عمده</h3>
+            <p class="mt-3 text-sm leading-8 text-slate-600">
+              پیش از مذاکره تجاری با فروشنده خارجی، ابتدا نام دقیق دارو، شکل دارویی،
+              دوز، مقدار موردنیاز و وضعیت مجوزهای ورود آن را مشخص کنید.
+              این کار از مذاکره درباره محصولی که امکان واردات آن وجود ندارد جلوگیری می‌کند.
+            </p>
+          </div>
+
+          <h2 class="mt-12 text-2xl font-black text-[#102B43]">
+            چه داروهایی در گروه داروهای ضروری و موردنیاز قرار می‌گیرند؟
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            اصطلاح داروهای ضروری در حوزه سلامت به داروهایی اشاره دارد که برای
+            پاسخ‌گویی به نیازهای اولویت‌دار درمانی اهمیت دارند. فهرست داروهای
+            ضروری ممکن است بر اساس سیاست‌های سلامت و ضوابط مراجع مسئول تغییر کند.
+            از طرف دیگر، ضروری بودن یک دارو به معنای مجاز بودن خودکار واردات آن نیست.
+          </p>
+
+          <div class="mt-7 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300">
+              <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+                </svg>
+              </div>
+              <h3 class="font-black text-[#102B43]">داروهای بیمارستانی</h3>
+              <p class="mt-2 text-xs leading-7 text-slate-500">
+                فرآورده‌های موردنیاز مراکز درمانی و بیمارستان‌ها با توجه به نیاز و مجوزهای مربوط.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300">
+              <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+                  <path d="M12 8v8M8 12h8"/>
+                </svg>
+              </div>
+              <h3 class="font-black text-[#102B43]">داروهای خاص و کمیاب</h3>
+              <p class="mt-2 text-xs leading-7 text-slate-500">
+                داروهایی که تأمین آن‌ها ممکن است به بررسی تولیدکننده و مسیرهای اختصاصی نیاز داشته باشد.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300">
+              <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/>
+                  <path d="M8 13h3M8 16h6"/>
+                </svg>
+              </div>
+              <h3 class="font-black text-[#102B43]">داروهای فوریتی</h3>
+              <p class="mt-2 text-xs leading-7 text-slate-500">
+                درخواست‌هایی که به دلیل شرایط درمانی یا کمبود، نیازمند بررسی سریع‌تر مسیر قانونی هستند.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300">
+              <div class="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3v18M3 12h18"/>
+                  <circle cx="12" cy="12" r="9"/>
+                </svg>
+              </div>
+              <h3 class="font-black text-[#102B43]">فرآورده‌های تخصصی</h3>
+              <p class="mt-2 text-xs leading-7 text-slate-500">
+                محصولات دارویی خاص با الزامات فنی، کیفی و نگهداری ویژه.
+              </p>
+            </div>
+          </div>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            شرایط واردات دارو به ایران چیست؟
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            واردات دارو تابع قوانین و دستورالعمل‌های جاری کشور و نظارت مراجع
+            تخصصی از جمله سازمان غذا و دارو است. الزامات هر محصول ممکن است با
+            محصول دیگر متفاوت باشد. بنابراین نمی‌توان یک فهرست ثابت از مجوزها
+            را برای تمام داروها در نظر گرفت.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            در بررسی اولیه واردات دارو باید وضعیت ثبت یا مجوز محصول، مشخصات
+            تولیدکننده، مستندات کیفی، شرایط واردکننده و الزامات ورود و ترخیص
+            مشخص شود. همچنین باید مقررات مرتبط با محدودیت‌های تجاری و قانونی
+            کشور مبدأ و مسیر معامله بررسی شوند.
+          </p>
+
+          <div class="mt-7 overflow-hidden rounded-2xl border border-slate-200">
+            <div class="bg-[#102B43] px-5 py-4 text-white">
+              <h3 class="font-black">موارد کلیدی بررسی پیش از واردات</h3>
+            </div>
+            <div class="divide-y divide-slate-100">
+              {[
+                'وضعیت قانونی و امکان ورود فرآورده دارویی',
+                'شرایط ثبت، مجوزها و تأییدیه‌های موردنیاز',
+                'اصالت تولیدکننده و مشخصات محصول',
+                'مدارک فنی و مستندات کنترل کیفیت',
+                'شرایط نگهداری، بسته‌بندی و حمل',
+                'الزامات اسنادی و تشریفات گمرکی',
+              ].map((item, index) => (
+                <div class="flex items-start gap-3 px-5 py-4 text-sm text-slate-600">
+                  <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-50 text-xs font-black text-teal-700">
+                    {index + 1}
+                  </span>
+                  <span class="leading-7">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <h2 id="import-process" class="mt-14 text-2xl font-black text-[#102B43]">
+            مراحل واردات دارو از خارج کشور
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            برای واردات دارو از خارج کشور، بهتر است فرایند از مرحله شناسایی دقیق
+            نیاز آغاز شود. خرید محصول پیش از بررسی امکان قانونی ورود، می‌تواند
+            ریسک تجاری و عملیاتی ایجاد کند.
+          </p>
+
+          <div class="relative mt-9 space-y-5">
+            <div class="absolute bottom-8 right-6 top-8 hidden w-px bg-teal-200 sm:block"></div>
+            {steps.map((step) => (
+              <div class="relative flex gap-5 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-teal-300 hover:shadow-md">
+                <div class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#102B43] text-sm font-black text-teal-300">
+                  {step.number}
+                </div>
+                <div>
+                  <h3 class="font-black text-[#102B43]">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-7 text-slate-500">{step.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            مدارک لازم برای واردات و ترخیص دارو
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            یکی از پرسش‌های متداول خریداران، مدارک موردنیاز برای واردات دارو است.
+            پاسخ دقیق به این سؤال به نوع فرآورده، کشور مبدأ، تولیدکننده و مسیر
+            قانونی واردات بستگی دارد. موارد زیر فهرستی برای بررسی اولیه هستند
+            و به معنای الزام هم‌زمان همه آن‌ها برای هر محصول نیستند.
+          </p>
+
+          <div class="mt-7 overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full min-w-[520px] text-right text-sm">
+              <thead class="bg-[#102B43] text-white">
+                <tr>
+                  <th class="px-5 py-4 font-bold">نوع اطلاعات یا مدرک</th>
+                  <th class="px-5 py-4 font-bold">توضیحات</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                {documents.map((doc, index) => (
+                  <tr class={index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}>
+                    <td class="px-5 py-4 font-bold text-[#102B43]">{doc[0]}</td>
+                    <td class="px-5 py-4 leading-7 text-slate-600">{doc[1]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            واردات داروهای کمیاب و فوریتی به ایران
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            در درخواست‌های مربوط به واردات داروهای کمیاب و فوریتی، زمان اهمیت
+            زیادی دارد؛ اما سرعت نباید جایگزین رعایت ضوابط قانونی و کنترل اصالت
+            محصول شود. خریدار باید اطلاعات دقیق دارو و مستندات نیاز را در اختیار
+            مجموعه مسئول قرار دهد تا امکان استفاده از مسیرهای مجاز و اختصاصی
+            بررسی شود.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            در این نوع درخواست‌ها، مشخص بودن نام ژنریک، دوز، شکل دارویی،
+            تولیدکننده پیشنهادی، مقدار موردنیاز و زمان مورد انتظار می‌تواند
+            فرایند بررسی را دقیق‌تر کند. هیچ درخواست فوریتی به‌تنهایی به معنی
+            صدور مجوز یا تضمین ورود محصول نیست.
+          </p>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            واردات دارو از ترکیه و سایر بازارهای خارجی
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            برخی خریداران برای تأمین دارو، بازارهایی مانند ترکیه یا دیگر کشورهای
+            دارای صنعت داروسازی را بررسی می‌کنند. انتخاب کشور مبدأ باید بر اساس
+            مشخصات تولیدکننده، کیفیت محصول، امکان ارائه مدارک معتبر، شرایط
+            پرداخت و حمل و مهم‌تر از همه امکان قانونی واردات به ایران انجام شود.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            خرید دارو از یک کشور خارجی به‌تنهایی به معنای مجاز بودن ورود آن به
+            ایران نیست. پیش از هرگونه پرداخت یا عقد قرارداد، وضعیت محصول و
+            مسیر معامله باید از نظر مقررات جاری بررسی شود. رعایت محدودیت‌های
+            تجاری و تحریمی نیز بخشی از همین بررسی است.
+          </p>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            حمل تخصصی دارو و اهمیت زنجیره سرد
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            همه داروها شرایط حمل یکسانی ندارند. برخی فرآورده‌ها باید در محدوده
+            دمایی مشخص نگهداری شوند و برخی دیگر به حفاظت ویژه در برابر نور،
+            رطوبت یا تغییرات محیطی نیاز دارند. به همین دلیل، پیش از برنامه‌ریزی
+            حمل دارو باید دستورالعمل نگهداری محصول و الزامات تولیدکننده بررسی شود.
+          </p>
+
+          <div class="my-8 grid gap-4 sm:grid-cols-3">
+            <div class="rounded-2xl bg-[#102B43] p-5 text-white">
+              <div class="mb-3 text-teal-300">
+                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3v18M7 6l10 12M17 6 7 18M4 12h16"/>
+                </svg>
+              </div>
+              <h3 class="font-bold">کنترل دما</h3>
+              <p class="mt-2 text-xs leading-6 text-slate-300">رعایت محدوده دمایی تعیین‌شده برای محصول.</p>
+            </div>
+            <div class="rounded-2xl bg-[#102B43] p-5 text-white">
+              <div class="mb-3 text-teal-300">
+                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M4 7h16v13H4zM8 7V4h8v3M8 12h8M8 16h5"/>
+                </svg>
+              </div>
+              <h3 class="font-bold">بسته‌بندی مناسب</h3>
+              <p class="mt-2 text-xs leading-6 text-slate-300">حفاظت از محصول در طول مسیر حمل.</p>
+            </div>
+            <div class="rounded-2xl bg-[#102B43] p-5 text-white">
+              <div class="mb-3 text-teal-300">
+                <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>
+                </svg>
+              </div>
+              <h3 class="font-bold">مستندات حمل</h3>
+              <p class="mt-2 text-xs leading-6 text-slate-300">ثبت اطلاعات موردنیاز برای کنترل و پیگیری محموله.</p>
+            </div>
+          </div>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            هزینه واردات و ترخیص دارو چگونه تعیین می‌شود؟
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            هزینه واردات دارو به عوامل متعددی وابسته است و نمی‌توان برای تمام
+            فرآورده‌ها نرخ یکسانی اعلام کرد. قیمت خرید از تولیدکننده، کشور مبدأ،
+            حجم سفارش، شرایط پرداخت، نوع بسته‌بندی، حمل تخصصی، بیمه، هزینه‌های
+            قانونی و تشریفات گمرکی در قیمت تمام‌شده تأثیر دارند.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            برای دریافت برآورد قابل اتکا، لازم است مشخصات دقیق محصول و مقدار
+            موردنیاز ارائه شود. هرگونه اعلام قیمت پیش از بررسی این اطلاعات
+            صرفاً یک تخمین اولیه خواهد بود.
+          </p>
+
+          <div class="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+            <h3 class="font-black text-amber-900">هشدار درباره خرید دارو</h3>
+            <p class="mt-3 text-sm leading-8 text-amber-800">
+              پیش از پرداخت وجه به فروشنده خارجی، هویت و اعتبار تأمین‌کننده،
+              اصالت کالا، اسناد محصول، امکان واردات قانونی و شرایط قرارداد
+              را بررسی کنید. از خرید فرآورده‌های فاقد مدارک معتبر یا مسیرهای
+              غیرقانونی خودداری کنید.
+            </p>
+          </div>
+
+          <h2 class="mt-14 text-2xl font-black text-[#102B43]">
+            نقش کوتاژیار در بررسی درخواست واردات دارو
+          </h2>
+
+          <p class="mt-5 text-sm leading-9 text-slate-600">
+            کوتاژیار در حوزه خدمات بازرگانی و تجارت بین‌الملل، امکان دریافت و
+            بررسی اولیه درخواست‌های مرتبط با واردات و تأمین کالا را فراهم می‌کند.
+            در درخواست‌های مربوط به دارو، اطلاعات محصول و نیاز خریدار مبنای
+            بررسی اولیه قرار می‌گیرد تا مسیر تجاری و الزامات قانونی مرتبط
+            مشخص‌تر شوند.
+          </p>
+
+          <p class="mt-4 text-sm leading-9 text-slate-600">
+            بررسی اولیه به معنای داشتن مجوز دارویی، نمایندگی تولیدکننده،
+            موجودی قطعی یا تضمین تأمین و ترخیص نیست. هرگونه همکاری عملیاتی
+            منوط به احراز شرایط، توافق طرفین و رعایت مقررات جاری خواهد بود.
+          </p>
+        </article>
+
+        <!-- Sidebar -->
+        <aside class="space-y-5">
+          <div class="sticky top-28 space-y-5">
+            <div class="rounded-2xl bg-[#102B43] p-6 text-white shadow-xl">
+              <p class="text-xs font-bold text-teal-300">IMPORT REQUEST</p>
+              <h2 class="mt-3 text-xl font-black leading-9">درخواست بررسی واردات دارو</h2>
+              <p class="mt-3 text-sm leading-7 text-slate-300">
+                مشخصات داروی موردنیاز و اطلاعات خرید خود را ارسال کنید تا درخواست اولیه بررسی شود.
+              </p>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 flex w-full items-center justify-center rounded-xl bg-teal-400 px-4 py-4 text-sm font-black text-[#102B43] hover:bg-teal-300"
+              >
+                ارسال درخواست در واتساپ
+              </a>
+              <a
+                href="/request/import"
+                class="mt-3 flex w-full items-center justify-center rounded-xl border border-white/20 px-4 py-3 text-sm font-bold text-white hover:bg-white/10"
+              >
+                فرم درخواست واردات
+              </a>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+              <h3 class="font-black text-[#102B43]">اطلاعات موردنیاز برای درخواست</h3>
+              <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                {[
+                  'نام دارو یا ماده مؤثره',
+                  'دوز و شکل دارویی',
+                  'مقدار موردنیاز',
+                  'کشور یا تولیدکننده پیشنهادی',
+                  'نوع خریدار و مقصد مصرف',
+                ].map((item) => (
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1 text-teal-600">●</span>
+                    <span class="leading-6">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+              <h3 class="font-black text-[#102B43]">مطالب مرتبط</h3>
+              <a href="/import/" class="mt-4 block text-sm font-bold leading-7 text-teal-700 hover:text-teal-900">
+                راهنمای واردات و تأمین کالا
+              </a>
+              <a href="/export/" class="mt-3 block text-sm font-bold leading-7 text-teal-700 hover:text-teal-900">
+                خدمات صادرات و توسعه بازار
+              </a>
+              <a href="/knowledge/" class="mt-3 block text-sm font-bold leading-7 text-teal-700 hover:text-teal-900">
+                مشاهده سایر مقالات مرکز دانش
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="bg-[#F1F7F8] py-16">
+      <div class="container-site max-w-4xl">
+        <div class="text-center">
+          <p class="text-xs font-black tracking-wider text-teal-700">FAQ</p>
+          <h2 class="mt-3 text-2xl font-black text-[#102B43] md:text-3xl">
+            پرسش‌های متداول واردات دارو
+          </h2>
+          <p class="mt-3 text-sm leading-7 text-slate-500">
+            پاسخ به سؤالات پرتکرار درباره شرایط، مدارک و هزینه واردات دارو به ایران.
+          </p>
+        </div>
+
+        <div class="mt-9 space-y-3">
+          {faqs.map((faq, index) => (
+            <details class="group rounded-2xl border border-slate-200 bg-white p-5 open:border-teal-300">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold leading-7 text-[#102B43]">
+                <span>{faq.question}</span>
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-50 text-lg text-teal-700 transition group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="container-site py-16">
+      <div class="relative overflow-hidden rounded-3xl bg-[#102B43] px-6 py-12 text-center text-white md:px-14">
+        <div class="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl"></div>
+        <div class="absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-cyan-300/10 blur-3xl"></div>
+
+        <div class="relative mx-auto max-w-2xl">
+          <p class="text-xs font-black tracking-widest text-teal-300">KOTAJYAR | IMPORT & SUPPLY</p>
+          <h2 class="mt-4 text-2xl font-black leading-relaxed md:text-3xl">
+            برای واردات داروهای ضروری درخواست خود را ثبت کنید
+          </h2>
+          <p class="mt-5 text-sm leading-8 text-slate-300">
+            نام دارو، دوز، مقدار موردنیاز و اطلاعات خریدار را ارسال کنید.
+            امکان واردات و مسیر قانونی هر محصول به‌صورت جداگانه بررسی خواهد شد.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-teal-400 px-7 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
+            >
+              ارتباط با واحد بازرگانی
+            </a>
+            <a
+              href="/request/import"
+              class="rounded-xl border border-white/25 px-7 py-4 text-sm font-bold text-white transition hover:bg-white/10"
+            >
+              ثبت درخواست واردات
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container-site pb-10 text-center">
+      <p class="text-xs leading-7 text-slate-400">
+        این مطلب با هدف اطلاع‌رسانی تجاری تهیه شده و جایگزین استعلام رسمی از سازمان غذا و دارو،
+        مشاوره تخصصی دارویی یا بررسی حقوقی و گمرکی هر پرونده نیست.
+        مقررات و مجوزهای موردنیاز باید در زمان اقدام بررسی شوند.
+      </p>
+    </div>
+  </main>
+</Layout>
