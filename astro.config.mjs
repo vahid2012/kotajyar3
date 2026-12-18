@@ -6,29 +6,28 @@ import { join } from 'node:path';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
 
-function workingSitemap() {
+function customSitemap() {
   return {
-    name: 'working-sitemap',
+    name: 'custom-sitemap',
     hooks: {
-      'astro:build:done': ({ dir, routes = [], pages = [] }) => {
+      'astro:build:done': ({ dir, routes = [] }) => {
         const site = 'https://kotajyar.ir';
-        const allRoutes = [...(routes || []), ...(pages || [])];
         const seen = new Set();
         const urls = [];
 
-        for (const r of allRoutes) {
-          const raw = typeof r === 'string' ? r : r?.pathname || r?.path || '';
-          if (!raw) continue;
-          if (raw.includes('/admin')) continue;
-          if (raw.includes('/knowledge/')) continue;
-          if (raw.startsWith('/_') || raw.includes('/_astro/')) continue;
-          if (raw.endsWith('.xml') || raw.endsWith('.json') || raw.endsWith('.html')) continue;
-          if (raw === '/404' || raw === '/404/') continue;
+        for (const r of routes) {
+          const path = typeof r === 'string' ? r : r.pathname;
+          if (!path) continue;
+          if (path.includes('/admin')) continue;
+          if (path.includes('/knowledge/')) continue;
+          if (path.startsWith('/_') || path.includes('/_astro/')) continue;
+          if (path.endsWith('.xml') || path.endsWith('.json') || path.endsWith('.html')) continue;
+          if (path === '/404' || path === '/404/') continue;
 
-          let path = raw.startsWith('/') ? raw : `/${raw}`;
-          if (!path.endsWith('/')) path += '/';
+          let cleanPath = path.startsWith('/') ? path : `/${path}`;
+          if (!cleanPath.endsWith('/')) cleanPath += '/';
 
-          const fullUrl = path === '/' ? `${site}/` : `${site}${path}`;
+          const fullUrl = cleanPath === '/' ? `${site}/` : `${site}${cleanPath}`;
           const encodedUrl = encodeURI(fullUrl);
 
           if (!seen.has(encodedUrl)) {
@@ -69,6 +68,6 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    workingSitemap(),
+    customSitemap(),
   ],
 });
