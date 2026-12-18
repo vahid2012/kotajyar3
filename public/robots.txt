@@ -14,4 +14,10 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+User-agent: DeepSeekBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://kotajyar.ir/sitemap-0.xml
