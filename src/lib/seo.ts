@@ -1,19 +1,37 @@
+
 export interface SeoProps {
   title: string;
   description: string;
   pathname: string;
-  /** Optional relative path like 'knowledge/export-declaration' (no leading slash) */
+  /** Optional relative path for social sharing image */
   ogImage?: string;
   noindex?: boolean;
 }
 
-export function buildSeo({ title, pathname, ogImage, noindex }: SeoProps) {
-  const canonical = new URL(pathname, 'https://kotajyar.com').href.replace(/\/$/, '');
-  const image = new URL(ogImage ?? '/og-image.svg', 'https://kotajyar.com').href;
+const SITE_URL = 'https://kotajyar.ir';
+
+export function buildSeo({
+  title,
+  pathname,
+  ogImage,
+  noindex,
+}: SeoProps) {
+  const canonical = new URL(
+    pathname,
+    SITE_URL
+  ).href.replace(/\/$/, '');
+
+  const image = new URL(
+    ogImage ?? '/og-image.svg',
+    SITE_URL
+  ).href;
+
   return {
     canonical,
     image,
-    fullTitle: title.includes('کوتاژیار') ? title : `${title} | کوتاژیار`,
+    fullTitle: title.includes('کوتاژیار')
+      ? title
+      : `${title} | کوتاژیار`,
     noindex: noindex ?? false,
   };
 }
