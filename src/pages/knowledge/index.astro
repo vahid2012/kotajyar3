@@ -1,67 +1,124 @@
+
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHero from '@/components/PageHero.astro';
-import Button from '@/components/Button.astro';
-import { FileText, BookOpen } from 'lucide-react';
+import { FileText, BookOpen, ArrowLeft, Clock3 } from 'lucide-react';
 
-const title = 'مرکز دانش';
+const title = 'مرکز دانش تجارت و بازرگانی | مقالات آموزشی کوتاژیار';
 const description =
-  'مرکز دانش کوتاژیار؛ مقالات آموزشی و راهنماهای تجارت بین‌الملل، کوتاژ صادراتی و وارداتی، منبع‌یابی و فرایندهای بازرگانی.';
+  'مقالات و راهنماهای کاربردی کوتاژیار درباره کوتاژ صادراتی، سامانه‌های بازرگانی ایران و فرایندهای تجارت بین‌الملل.';
 
-const topics = [
+const articles = [
   {
+    title: 'راهنمای کوتاژ صادراتی',
+    category: 'صادرات و گمرک',
+    excerpt:
+      'با مفهوم کوتاژ صادراتی، کاربرد آن در فرایند صادرات و نکات مهم مربوط به ثبت و پیگیری اظهارنامه صادراتی آشنا شوید.',
+    href: '/knowledge/export-declaration/',
     icon: FileText,
-    title: 'کوتاژ صادراتی',
-    text: 'مقالاتی درباره مفاهیم، مدارک و مراحل مرتبط با کوتاژهای صادراتی.',
-    href: '/knowledge/export-declaration',
+    readTime: 'راهنمای آموزشی',
   },
   {
-    icon: FileText,
-    title: 'کوتاژ وارداتی',
-    text: 'راهنماهای ثبت و پیگیری درخواست‌های مرتبط با کوتاژهای وارداتی.',
-    href: '/knowledge/import-declaration',
-  },
-  {
-    icon: BookOpen,
-    title: 'منبع‌یابی و بازرگانی',
-    text: 'دانش کاربردی درباره منبع‌یابی محصول، تأمین‌کنندگان و بازارهای هدف.',
-    href: '/knowledge/sourcing',
+    title: 'سامانه‌های بازرگانی ایران؛ معرفی سامانه‌های مهم',
+    category: 'سامانه‌های بازرگانی',
+    excerpt:
+      'آشنایی با سامانه جامع تجارت، سامانه EPL، سامانه جامع انبارها، شناسه کالا و سایر سامانه‌های مرتبط با واردات و صادرات.',
+    href: '/knowledge/business-systems/',
+    image: '/images/knowledge/business-systems-cover.webp',
+    readTime: 'حدود ۱۲ دقیقه مطالعه',
   },
 ];
 ---
+
 <Layout title={title} description={description} pathname="/knowledge">
   <PageHero
-    eyebrow="در حال تکمیل"
+    eyebrow="آموزش و راهنمای تجارت"
     title="مرکز دانش کوتاژیار"
-    description="مجموعه مقالات و راهنماهای آموزشی درباره تجارت بین‌الملل، کوتاژهای صادراتی و وارداتی و منبع‌یابی محصولات — به زبان ساده."
+    description="راهنماهای کاربردی و مقالات آموزشی درباره تجارت بین‌الملل، صادرات، واردات، کوتاژ گمرکی و سامانه‌های بازرگانی ایران."
     breadcrumb={[{ label: 'مرکز دانش' }]}
   />
 
   <section class="container-site section-pad">
-    <div class="grid gap-6 md:grid-cols-3">
-      {topics.map((topic) => (
-        <a
-          href={topic.href}
-          class="group rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg"
-        >
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 p-3 text-navy-700">
-            <topic.icon className="h-7 w-7" aria-hidden="true" />
-          </span>
-          <h2 class="mt-5 text-lg font-bold text-navy-900">{topic.title}</h2>
-          <p class="mt-3 text-sm leading-7 text-muted-foreground">{topic.text}</p>
-          <span class="mt-5 inline-block text-sm font-bold text-gold-600 transition group-hover:translate-x-1">مشاهده مقالات ←</span>
-        </a>
+    <div class="mx-auto mb-10 max-w-3xl text-center">
+      <span class="text-sm font-bold text-gold-600">کتابخانه آموزشی کوتاژیار</span>
+      <h2 class="mt-3 text-2xl font-extrabold text-navy-900">
+        مقالات و راهنماهای تجارت و بازرگانی
+      </h2>
+      <p class="mt-4 text-sm leading-8 text-muted-foreground">
+        در این بخش، مطالب آموزشی و راهنماهایی برای آشنایی بهتر با مراحل تجارت،
+        فرایندهای گمرکی و ابزارهای مورد استفاده فعالان اقتصادی منتشر می‌شود.
+        مقالات با هدف پاسخ‌گویی به پرسش‌های عملی بازرگانان و صاحبان کسب‌وکار تهیه شده‌اند.
+      </p>
+    </div>
+
+    <div class="grid gap-7 md:grid-cols-2">
+      {articles.map((article) => (
+        <article class="group overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-sm transition hover:-translate-y-1 hover:border-gold-300 hover:shadow-lg">
+          {article.image ? (
+            <a href={article.href} class="block overflow-hidden">
+              <img
+                src={article.image}
+                alt={article.title}
+                class="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
+                loading="lazy"
+                width="1200"
+                height="675"
+              />
+            </a>
+          ) : (
+            <div class="flex h-56 items-center justify-center bg-gradient-to-br from-navy-900 to-navy-700">
+              <FileText class="h-20 w-20 text-gold-300" aria-hidden="true" />
+            </div>
+          )}
+
+          <div class="p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="rounded-full bg-gold-50 px-4 py-2 text-xs font-bold text-gold-700">
+                {article.category}
+              </span>
+              <span class="flex items-center gap-2 text-xs text-muted-foreground">
+                <Clock3 class="h-4 w-4" aria-hidden="true" />
+                {article.readTime}
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-xl font-extrabold leading-9 text-navy-900">
+              <a href={article.href} class="transition hover:text-gold-600">
+                {article.title}
+              </a>
+            </h3>
+
+            <p class="mt-3 text-sm leading-8 text-muted-foreground">
+              {article.excerpt}
+            </p>
+
+            <a
+              href={article.href}
+              class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-600 transition hover:gap-3"
+            >
+              مطالعه مقاله
+              <ArrowLeft class="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
       ))}
     </div>
 
-    <div class="mx-auto mt-12 max-w-2xl rounded-3xl border-2 border-dashed border-navy-200 bg-navy-50/50 p-10 text-center">
-      <h2 class="text-lg font-bold text-navy-900">مقالات به‌زودی منتشر می‌شوند</h2>
-      <p class="mx-auto mt-3 max-w-md text-sm leading-8 text-muted-foreground">
-        ساختار مرکز دانش آماده است؛ نخستین مقالات آموزشی در هفته‌های آینده در همین بخش منتشر خواهند شد.
+    <div class="mt-12 rounded-3xl border border-navy-100 bg-navy-50/60 p-8 text-center md:p-10">
+      <BookOpen class="mx-auto h-10 w-10 text-navy-700" aria-hidden="true" />
+      <h2 class="mt-4 text-xl font-bold text-navy-900">
+        برای انجام امور بازرگانی به راهنمایی نیاز دارید؟
+      </h2>
+      <p class="mx-auto mt-3 max-w-2xl text-sm leading-8 text-muted-foreground">
+        علاوه بر مطالعه مقالات آموزشی، می‌توانید با بررسی مراحل همکاری کوتاژیار،
+        با روند ثبت و پیگیری درخواست‌های خدمات بازرگانی آشنا شوید.
       </p>
-      <div class="mt-6">
-        <Button href="/how-it-works" variant="outline">تا آن زمان، مراحل همکاری را بخوانید</Button>
-      </div>
+      <a
+        href="/how-it-works"
+        class="mt-6 inline-flex items-center justify-center rounded-xl bg-navy-800 px-7 py-3 text-sm font-bold text-white transition hover:bg-navy-900"
+      >
+        مشاهده مراحل همکاری
+      </a>
     </div>
   </section>
 </Layout>
