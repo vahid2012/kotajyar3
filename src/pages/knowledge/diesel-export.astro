@@ -1,0 +1,549 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'صادرات گازوئیل | خرید، تأمین و شرایط صادرات سوخت';
+const description =
+  'راهنمای صادرات گازوئیل؛ بررسی مشخصات فنی، میزان گوگرد، استانداردها، مدارک صادرات، شرایط تأمین، حمل‌ونقل و استعلام قیمت گازوئیل صادراتی از طریق کوتاژیار.';
+
+const whatsapp = 'https://wa.me/989143403431';
+
+const articleUrl = 'https://kotajyar.ir/knowledge/diesel-export/';
+
+const faqs = [
+  {
+    question: 'برای صادرات گازوئیل چه اطلاعاتی باید ارائه شود؟',
+    answer:
+      'برای بررسی درخواست، کشور مقصد، حجم موردنیاز، مشخصات فنی گازوئیل، میزان گوگرد، نوع بسته‌بندی یا روش حمل و شرایط تحویل باید مشخص شود.',
+  },
+  {
+    question: 'قیمت گازوئیل صادراتی چگونه محاسبه می‌شود؟',
+    answer:
+      'قیمت به مشخصات فنی محصول، میزان گوگرد، حجم سفارش، محل بارگیری، هزینه حمل، شرایط تحویل، الزامات صادراتی و مقصد بستگی دارد. قیمت نهایی باید پس از بررسی جزئیات سفارش اعلام شود.',
+  },
+  {
+    question: 'آیا امکان تأمین گازوئیل با میزان گوگرد مشخص وجود دارد؟',
+    answer:
+      'درخواست تأمین باید بر اساس مشخصات فنی موردنیاز خریدار بررسی شود. میزان گوگرد، چگالی، استاندارد مرجع و سایر شاخص‌های کیفی باید در درخواست خرید درج شوند.',
+  },
+  {
+    question: 'مدارک لازم برای صادرات گازوئیل چیست؟',
+    answer:
+      'مدارک با توجه به مقررات روز، مبدأ، مقصد و شیوه انجام معامله متفاوت است و ممکن است شامل اسناد تجاری، مجوزهای لازم، گواهی آنالیز، اسناد حمل و مدارک گمرکی باشد.',
+  },
+  {
+    question: 'کد تعرفه گمرکی گازوئیل چیست؟',
+    answer:
+      'گازوئیل معمولاً در خانواده تعرفه‌ای 2710 طبقه‌بندی می‌شود؛ اما تعیین ردیف دقیق به ترکیب محصول، ویژگی‌های فنی، میزان گوگرد و ساختار تعرفه کشور مربوط بستگی دارد. کد نهایی باید پیش از اظهار گمرکی از مرجع رسمی استعلام شود.',
+  },
+  {
+    question: 'چگونه درخواست خرید یا صادرات گازوئیل ثبت کنیم؟',
+    answer:
+      'کشور مقصد، حجم سفارش، مشخصات فنی و شرایط تحویل موردنظر را برای کوتاژیار ارسال کنید تا امکان بررسی درخواست و مراحل بعدی مشخص شود.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': articleUrl,
+  },
+  author: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/',
+  },
+  inLanguage: 'fa-IR',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'صفحه اصلی',
+      item: 'https://kotajyar.ir/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'مرکز دانش',
+      item: 'https://kotajyar.ir/knowledge/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'صادرات گازوئیل',
+      item: articleUrl,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<Layout title={title} description={description} pathname="/knowledge/diesel-export/">
+  <Fragment slot="head">
+    <link rel="canonical" href={articleUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={articleUrl} />
+    <meta property="og:locale" content="fa_IR" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <main dir="rtl" class="bg-slate-50 text-slate-800">
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-slate-950 text-white">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-400 blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-cyan-500 blur-3xl"></div>
+      </div>
+
+      <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <div class="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+          <a href="/" class="hover:text-amber-300">صفحه اصلی</a>
+          <span>/</span>
+          <a href="/knowledge/" class="hover:text-amber-300">مرکز دانش</a>
+          <span>/</span>
+          <span class="text-amber-300">صادرات گازوئیل</span>
+        </div>
+
+        <div class="max-w-3xl">
+          <span class="mb-5 inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-300">
+            راهنمای تجارت فرآورده‌های نفتی
+          </span>
+
+          <h1 class="mb-6 text-3xl font-black leading-tight md:text-5xl">
+            صادرات گازوئیل؛ شرایط تأمین، مشخصات فنی و الزامات معامله
+          </h1>
+
+          <p class="mb-8 max-w-2xl text-base leading-9 text-slate-300 md:text-lg">
+            برای خرید و تأمین گازوئیل صادراتی، تنها دانستن قیمت هر تن کافی نیست.
+            مشخصات کیفی محصول، میزان گوگرد، کشور مقصد، حجم سفارش، اسناد تجاری
+            و شرایط حمل، همگی در امکان‌پذیری و هزینه نهایی معامله نقش دارند.
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300"
+            >
+              استعلام تأمین و صادرات گازوئیل
+            </a>
+            <a
+              href="#technical-specifications"
+              class="rounded-xl border border-white/30 px-7 py-4 font-bold text-white transition hover:bg-white/10"
+            >
+              بررسی مشخصات فنی
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-12 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="mb-2 text-sm text-slate-400">موضوع اول</div>
+            <div class="font-bold text-white">مشخصات و کیفیت محصول</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="mb-2 text-sm text-slate-400">موضوع دوم</div>
+            <div class="font-bold text-white">مدارک و الزامات صادرات</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+            <div class="mb-2 text-sm text-slate-400">موضوع سوم</div>
+            <div class="font-bold text-white">قیمت، حمل و تحویل</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main content -->
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article class="min-w-0 space-y-10">
+
+        <!-- Quick answer -->
+        <section class="rounded-3xl border border-cyan-200 bg-cyan-50 p-6 md:p-8">
+          <h2 class="mb-4 text-xl font-black text-slate-900">
+            پاسخ سریع: برای صادرات گازوئیل چه مواردی اهمیت دارد؟
+          </h2>
+          <p class="leading-9 text-slate-700">
+            صادرات گازوئیل مستلزم بررسی امکان قانونی صادرات، مشخصات فنی محصول،
+            الزامات کشور مقصد، مجوزهای مربوط، اسناد گمرکی و روش حمل است.
+            پیش از توافق تجاری باید کیفیت محصول و شرایط تحویل به‌صورت شفاف
+            مشخص شوند و امکان اجرای معامله از مسیرهای مجاز بررسی شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            صادرات گازوئیل چیست و چه مراحلی دارد؟
+          </h2>
+
+          <p class="mb-4 leading-9 text-slate-700">
+            صادرات گازوئیل به معنای فروش و انتقال تجاری این فرآورده نفتی به
+            خریدار خارجی، مطابق مقررات مبدأ و مقصد است. این معامله برخلاف
+            خریدوفروش معمول کالا، به دلیل ماهیت انرژی و مقررات مرتبط با
+            فرآورده‌های نفتی، نیازمند بررسی دقیق‌تر اسناد، مجوزها و شرایط
+            اجرایی است.
+          </p>
+
+          <p class="leading-9 text-slate-700">
+            در یک معامله حرفه‌ای، ابتدا درخواست خریدار دریافت می‌شود؛ سپس
+            مشخصات محصول، حجم موردنیاز، مقصد، شرایط پرداخت و روش حمل بررسی
+            می‌شوند. پس از اطمینان از امکان قانونی و اجرایی معامله، طرفین
+            درباره قیمت و شرایط قرارداد مذاکره می‌کنند.
+          </p>
+        </section>
+
+        <section id="technical-specifications">
+          <div class="mb-5">
+            <span class="text-sm font-bold text-cyan-700">بخش فنی</span>
+            <h2 class="mt-2 text-2xl font-black text-slate-900">
+              مشخصات فنی گازوئیل صادراتی
+            </h2>
+          </div>
+
+          <p class="mb-5 leading-9 text-slate-700">
+            یکی از مهم‌ترین عوامل در خرید گازوئیل صادراتی، تطابق مشخصات فنی
+            محصول با استاندارد مورد قبول خریدار و مقررات کشور مقصد است.
+            عبارت‌هایی مانند گازوئیل کم‌گوگرد یا گازوئیل با استاندارد مشخص،
+            باید با اعداد و مدارک آزمایشگاهی قابل بررسی باشند.
+          </p>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div class="border-b border-slate-200 bg-slate-100 px-5 py-4 font-bold text-slate-900">
+              شاخص‌های مهم در ارزیابی کیفیت
+            </div>
+            <div class="divide-y divide-slate-100">
+              {[
+                ['میزان گوگرد', 'یکی از شاخص‌های اصلی در تعیین کیفیت و انطباق با استاندارد مقصد'],
+                ['چگالی', 'برای ارزیابی ویژگی‌های فیزیکی و محاسبات تجاری محصول'],
+                ['عدد ستان', 'شاخص مرتبط با کیفیت احتراق سوخت در موتورهای دیزلی'],
+                ['نقطه اشتعال', 'از شاخص‌های مهم ایمنی در نگهداری و حمل'],
+                ['ویسکوزیته', 'برای بررسی ویژگی جریان و عملکرد سوخت'],
+                ['آب و رسوبات', 'برای کنترل ناخالصی‌ها و کیفیت محصول'],
+                ['نقطه ریزش', 'برای ارزیابی رفتار سوخت در دماهای پایین'],
+              ].map(([name, detail]) => (
+                <div class="grid gap-2 px-5 py-4 sm:grid-cols-[150px_1fr]">
+                  <div class="font-bold text-slate-900">{name}</div>
+                  <div class="text-sm leading-7 text-slate-600">{detail}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p class="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+            نکته: مقادیر قابل قبول هر شاخص باید بر اساس استاندارد مورد توافق
+            طرفین و مقررات مقصد تعیین شود. درج یک عدد ثابت برای تمام انواع
+            گازوئیل صادراتی صحیح نیست.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            گازوئیل کم‌گوگرد و تفاوت آن با انواع دیگر
+          </h2>
+
+          <p class="mb-4 leading-9 text-slate-700">
+            میزان گوگرد یکی از معیارهای مهم دسته‌بندی و ارزیابی گازوئیل است.
+            در بازار بین‌المللی، خریداران ممکن است بر اساس نوع مصرف، فناوری
+            موتور، استانداردهای زیست‌محیطی و مقررات کشور مقصد، گازوئیل با
+            محدوده مشخصی از گوگرد درخواست کنند.
+          </p>
+
+          <p class="leading-9 text-slate-700">
+            بنابراین هنگام دریافت سفارش، عبارت‌هایی مانند گازوئیل یورو ۵
+            یا گازوئیل کم‌گوگرد نباید به‌تنهایی مبنای توافق قرار گیرند.
+            خریدار باید استاندارد مرجع و حدود عددی موردنیاز را اعلام کند و
+            فروشنده نیز امکان ارائه محصول منطبق با آن را مستند سازد.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            HS Code گازوئیل و تعرفه گمرکی صادرات
+          </h2>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <div class="mb-3 text-sm font-bold text-cyan-700">خانواده تعرفه‌ای مرتبط</div>
+            <div class="mb-4 text-3xl font-black tracking-wider text-slate-950" dir="ltr">
+              HS 2710
+            </div>
+
+            <p class="leading-9 text-slate-700">
+              فرآورده‌های نفتی و روغن‌های حاصل از مواد معدنی قیری، از جمله
+              برخی انواع سوخت دیزل، در خانواده تعرفه‌ای 2710 طبقه‌بندی
+              می‌شوند. با این حال، درج HS Code شش‌رقمی یا ردیف ملی دقیق
+              بدون بررسی ویژگی‌های محصول و مقررات تعرفه‌ای کشور مربوط،
+              قابل اتکا نیست.
+            </p>
+
+            <p class="mt-4 leading-9 text-slate-700">
+              برای تعیین کد صحیح باید نوع فرآورده، ترکیب، ویژگی‌های فنی،
+              میزان گوگرد و شرح تعرفه رسمی بررسی شود. ردیف‌های هشت یا
+              ده‌رقمی کشورها نیز ممکن است با یکدیگر تفاوت داشته باشند.
+            </p>
+
+            <div class="mt-5 rounded-xl bg-slate-100 p-4 text-sm leading-8 text-slate-700">
+              توصیه اجرایی: پیش از تنظیم اظهارنامه صادراتی، کد تعرفه نهایی
+              را از گمرک یا مرجع رسمی طبقه‌بندی تعرفه استعلام کنید.
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            مدارک و مجوزهای موردنیاز برای صادرات گازوئیل
+          </h2>
+
+          <p class="mb-5 leading-9 text-slate-700">
+            مدارک موردنیاز به مبدأ تأمین، کشور مقصد، ساختار معامله و مقررات
+            جاری بستگی دارد. در مرحله بررسی سفارش، موارد زیر باید تعیین
+            تکلیف شوند:
+          </p>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            {[
+              ['اسناد تجاری', 'پیش‌فاکتور، قرارداد فروش و اطلاعات طرفین معامله'],
+              ['مجوزهای قانونی', 'مجوزها و تأییدیه‌های لازم برای عرضه و صادرات فرآورده نفتی'],
+              ['گواهی آنالیز', 'گزارش آزمایشگاهی مشخصات کیفی و فنی محصول'],
+              ['اسناد گمرکی', 'اظهارنامه و مدارک مرتبط با تشریفات صادرات'],
+              ['اسناد حمل', 'مدارک حمل متناسب با روش انتقال و شرایط تحویل'],
+              ['مدارک مبدأ', 'اسناد مربوط به منشأ و زنجیره تأمین، در صورت الزام'],
+            ].map(([heading, detail]) => (
+              <div class="rounded-2xl border border-slate-200 bg-white p-5">
+                <h3 class="mb-2 font-extrabold text-slate-900">{heading}</h3>
+                <p class="text-sm leading-7 text-slate-600">{detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <p class="mt-5 leading-9 text-slate-700">
+            وجود این فهرست به معنای کافی بودن همه مدارک برای هر معامله نیست.
+            نوع مجوزها و اسناد باید با مقررات روز و شرایط واقعی صادرات
+            تطبیق داده شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            قیمت گازوئیل صادراتی چگونه تعیین می‌شود؟
+          </h2>
+
+          <p class="mb-5 leading-9 text-slate-700">
+            قیمت گازوئیل صادراتی یک عدد ثابت و مستقل از شرایط معامله نیست.
+            برای محاسبه پیشنهاد تجاری، باید هزینه‌های تأمین، کیفیت محصول،
+            هزینه‌های قانونی، حمل و شرایط تحویل در کنار یکدیگر بررسی شوند.
+          </p>
+
+          <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            {[
+              ['مشخصات کیفی', 'نوع گازوئیل، میزان گوگرد و استاندارد موردنیاز'],
+              ['حجم سفارش', 'تناژ یا مقدار مورد درخواست خریدار'],
+              ['مبدأ بارگیری', 'محل تحویل و امکانات بارگیری'],
+              ['مقصد نهایی', 'کشور، بندر یا محل تحویل مورد توافق'],
+              ['روش حمل', 'حمل زمینی، ریلی، دریایی یا ترکیبی با توجه به امکان قانونی'],
+              ['شرایط پرداخت', 'ارز، زمان‌بندی و روش پرداخت مورد توافق'],
+              ['شرایط تحویل', 'تعهدات فروشنده و خریدار بر اساس قرارداد و اینکوترمز'],
+            ].map(([heading, detail]) => (
+              <div class="grid gap-2 border-b border-slate-100 px-5 py-4 last:border-0 sm:grid-cols-[140px_1fr]">
+                <div class="font-bold text-slate-900">{heading}</div>
+                <div class="text-sm leading-7 text-slate-600">{detail}</div>
+              </div>
+            ))}
+          </div>
+
+          <p class="mt-5 leading-9 text-slate-700">
+            برای جلوگیری از اختلاف، پیشنهاد قیمت باید دارای مدت اعتبار،
+            مشخصات دقیق کالا، مقدار، محل تحویل، ارز معامله و شرایط پرداخت
+            باشد.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            حمل‌ونقل و تحویل گازوئیل صادراتی
+          </h2>
+
+          <p class="mb-4 leading-9 text-slate-700">
+            انتخاب روش حمل به مبدأ، مقصد، حجم محموله، زیرساخت‌های موجود،
+            الزامات ایمنی و مجوزهای مربوط بستگی دارد. فرآورده‌های نفتی
+            باید مطابق مقررات حمل مواد قابل اشتعال و الزامات ایمنی
+            نگهداری و جابه‌جا شوند.
+          </p>
+
+          <p class="leading-9 text-slate-700">
+            در قرارداد باید مسئولیت بارگیری، بیمه، هزینه حمل، بازرسی،
+            تخلیه و انتقال ریسک مشخص شود. استفاده از اصطلاحات اینکوترمز
+            بدون تعیین دقیق محل تحویل می‌تواند موجب اختلاف تجاری شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">
+            چگونه درخواست خرید گازوئیل صادراتی را بررسی کنیم؟
+          </h2>
+
+          <div class="space-y-4">
+            {[
+              ['۱', 'ثبت مشخصات درخواست', 'کشور مقصد، حجم سفارش و مشخصات فنی موردنیاز را اعلام کنید.'],
+              ['۲', 'بررسی امکان تأمین', 'امکان تأمین محصول منطبق با درخواست و مسیر قانونی معامله بررسی می‌شود.'],
+              ['۳', 'بررسی اسناد و الزامات', 'مجوزها، مدارک تجاری، استانداردها و شرایط کشور مقصد ارزیابی می‌شوند.'],
+              ['۴', 'محاسبه پیشنهاد تجاری', 'قیمت و شرایط تحویل بر اساس جزئیات واقعی سفارش بررسی می‌شود.'],
+              ['۵', 'مذاکره و تنظیم قرارداد', 'در صورت امکان اجرای معامله، جزئیات نهایی و تعهدات طرفین مشخص می‌شود.'],
+            ].map(([number, heading, detail]) => (
+              <div class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 font-black text-amber-300">
+                  {number}
+                </div>
+                <div>
+                  <h3 class="mb-1 font-extrabold text-slate-900">{heading}</h3>
+                  <p class="text-sm leading-7 text-slate-600">{detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Commercial CTA -->
+        <section class="overflow-hidden rounded-3xl bg-slate-900 p-7 text-white md:p-9">
+          <div class="mb-3 text-sm font-bold text-amber-300">درخواست تجاری</div>
+          <h2 class="mb-4 text-2xl font-black">
+            برای استعلام تأمین و صادرات گازوئیل اقدام کنید
+          </h2>
+          <p class="mb-6 leading-9 text-slate-300">
+            اگر خریدار گازوئیل هستید یا برای صادرات این فرآورده به دنبال
+            بررسی مسیر تأمین و شرایط معامله می‌گردید، اطلاعات سفارش خود را
+            ارسال کنید. بررسی درخواست بر اساس حجم، مشخصات فنی، مقصد و
+            الزامات قانونی انجام می‌شود.
+          </p>
+
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300"
+          >
+            ارسال درخواست در واتساپ
+          </a>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+          <h2 class="mb-6 text-2xl font-black text-slate-900">
+            سوالات متداول درباره صادرات گازوئیل
+          </h2>
+
+          <div class="space-y-3">
+            {faqs.map((faq) => (
+              <details class="group rounded-2xl border border-slate-200 bg-white p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  <span>{faq.question}</span>
+                  <span class="text-xl text-cyan-700 transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <!-- Internal links -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 class="mb-4 text-xl font-black text-slate-900">
+            مطالب مرتبط در مرکز دانش کوتاژیار
+          </h2>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <a href="/knowledge/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              مشاهده مرکز دانش تجارت بین‌الملل
+            </a>
+            <a href="/knowledge/export-declaration/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              راهنمای اظهارنامه صادراتی
+            </a>
+            <a href="/knowledge/sourcing/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              راهنمای منبع‌یابی و تأمین کالا
+            </a>
+            <a href="/knowledge/sodium-sulfate-export/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              صادرات سولفات سدیم
+            </a>
+          </div>
+        </section>
+
+        <p class="text-xs leading-7 text-slate-500">
+          سلب مسئولیت: این مطلب با هدف اطلاع‌رسانی تجاری تهیه شده است و
+          به‌منزله اعلام موجودی، تضمین تأمین، ارائه مجوز صادرات یا پیشنهاد
+          قطعی قیمت نیست. صادرات فرآورده‌های نفتی تابع مقررات و مجوزهای
+          جاری است. پیش از هرگونه معامله، امکان قانونی صادرات، طبقه‌بندی
+          تعرفه‌ای و الزامات کشور مقصد باید از مراجع ذی‌صلاح استعلام شود.
+        </p>
+      </article>
+
+      <!-- Sidebar -->
+      <aside class="space-y-5">
+        <div class="sticky top-6 space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="mb-4 text-lg font-black text-slate-900">
+              اطلاعات موردنیاز برای استعلام
+            </h2>
+            <ul class="space-y-3 text-sm leading-7 text-slate-600">
+              <li>• کشور مقصد</li>
+              <li>• حجم موردنیاز به تن</li>
+              <li>• میزان گوگرد موردنظر</li>
+              <li>• استاندارد فنی محصول</li>
+              <li>• محل تحویل یا مقصد نهایی</li>
+              <li>• شرایط پرداخت پیشنهادی</li>
+            </ul>
+            <a
+              href={whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-6 block rounded-xl bg-emerald-600 px-5 py-3 text-center font-bold text-white transition hover:bg-emerald-700"
+            >
+              ارسال مشخصات سفارش
+            </a>
+          </div>
+
+          <div class="rounded-2xl bg-slate-900 p-6 text-white">
+            <div class="mb-3 text-sm font-bold text-amber-300">کوتاژیار</div>
+            <h2 class="mb-3 text-lg font-black">خدمات تجارت بین‌الملل</h2>
+            <p class="mb-5 text-sm leading-7 text-slate-300">
+              بررسی درخواست‌های خرید، فروش، تأمین کالا و امور مرتبط با
+              تجارت خارجی بر اساس جزئیات هر پرونده.
+            </p>
+            <a href="/" class="font-bold text-amber-300 hover:text-amber-200">
+              آشنایی با خدمات کوتاژیار ←
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</Layout>
