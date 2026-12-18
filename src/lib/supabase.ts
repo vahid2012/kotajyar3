@@ -1,43 +1,36 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = String(import.meta.env.PUBLIC_SUPABASE_URL || '').trim();
+const supabaseUrl = String(
+  import.meta.env.PUBLIC_SUPABASE_URL || ''
+).trim();
+
 const supabaseAnonKey = String(
   import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || ''
 ).trim();
 
-const urlIsValid =
-  /^https:\/\/[a-zA-Z0-9.-]+$/.test(supabaseUrl);
+const urlIsValid = /^https:\/\/[a-zA-Z0-9.-]+$/.test(supabaseUrl);
+const keyIsValid = /^[\x21-\x7E]+$/.test(supabaseAnonKey);
 
-const keyIsValid =
-  /^[\x21-\x7E]+$/.test(supabaseAnonKey);
+export const supabaseConfigured = Boolean(urlIsValid && keyIsValid);
 
-export const supabaseConfigured = Boolean(
-  urlIsValid && keyIsValid
-);
-
-if (supabaseUrl && !urlIsValid) {
-  console.error('Supabase URL is invalid. Check PUBLIC_SUPABASE_URL.');
+if (!urlIsValid) {
+  console.error('Supabase URL is missing or invalid.');
 }
 
-if (supabaseAnonKey && !keyIsValid) {
-  console.error(
-    'Supabase key contains unsupported characters. Check PUBLIC_SUPABASE_PUBLISHABLE_KEY.'
-  );
+if (!keyIsValid) {
+  console.error('Supabase publishable key is missing or invalid.');
 }
 
 export const supabase = createClient(
-  urlIsValid
-    ? supabaseUrl
-    : 'https://placeholder.supabase.co',
-  keyIsValid
-    ? supabaseAnonKey
-    : 'placeholder-key',
+  urlIsValid ? supabaseUrl : 'https://placeholder.supabase.co',
+  keyIsValid ? supabaseAnonKey : 'placeholder-key',
   {
     auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storageKey: 'kotajyar-admin-auth',
     },
     global: {
       headers: {
@@ -47,7 +40,6 @@ export const supabase = createClient(
   }
 );
 
-/** Internal request_type values stored in the database. */
 export type DbRequestType = 'seller' | 'buyer';
 
 export const REQUEST_TYPE_MAP: Record<'export' | 'import', DbRequestType> = {
