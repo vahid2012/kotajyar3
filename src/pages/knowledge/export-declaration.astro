@@ -1,58 +1,462 @@
+
 ---
 import Layout from '@/layouts/Layout.astro';
 import PageHero from '@/components/PageHero.astro';
 
-const title = 'کوتاژ صادراتی چیست؟ راهنمای جامع صادرکنندگان';
-const description = 'آشنایی با مفهوم کوتاژ صادراتی، اظهارنامه گمرکی، اطلاعات موردنیاز و نکات مهم در فرایند صادرات کالا.';
+const title = 'کوتاژ صادراتی چیست؟ راهنمای ثبت، بررسی و کاربرد';
+const description =
+  'کوتاژ صادراتی چیست و چه کاربردی دارد؟ با مراحل ثبت اظهارنامه، شماره کوتاژ، اطلاعات مهم، تفاوت کوتاژ و پروانه صادراتی و نکات بررسی اسناد آشنا شوید.';
+
+const coverImage =
+  'https://kotajyar.ir/images/knowledge/export-declaration-cover.webp';
+
+const guideImage =
+  '/images/knowledge/export-declaration-guide.webp';
+
+const faqs = [
+  {
+    question: 'کوتاژ صادراتی چیست؟',
+    answer:
+      'کوتاژ صادراتی اصطلاح رایج برای شماره ثبت و شناسایی اظهارنامه صادراتی در فرایند گمرکی است. این شماره برای پیگیری و ارجاع به اظهارنامه مربوط استفاده می‌شود.'
+  },
+  {
+    question: 'شماره کوتاژ صادراتی چه کاربردی دارد؟',
+    answer:
+      'شماره کوتاژ برای شناسایی و پیگیری اظهارنامه صادراتی و ارجاع به اطلاعات ثبت‌شده در پرونده گمرکی کاربرد دارد.'
+  },
+  {
+    question: 'آیا شماره کوتاژ به‌تنهایی اصالت اسناد را ثابت می‌کند؟',
+    answer:
+      'خیر. صرف داشتن یک شماره کوتاژ برای تأیید اصالت اسناد، وضعیت نهایی صادرات یا اعتبار معامله کافی نیست. اطلاعات باید از مسیرهای رسمی و مراجع ذی‌صلاح بررسی شوند.'
+  },
+  {
+    question: 'تفاوت کوتاژ و پروانه صادراتی چیست؟',
+    answer:
+      'کوتاژ به شماره ثبت و شناسایی اظهارنامه اشاره دارد؛ پروانه صادراتی سند و مرحله‌ای متفاوت در فرایند گمرکی است. این دو اصطلاح نباید به‌جای یکدیگر استفاده شوند.'
+  },
+  {
+    question: 'برای بررسی یک درخواست صادراتی چه اطلاعاتی لازم است؟',
+    answer:
+      'نوع کالا، مقدار، واحد اندازه‌گیری، کشور مقصد، مشخصات اظهارنامه، اطلاعات صادرکننده و مدارک مرتبط از اطلاعات اولیه موردنیاز هستند. مدارک دقیق به نوع کالا و شرایط پرونده بستگی دارند.'
+  },
+  {
+    question: 'آیا ثبت درخواست در کوتاژیار انجام معامله را تضمین می‌کند؟',
+    answer:
+      'خیر. ثبت درخواست در کوتاژیار آغاز بررسی اولیه و هماهنگی تجاری است و به معنای تأیید اسناد، تضمین معامله یا تضمین نتیجه صادرات نیست.'
+  }
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: [coverImage],
+  author: {
+    '@type': 'Organization',
+    name: 'کوتاژیار'
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'کوتاژیار',
+    url: 'https://kotajyar.ir/'
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': 'https://kotajyar.ir/knowledge/export-declaration/'
+  },
+  inLanguage: 'fa-IR'
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer
+    }
+  }))
+};
 ---
 
-<Layout title={title} description={description} pathname="/knowledge/export-declaration">
+<Layout
+  title={title}
+  description={description}
+  pathname="/knowledge/export-declaration/"
+  ogImage="/images/knowledge/export-declaration-cover.webp"
+>
   <PageHero
-    eyebrow="آموزش تجارت بین‌الملل"
+    eyebrow="دانشنامه تجارت بین‌الملل"
     title={title}
-    description="راهنمای آشنایی با کوتاژ صادراتی و اطلاعات مهم برای فعالان حوزه صادرات."
-    breadcrumb={[{ label: 'مرکز دانش', href: '/knowledge' }, { label: 'کوتاژ صادراتی' }]}
+    description="راهنمای کاربردی صادرکنندگان برای شناخت شماره کوتاژ، اظهارنامه صادراتی و نکات مهم بررسی اطلاعات گمرکی."
+    breadcrumb={[
+      { label: 'مرکز دانش', href: '/knowledge' },
+      { label: 'کوتاژ صادراتی' }
+    ]}
   />
 
   <article class="container-site section-pad mx-auto max-w-4xl">
-    <p class="text-sm text-muted-foreground">زمان مطالعه: حدود ۶ دقیقه</p>
 
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">کوتاژ صادراتی چیست؟</h2>
-    <p class="mt-4 leading-9">کوتاژ صادراتی یکی از اصطلاحات مهم در تجارت خارجی و فرایندهای گمرکی است. هنگامی که صادرکننده قصد خروج کالا از کشور را دارد، اطلاعات محموله و مشخصات اظهارنامه در فرایند گمرکی ثبت می‌شود. شماره کوتاژ به‌عنوان شناسه اظهارنامه برای پیگیری و شناسایی آن مورد استفاده قرار می‌گیرد.</p>
+    <figure class="mb-8 overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-lg">
+      <img
+        src={coverImage}
+        alt="کوتاژ صادراتی، اظهارنامه گمرکی و حمل محموله صادراتی در بندر"
+        width="1200"
+        height="630"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="h-auto w-full object-cover"
+      />
+      <figcaption class="p-3 text-center text-xs text-muted-foreground">
+        کوتاژ صادراتی و نقش آن در شناسایی و پیگیری اظهارنامه گمرکی
+      </figcaption>
+    </figure>
 
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">اظهارنامه صادراتی چه اطلاعاتی دارد؟</h2>
-    <p class="mt-4 leading-9">اظهارنامه صادراتی معمولاً شامل اطلاعاتی درباره صادرکننده، مشخصات کالا، وزن و مقدار، ارزش اظهارشده، کشور مقصد، گمرک مربوطه و اطلاعات حمل است. جزئیات دقیق اطلاعات موردنیاز به نوع کالا و مقررات مربوط بستگی دارد.</p>
-
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">شماره کوتاژ چه کاربردی دارد؟</h2>
-    <ul class="mt-4 list-disc space-y-3 pr-6 leading-8">
-      <li>شناسایی و پیگیری اظهارنامه صادراتی</li>
-      <li>دسترسی به اطلاعات مرتبط با پرونده گمرکی</li>
-      <li>پیگیری مراحل اداری صادرات</li>
-      <li>استفاده در مستندسازی فعالیت‌های بازرگانی</li>
-    </ul>
-
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">پیش از ثبت درخواست چه مواردی را بررسی کنیم؟</h2>
-    <p class="mt-4 leading-9">پیش از هرگونه هماهنگی، نوع کالا، مقدار، کشور مقصد، مشخصات اظهارنامه، وضعیت پرونده و مدارک مرتبط باید مشخص شوند. همچنین لازم است محدودیت‌های قانونی و مقررات صادراتی مربوط به کالا بررسی شود.</p>
-
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">تفاوت شماره کوتاژ با مجوز صادرات</h2>
-    <p class="mt-4 leading-9">شماره کوتاژ شناسه اظهارنامه گمرکی است و نباید آن را با مجوزهای قانونی صادرات یا تأیید نهایی خروج کالا یکسان دانست. هرکدام از این موارد جایگاه و کارکرد متفاوتی دارند.</p>
-
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">نقش کوتاژیار در هماهنگی درخواست‌ها</h2>
-    <p class="mt-4 leading-9">کوتاژیار بستری برای ثبت، بررسی اولیه و هماهنگی درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی است. متقاضیان می‌توانند اطلاعات اولیه درخواست خود را ثبت کنند تا امکان بررسی و هماهنگی فراهم شود.</p>
-
-    <p class="mt-5 leading-9">برای ثبت درخواست می‌توانید به <a class="font-bold text-gold-600" href="/request/export">صفحه درخواست کوتاژ صادراتی</a> مراجعه کنید.</p>
-
-    <h2 class="mt-8 text-2xl font-bold text-navy-900">پرسش‌های متداول</h2>
-    <h3 class="mt-5 font-bold">آیا شماره کوتاژ به‌تنهایی اصالت اسناد را تأیید می‌کند؟</h3>
-    <p class="mt-3 leading-8">خیر. بررسی اصالت اسناد و اعتبار اطلاعات نیازمند مراجعه به مراجع و سامانه‌های ذی‌صلاح است.</p>
-
-    <h3 class="mt-5 font-bold">آیا ثبت درخواست در کوتاژیار به معنی تضمین انجام همکاری است؟</h3>
-    <p class="mt-3 leading-8">خیر. ثبت درخواست صرفاً آغاز فرایند بررسی اولیه و هماهنگی است و نتیجه همکاری را تضمین نمی‌کند.</p>
-
-    <div class="mt-10 rounded-2xl bg-navy-50 p-6 leading-8">
-      <strong>توجه:</strong> مطالب این مقاله جنبه آموزشی دارد و جایگزین مشاوره تخصصی گمرکی یا بررسی اسناد توسط مراجع ذی‌صلاح نیست.
+    <div class="mb-8 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
+      <span>زمان مطالعه: حدود ۸ تا ۱۰ دقیقه</span>
+      <span aria-hidden="true">•</span>
+      <span>موضوع: صادرات و امور گمرکی</span>
     </div>
 
-    <a href="/knowledge" class="mt-8 inline-block font-bold text-gold-600">← بازگشت به مرکز دانش</a>
+    <p class="text-base leading-9 text-foreground/85">
+      در تجارت خارجی، ثبت و پیگیری صحیح اطلاعات محموله اهمیت زیادی دارد.
+      یکی از اصطلاحاتی که صادرکنندگان، شرکت‌های بازرگانی و فعالان حمل‌ونقل
+      با آن مواجه می‌شوند، <strong>کوتاژ صادراتی</strong> است.
+      شناخت مفهوم کوتاژ و تفاوت آن با سایر اسناد گمرکی به کاهش خطاهای
+      اداری و تصمیم‌گیری آگاهانه‌تر در معاملات کمک می‌کند.
+    </p>
+
+    <p class="mt-4 leading-9">
+      در این راهنما با مفهوم شماره کوتاژ صادراتی، اطلاعات اظهارنامه،
+      کاربردهای آن، تفاوت کوتاژ با پروانه صادراتی و نکات مهم بررسی
+      اطلاعات پیش از همکاری تجاری آشنا می‌شوید.
+    </p>
+
+    <nav class="my-8 rounded-2xl border border-navy-100 bg-navy-50 p-6" aria-label="فهرست مطالب">
+      <h2 class="text-lg font-bold text-navy-900">فهرست مطالب</h2>
+      <ul class="mt-4 grid gap-3 text-sm leading-7 sm:grid-cols-2">
+        <li><a class="text-navy-700 hover:text-gold-600" href="#definition">کوتاژ صادراتی چیست؟</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#declaration">اظهارنامه صادراتی</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#information">اطلاعات مهم اظهارنامه</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#process">مراحل کلی ثبت</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#difference">تفاوت کوتاژ و پروانه</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#checking">بررسی اطلاعات کوتاژ</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#checklist">چک‌لیست پیش از معامله</a></li>
+        <li><a class="text-navy-700 hover:text-gold-600" href="#faq">پرسش‌های متداول</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="definition" class="mt-10 text-2xl font-bold text-navy-900">
+      کوتاژ صادراتی چیست؟
+    </h2>
+
+    <p class="mt-4 leading-9">
+      کوتاژ صادراتی اصطلاحی رایج در میان فعالان تجارت خارجی برای اشاره
+      به شماره ثبت و شناسایی اظهارنامه صادراتی است. هنگامی که اطلاعات
+      محموله صادراتی در فرایند گمرکی اظهار و ثبت می‌شود، شماره‌ای برای
+      شناسایی و پیگیری اظهارنامه اختصاص می‌یابد.
+    </p>
+
+    <p class="mt-4 leading-9">
+      این شماره به پرونده اظهارنامه ارتباط دارد و در مکاتبات، پیگیری‌ها
+      و بررسی اطلاعات مرتبط با فرایند صادرات مورد استفاده قرار می‌گیرد.
+      بنابراین کوتاژ را باید یک شناسه مهم در فرایند گمرکی دانست، نه
+      جایگزین تمام اسناد یا مجوزهای صادراتی.
+    </p>
+
+    <h2 id="declaration" class="mt-10 text-2xl font-bold text-navy-900">
+      اظهارنامه صادراتی چیست و چه ارتباطی با کوتاژ دارد؟
+    </h2>
+
+    <p class="mt-4 leading-9">
+      اظهارنامه صادراتی مجموعه اطلاعاتی است که صادرکننده یا نماینده
+      قانونی او در فرایند گمرکی درباره کالا و محموله ارائه می‌کند.
+      اطلاعات این اظهارنامه مبنای بررسی و انجام تشریفات مربوط به صادرات
+      قرار می‌گیرد.
+    </p>
+
+    <p class="mt-4 leading-9">
+      پس از ثبت اظهارنامه، شماره کوتاژ برای شناسایی آن اهمیت پیدا می‌کند.
+      به همین دلیل در مکاتبات تجاری ممکن است از عباراتی مانند شماره
+      کوتاژ صادراتی، شماره اظهارنامه یا شماره ثبت اظهارنامه استفاده شود.
+      برای جلوگیری از اشتباه، باید مشخص شود منظور دقیقاً کدام شناسه
+      یا سند است.
+    </p>
+
+    <h2 id="information" class="mt-10 text-2xl font-bold text-navy-900">
+      اظهارنامه صادراتی چه اطلاعاتی دارد؟
+    </h2>
+
+    <p class="mt-4 leading-9">
+      جزئیات اظهارنامه به نوع کالا، رویه گمرکی، مقررات و شرایط پرونده
+      بستگی دارد؛ اما معمولاً اطلاعات زیر در فرایند اظهار کالا اهمیت دارند:
+    </p>
+
+    <div class="my-6 overflow-x-auto rounded-2xl border border-navy-100">
+      <table class="w-full text-right text-sm">
+        <thead class="bg-navy-800 text-white">
+          <tr>
+            <th class="p-4">عنوان اطلاعات</th>
+            <th class="p-4">کاربرد</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-navy-100">
+          <tr>
+            <td class="p-4 font-bold">مشخصات صادرکننده</td>
+            <td class="p-4 leading-7">شناسایی شخص یا شرکت اظهارکننده</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">شرح کالا</td>
+            <td class="p-4 leading-7">تعیین ماهیت و مشخصات محموله</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">مقدار و وزن</td>
+            <td class="p-4 leading-7">ثبت مقدار کالا و واحد اندازه‌گیری</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">ارزش اظهارشده</td>
+            <td class="p-4 leading-7">ثبت ارزش کالا مطابق اطلاعات اظهار</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">کشور مقصد</td>
+            <td class="p-4 leading-7">مشخص کردن مقصد صادراتی</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">اطلاعات حمل</td>
+            <td class="p-4 leading-7">ارتباط اطلاعات کالا با فرایند حمل و خروج</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="process" class="mt-10 text-2xl font-bold text-navy-900">
+      مراحل کلی ثبت اظهارنامه و دریافت شماره کوتاژ
+    </h2>
+
+    <p class="mt-4 leading-9">
+      روند دقیق انجام تشریفات ممکن است بر اساس نوع کالا، گمرک،
+      مجوزهای لازم و مقررات جاری متفاوت باشد. با این حال، مسیر کلی
+      معمولاً شامل آماده‌سازی اطلاعات، ثبت اظهارنامه و پیگیری پرونده است.
+    </p>
+
+    <ol class="mt-6 space-y-5">
+      <li class="rounded-2xl border border-navy-100 bg-white p-5">
+        <strong class="text-navy-900">۱. آماده‌سازی اطلاعات و اسناد</strong>
+        <p class="mt-2 leading-8 text-muted-foreground">
+          مشخصات کالا، مقدار، ارزش، اطلاعات صادرکننده و اسناد مرتبط
+          باید متناسب با نوع کالا آماده شوند.
+        </p>
+      </li>
+      <li class="rounded-2xl border border-navy-100 bg-white p-5">
+        <strong class="text-navy-900">۲. ثبت اطلاعات اظهارنامه</strong>
+        <p class="mt-2 leading-8 text-muted-foreground">
+          اطلاعات محموله در مسیر قانونی و سامانه‌های مربوط به امور
+          گمرکی ثبت و اظهار می‌شود.
+        </p>
+      </li>
+      <li class="rounded-2xl border border-navy-100 bg-white p-5">
+        <strong class="text-navy-900">۳. اختصاص شماره و پیگیری پرونده</strong>
+        <p class="mt-2 leading-8 text-muted-foreground">
+          پس از ثبت اظهارنامه، شماره شناسایی آن برای ارجاع و پیگیری
+          پرونده مورد استفاده قرار می‌گیرد.
+        </p>
+      </li>
+      <li class="rounded-2xl border border-navy-100 bg-white p-5">
+        <strong class="text-navy-900">۴. انجام مراحل بعدی گمرکی</strong>
+        <p class="mt-2 leading-8 text-muted-foreground">
+          بررسی‌ها، کنترل‌ها و تشریفات بعدی بر اساس مقررات و شرایط
+          پرونده انجام می‌شوند.
+        </p>
+      </li>
+    </ol>
+
+    <figure class="my-10 overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-md">
+      <img
+        src={guideImage}
+        alt="اینفوگرافیک راهنمای کوتاژ صادراتی، ثبت اظهارنامه، بررسی مدارک و هماهنگی تجاری کوتاژیار"
+        width="1200"
+        height="675"
+        loading="lazy"
+        decoding="async"
+        class="h-auto w-full object-cover"
+      />
+      <figcaption class="p-3 text-center text-xs text-muted-foreground">
+        راهنمای تصویری کوتاژ صادراتی و کاربرد آن در تجارت خارجی
+      </figcaption>
+    </figure>
+
+    <h2 id="difference" class="mt-10 text-2xl font-bold text-navy-900">
+      تفاوت شماره کوتاژ با پروانه صادراتی چیست؟
+    </h2>
+
+    <p class="mt-4 leading-9">
+      یکی از اشتباهات رایج در مکاتبات تجاری، استفاده از اصطلاح کوتاژ
+      و پروانه صادراتی به‌جای یکدیگر است. این دو مفهوم ارتباط دارند،
+      اما یکسان نیستند.
+    </p>
+
+    <div class="my-6 overflow-x-auto rounded-2xl border border-navy-100">
+      <table class="w-full text-right text-sm">
+        <thead class="bg-navy-800 text-white">
+          <tr>
+            <th class="p-4">موضوع</th>
+            <th class="p-4">شماره کوتاژ</th>
+            <th class="p-4">پروانه صادراتی</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-navy-100">
+          <tr>
+            <td class="p-4 font-bold">ماهیت</td>
+            <td class="p-4 leading-7">شناسه ثبت اظهارنامه</td>
+            <td class="p-4 leading-7">سند مرتبط با تشریفات صادرات</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">کاربرد</td>
+            <td class="p-4 leading-7">شناسایی و پیگیری اظهارنامه</td>
+            <td class="p-4 leading-7">استناد به اطلاعات و وضعیت مربوط به صادرات</td>
+          </tr>
+          <tr>
+            <td class="p-4 font-bold">جایگاه</td>
+            <td class="p-4 leading-7">در ارتباط با ثبت اظهارنامه</td>
+            <td class="p-4 leading-7">در مراحل مربوط به انجام تشریفات صادرات</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-4 leading-9">
+      برای بررسی یک پرونده واقعی، صرف مشاهده شماره کوتاژ کافی نیست.
+      نوع سند، وضعیت پرونده و اطلاعات رسمی مربوط باید جداگانه بررسی شوند.
+    </p>
+
+    <h2 id="checking" class="mt-10 text-2xl font-bold text-navy-900">
+      چگونه اطلاعات کوتاژ صادراتی را بررسی کنیم؟
+    </h2>
+
+    <p class="mt-4 leading-9">
+      اگر در یک معامله، فروشنده یا طرف تجاری شماره کوتاژ ارائه می‌کند،
+      باید میان دریافت یک شماره و احراز اعتبار اطلاعات تفاوت قائل شد.
+      شماره اعلام‌شده به‌تنهایی تضمین‌کننده اصالت سند یا صحت ادعاهای
+      طرف معامله نیست.
+    </p>
+
+    <p class="mt-4 leading-9">
+      برای بررسی دقیق‌تر، ابتدا باید هویت طرف ارائه‌کننده اطلاعات،
+      ارتباط او با محموله و مدارک پشتیبان مشخص شود. سپس اطلاعات
+      پرونده از مسیرهای رسمی و با دسترسی مجاز بررسی شوند.
+    </p>
+
+    <ul class="mt-5 list-disc space-y-3 pr-6 leading-8">
+      <li>مشخص کنید شماره ارائه‌شده مربوط به کدام اظهارنامه است.</li>
+      <li>شرح کالا و مقدار اعلام‌شده را با اسناد معامله تطبیق دهید.</li>
+      <li>کشور مقصد و اطلاعات حمل را بررسی کنید.</li>
+      <li>وضعیت پرونده را از مسیر رسمی و مجاز پیگیری کنید.</li>
+      <li>در صورت وجود اختلاف، پیش از پرداخت یا تعهد مالی موضوع را روشن کنید.</li>
+    </ul>
+
+    <h2 id="risks" class="mt-10 text-2xl font-bold text-navy-900">
+      اشتباهات رایج در معاملات مرتبط با کوتاژ
+    </h2>
+
+    <p class="mt-4 leading-9">
+      در معاملات صادراتی، تصمیم‌گیری صرفاً بر اساس تصویر یک سند،
+      یک شماره یا پیام طرف مقابل می‌تواند ریسک ایجاد کند.
+      مهم‌ترین مواردی که باید از آن‌ها اجتناب کرد عبارت‌اند از:
+    </p>
+
+    <ul class="mt-5 list-disc space-y-3 pr-6 leading-8">
+      <li>یکسان دانستن شماره کوتاژ با تأیید نهایی صادرات.</li>
+      <li>اعتماد به تصویر سند بدون بررسی منبع و اعتبار آن.</li>
+      <li>بی‌توجهی به تفاوت مقدار، شرح کالا یا کشور مقصد.</li>
+      <li>پرداخت وجه پیش از روشن شدن شرایط و مدارک معامله.</li>
+      <li>نادیده گرفتن محدودیت‌های قانونی و مقررات مرتبط با کالا.</li>
+    </ul>
+
+    <h2 id="checklist" class="mt-10 text-2xl font-bold text-navy-900">
+      چک‌لیست صادرکننده پیش از هماهنگی تجاری
+    </h2>
+
+    <p class="mt-4 leading-9">
+      پیش از ورود به مذاکره یا هماهنگی با خریدار، بهتر است اطلاعات
+      اولیه معامله را منظم کنید:
+    </p>
+
+    <div class="my-6 rounded-2xl border border-gold-200 bg-gold-50 p-6">
+      <ul class="space-y-3 leading-8 text-navy-900">
+        <li>✓ شرح دقیق کالا و مشخصات فنی</li>
+        <li>✓ مقدار قابل عرضه و واحد اندازه‌گیری</li>
+        <li>✓ کشور مقصد و بازار هدف</li>
+        <li>✓ قیمت پیشنهادی و مبنای قیمت‌گذاری</li>
+        <li>✓ شرایط تحویل و حمل در صورت مشخص بودن</li>
+        <li>✓ مدارک و اطلاعات گمرکی مرتبط</li>
+        <li>✓ مشخصات و اختیار قانونی طرف معامله</li>
+      </ul>
+    </div>
+
+    <h2 id="kotajyar" class="mt-10 text-2xl font-bold text-navy-900">
+      نقش کوتاژیار در ثبت و هماهنگی درخواست‌های صادراتی
+    </h2>
+
+    <p class="mt-4 leading-9">
+      کوتاژیار بستری برای ثبت، بررسی اولیه و هماهنگی درخواست‌های
+      مرتبط با تجارت خارجی است. صادرکنندگان می‌توانند اطلاعات اولیه
+      کالای خود و بازار مقصد را ثبت کنند تا امکان بررسی و هماهنگی
+      ارتباط تجاری فراهم شود.
+    </p>
+
+    <p class="mt-4 leading-9">
+      این سامانه همچنین امکان ثبت درخواست‌های وارداتی و استفاده از
+      خدمات منبع‌یابی محصول را فراهم می‌کند. هدف، ایجاد یک مسیر
+      ساختارمند برای دریافت اطلاعات، بررسی اولیه و ارتباط میان
+      متقاضیان تجاری است.
+    </p>
+
+    <div class="my-8 rounded-3xl bg-navy-900 p-7 text-white shadow-lg">
+      <h3 class="text-xl font-bold">قصد عرضه کالا در بازار صادراتی دارید؟</h3>
+      <p class="mt-3 leading-8 text-navy-100/80">
+        اطلاعات اولیه محصول، مقدار و کشور مقصد را در فرم صادراتی
+        کوتاژیار ثبت کنید تا درخواست شما برای بررسی اولیه و امکان
+        هماهنگی تجاری دریافت شود.
+      </p>
+      <a
+        href="/request/export"
+        class="mt-6 inline-flex rounded-xl bg-gold-500 px-7 py-3 font-bold text-navy-950 transition hover:bg-gold-400"
+      >
+        ثبت درخواست کوتاژ صادراتی
+      </a>
+    </div>
+
+    <h2 id="faq" class="mt-10 text-2xl font-bold text-navy-900">
+      پرسش‌های متداول درباره کوتاژ صادراتی
+    </h2>
+
+    {faqs.map((faq) => (
+      <section class="mt-5 rounded-2xl border border-navy-100 bg-white p-5">
+        <h3 class="font-bold leading-8 text-navy-900">{faq.question}</h3>
+        <p class="mt-2 leading-8 text-muted-foreground">{faq.answer}</p>
+      </section>
+    ))}
+
+    <div class="mt-10 rounded-2xl bg-navy-50 p-6 leading-8 text-sm">
+      <strong>تذکر مهم:</strong>
+      این مقاله با هدف آموزش مفاهیم عمومی تجارت خارجی تهیه شده است.
+      مقررات گمرکی و الزامات صادرات ممکن است تغییر کنند. برای تصمیم‌گیری
+      درباره یک پرونده واقعی، اطلاعات را از مراجع رسمی و متخصصان ذی‌صلاح
+      بررسی کنید. ثبت درخواست در کوتاژیار به معنای تأیید اصالت اسناد،
+      تضمین معامله یا تضمین نتیجه صادرات نیست.
+    </div>
+
+    <div class="mt-8 border-t border-navy-100 pt-6">
+      <a href="/knowledge" class="font-bold text-gold-600 hover:text-gold-700">
+        ← بازگشت به مرکز دانش کوتاژیار
+      </a>
+    </div>
   </article>
+
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </Layout>
