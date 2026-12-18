@@ -1,3 +1,4 @@
+
 {
   "name": "@example/basics",
   "type": "module",
@@ -13,7 +14,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "11.2.0",
     "@astrojs/react": "^3.6.2",
-    "@astrojs/sitemap": "^3.4.1",
+    "@astrojs/sitemap": "3.6.0",
     "@astrojs/tailwind": "^5.1.1",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-accordion": "^1.2.0",
