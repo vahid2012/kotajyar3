@@ -12,12 +12,18 @@ const isActive = (href: string) =>
     : currentPath === href ||
       currentPath.startsWith(href.endsWith('/') ? href : `${href}/`);
 
+const whatsappImport =
+  `https://wa.me/989143403431?text=${encodeURIComponent('سلام، برای ثبت درخواست واردات و تأمین کالا از طریق کوتاژیار پیام می‌دهم. لطفاً راهنمایی بفرمایید.')}`;
+
+const whatsappExport =
+  `https://wa.me/989143403431?text=${encodeURIComponent('سلام، برای ثبت درخواست صادرات و توسعه بازار از طریق کوتاژیار پیام می‌دهم. لطفاً راهنمایی بفرمایید.')}`;
+
 const tradeMenus = [
   {
     id: 'import-menu',
     label: 'واردات و تأمین کالا',
-    requestHref: '/request/import',
-    requestLabel: 'ثبت درخواست واردات',
+    requestHref: whatsappImport,
+    requestLabel: 'ثبت درخواست واردات در واتساپ',
     description: 'راهنمای واردات، تأمین کالا و فرایندهای گمرکی',
     children: [
       {
@@ -29,8 +35,8 @@ const tradeMenus = [
   {
     id: 'export-menu',
     label: 'صادرات و توسعه بازار',
-    requestHref: '/request/export',
-    requestLabel: 'ثبت درخواست صادرات',
+    requestHref: whatsappExport,
+    requestLabel: 'ثبت درخواست صادرات در واتساپ',
     description: 'راهنمای صادرات، توسعه بازار و تشریفات گمرکی',
     children: [
       {
@@ -139,12 +145,14 @@ const tradeMenus = [
                 </Link>
               ))}
 
-              <Link
+              <a
                 href={item.requestHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 class="block rounded-xl px-3 py-3 text-sm font-semibold text-navy-700 transition hover:bg-gold-50 hover:text-gold-700"
               >
                 {item.requestLabel}
-              </Link>
+              </a>
             </div>
           </li>
         ))}
@@ -152,7 +160,7 @@ const tradeMenus = [
     </nav>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <Button href="/request/export" variant="gold" size="sm">
+      <Button href={whatsappExport} variant="gold" size="sm">
         ثبت درخواست کوتاژ
       </Button>
     </div>
@@ -267,12 +275,14 @@ const tradeMenus = [
                 </Link>
               ))}
 
-              <Link
+              <a
                 href={item.requestHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 class="block rounded-lg px-7 py-3 text-sm font-semibold text-gold-700 hover:bg-gold-50"
               >
                 {item.requestLabel}
-              </Link>
+              </a>
             </div>
           </li>
         ))}
@@ -280,13 +290,13 @@ const tradeMenus = [
     </nav>
 
     <div class="mt-4 border-t border-navy-100/70 pt-4">
-      <Button href="/request/import" variant="primary" size="sm" class="w-full">
-        ثبت درخواست واردات
+      <Button href={whatsappImport} variant="primary" size="sm" class="w-full">
+        ثبت درخواست واردات در واتساپ
       </Button>
 
       <div class="mt-3">
-        <Button href="/request/export" variant="gold" size="sm" class="w-full">
-          ثبت درخواست صادرات
+        <Button href={whatsappExport} variant="gold" size="sm" class="w-full">
+          ثبت درخواست صادرات در واتساپ
         </Button>
       </div>
     </div>
@@ -312,8 +322,7 @@ const tradeMenus = [
 
       panel.setAttribute('aria-hidden', 'true');
 
-      if (panel.classList.contains('hidden') ||
-          button.classList.contains('mobile-trade-trigger')) {
+      if (button.classList.contains('mobile-trade-trigger')) {
         panel.classList.add('hidden');
       } else {
         panel.classList.add('invisible', 'opacity-0', 'translate-y-2');
