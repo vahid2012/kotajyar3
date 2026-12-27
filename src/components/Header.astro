@@ -20,6 +20,17 @@ const whatsappExport =
 
 const tradeMenus = [
   {
+    id: 'business-services-menu',
+    label: 'خدمات بازرگانی',
+    requestHref: 'https://wa.me/989143403431?text=' + encodeURIComponent('سلام، درباره خدمات بازرگانی و ترخیص کالا در گمرک بیله‌سوار راهنمایی می‌خواهم.'),
+    requestLabel: 'درخواست مشاوره خدمات بازرگانی',
+    description: 'معرفی خدمات تخصصی بازرگانی و ترخیص کالا در مرزها و گمرکات',
+    children: [
+      { label: 'ترخیص‌کار گمرک بیله‌سوار', href: '/business-services/customs-clearance-bileh-savar/' },
+    ],
+  },
+
+  {
     id: 'import-menu',
     label: 'واردات و تأمین کالا',
     requestHref: whatsappImport,
