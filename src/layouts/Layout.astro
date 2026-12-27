@@ -41,12 +41,13 @@ const seo = buildSeo(Astro.props);
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': 'https://kotajyar.ir/#organization',
       name: 'کوتاژیار (Kotajyar)',
       alternateName: 'KOTAJYAR',
       parentOrganization: { '@type': 'Organization', name: 'Akay Holding' },
-      url: seo.canonical,
+      url: 'https://kotajyar.ir/',
       logo: new URL('/favicon.svg', 'https://kotajyar.ir').href,
-      description: Astro.props.description,
+      description: 'کوتاژیار؛ بستری برای ثبت و بررسی اولیه درخواست‌های صادرات، واردات و منبع‌یابی کالا.',
       contactPoint: [{
         '@type': 'ContactPoint',
         telephone: '+98-914-340-3431',
