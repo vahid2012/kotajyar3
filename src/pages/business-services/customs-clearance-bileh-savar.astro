@@ -1,0 +1,70 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+
+const title = 'ترخیص‌کار گمرک بیله‌سوار | خدمات ترخیص کالا در مرز بیله‌سوار';
+const description = 'اطلاعات و هماهنگی اولیه برای استفاده از خدمات ترخیص کالا در مرز و گمرک بیله‌سوار؛ ارسال مشخصات کالا و اسناد برای بررسی امکان انجام خدمت.';
+---
+<Layout title={title} description={description} pathname="/business-services/customs-clearance-bileh-savar">
+  <PageHero
+    eyebrow="خدمات بازرگانی · استان اردبیل"
+    title="ترخیص‌کار در مرز و گمرک بیله‌سوار"
+    description="معرفی مسیر ارتباط و هماهنگی اولیه برای بازرگانانی که به خدمات ترخیص کالا در مرز و گمرک بیله‌سوار نیاز دارند."
+    breadcrumb={[
+      { label: 'خدمات بازرگانی', href: '/business-services/' },
+      { label: 'ترخیص‌کار گمرک بیله‌سوار' },
+    ]}
+  />
+
+  <article class="container-site section-pad mx-auto max-w-4xl">
+    <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-8 text-emerald-900">
+      <strong>موقعیت خدمت:</strong> مرز و گمرک بیله‌سوار، استان اردبیل، ایران.
+      برای اعلام امکان انجام پرونده، ابتدا نوع کالا، رویه گمرکی و وضعیت مدارک بررسی می‌شود.
+    </div>
+
+    <h2 class="mt-9 text-2xl font-bold text-navy-900">خدمات ترخیص کالا در گمرک بیله‌سوار</h2>
+    <p class="mt-4 leading-9 text-muted-foreground">
+      کوتاژیار امکان هماهنگی اولیه با ترخیص‌کار فعال در مرز و گمرک بیله‌سوار را برای متقاضیان خدمات ترخیص کالا فراهم می‌کند. نوع خدمت قابل انجام به ماهیت کالا، مقررات جاری، رویه گمرکی، اسناد و شرایط محموله بستگی دارد و پس از دریافت اطلاعات اولیه بررسی می‌شود.
+    </p>
+
+    <h2 class="mt-8 text-xl font-bold text-navy-900">برای بررسی درخواست چه اطلاعاتی لازم است؟</h2>
+    <ul class="mt-4 list-disc space-y-3 pr-6 leading-8 text-muted-foreground">
+      <li>نام و شرح دقیق کالا و در صورت امکان کد تعرفه گمرکی (HS Code)</li>
+      <li>نوع عملیات موردنیاز؛ واردات، صادرات، ترانزیت یا رویه دیگر</li>
+      <li>کشور مبدأ و مقصد و محل فعلی محموله</li>
+      <li>تعداد، وزن، ارزش تقریبی و نوع بسته‌بندی</li>
+      <li>وضعیت اسناد موجود، مانند فاکتور، پکینگ‌لیست و بارنامه</li>
+      <li>زمان‌بندی موردنظر و هرگونه محدودیت یا مجوز خاص کالا</li>
+    </ul>
+
+    <h2 class="mt-8 text-xl font-bold text-navy-900">مراحل هماهنگی</h2>
+    <ol class="mt-4 list-decimal space-y-3 pr-6 leading-8 text-muted-foreground">
+      <li>ارسال اطلاعات اولیه کالا و نوع خدمت درخواستی به کوتاژیار</li>
+      <li>بررسی اولیه اطلاعات و کامل بودن جزئیات پرونده</li>
+      <li>هماهنگی با ترخیص‌کار و اعلام امکان پیگیری، مدارک تکمیلی و شرایط خدمت</li>
+      <li>توافق مستقیم درباره شرح کار، هزینه‌ها، زمان‌بندی و مسئولیت‌ها پیش از شروع عملیات</li>
+    </ol>
+
+    <h2 class="mt-8 text-xl font-bold text-navy-900">پرسش‌های متداول</h2>
+    <h3 class="mt-5 font-bold text-navy-900">آیا هر نوع کالایی در گمرک بیله‌سوار قابل ترخیص است؟</h3>
+    <p class="mt-2 leading-8 text-muted-foreground">خیر. امکان ترخیص به مقررات جاری، نوع کالا، مجوزهای لازم، رویه گمرکی و شرایط مرز بستگی دارد. پیش از هرگونه تعهد باید این موارد بررسی شوند.</p>
+    <h3 class="mt-5 font-bold text-navy-900">هزینه ترخیص چقدر است؟</h3>
+    <p class="mt-2 leading-8 text-muted-foreground">هزینه ثابت و یکسانی برای همه محموله‌ها وجود ندارد. پس از دریافت مشخصات کالا و اسناد، شرح خدمات و هزینه‌های مربوط باید جداگانه اعلام و تأیید شوند.</p>
+    <h3 class="mt-5 font-bold text-navy-900">آیا ارسال درخواست به معنی تضمین ترخیص است؟</h3>
+    <p class="mt-2 leading-8 text-muted-foreground">خیر. ارسال درخواست صرفاً برای بررسی اولیه و هماهنگی است و به معنی تأیید اسناد، مجاز بودن کالا یا تضمین ترخیص نیست.</p>
+
+    <div class="mt-10 rounded-2xl bg-navy-50 p-6">
+      <h2 class="text-lg font-bold text-navy-900">درخواست هماهنگی ترخیص در بیله‌سوار</h2>
+      <p class="mt-3 leading-8 text-muted-foreground">برای شروع بررسی، شرح کالا، نوع عملیات و وضعیت فعلی محموله را از طریق واتساپ ارسال کنید.</p>
+      <div class="mt-5">
+        <Button href="https://wa.me/989143403431?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AA%D8%B1%D8%AE%DB%8C%D8%B5%20%DA%A9%D8%A7%D9%84%D8%A7%20%D8%AF%D8%B1%20%DA%AF%D9%85%D8%B1%DA%A9%20%D8%A8%DB%8C%D9%84%D9%87%E2%80%8C%D8%B3%D9%88%D8%A7%D8%B1%20%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%87%D9%85%D8%A7%D9%87%D9%86%DA%AF%DB%8C%20%D8%AF%D8%A7%D8%B1%D9%85." variant="gold" size="lg">ارسال درخواست در واتساپ</Button>
+      </div>
+    </div>
+
+    <p class="mt-8 text-sm leading-8 text-muted-foreground">
+      توجه: این صفحه معرفی مسیر ارتباط و هماهنگی اولیه است. مشخصات هویتی، مجوزها، دامنه اختیارات، تعرفه و شرایط همکاری ترخیص‌کار باید پیش از عقد قرارداد و واگذاری پرونده مستقلاً بررسی و تأیید شوند.
+    </p>
+    <a href="/business-services/" class="mt-6 inline-block font-bold text-gold-700">← بازگشت به خدمات بازرگانی</a>
+  </article>
+</Layout>
