@@ -20,4 +20,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://kotajyar.ir/sitemap-0.xml
+Sitemap: https://kotajyar.ir/sitemap-index.xml
