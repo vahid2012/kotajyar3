@@ -3,45 +3,63 @@ import Layout from '@/layouts/Layout.astro';
 import PageHero from '@/components/PageHero.astro';
 import Button from '@/components/Button.astro';
 
-const title = 'خدمات بازرگانی؛ معرفی خدمات ترخیص کالا و امور گمرکی';
-const description = 'معرفی خدمات بازرگانی کوتاژیار و دسترسی به ترخیص‌کاران فعال در مرزها و گمرکات؛ در حال حاضر خدمات ترخیص در مرز و گمرک بیله‌سوار قابل پیگیری است.';
+const title = 'خدمات بازرگانی و ترخیص کالا | ثبت درخواست و هماهنگی';
+const description = 'برای دریافت خدمات ترخیص کالا و هماهنگی امور بازرگانی، درخواست خود را از طریق واتساپ برای کوتاژیار ارسال کنید. امکان پیگیری خدمات در گمرک بیله‌سوار فراهم است.';
+const whatsapp = 'https://wa.me/989143403431?text=' + encodeURIComponent('سلام، برای دریافت خدمات بازرگانی و ترخیص کالا درخواست دارم. لطفاً راهنمایی بفرمایید.');
 ---
 <Layout title={title} description={description} pathname="/business-services">
   <PageHero
     eyebrow="خدمات بازرگانی"
     title="خدمات بازرگانی و ترخیص کالا"
-    description="در این بخش، خدمات اجرایی و تخصصی بازرگانی در مرزها و گمرکات معرفی می‌شوند تا بازرگانان بتوانند متناسب با مسیر تجاری خود، راه ارتباط و هماهنگی اولیه را پیدا کنند."
+    description="درخواست خود را ثبت کنید تا پس از بررسی نوع کالا، گمرک و جزئیات پرونده، برای هماهنگی با مجری مناسب راهنمایی شوید."
     breadcrumb={[{ label: 'خدمات بازرگانی' }]}
   />
 
   <section class="container-site section-pad">
-    <div class="mx-auto max-w-3xl">
-      <h2 class="text-2xl font-bold text-navy-900">ترخیص کالا در مرز و گمرک بیله‌سوار</h2>
-      <p class="mt-4 leading-9 text-muted-foreground">
-        در حال حاضر امکان پیگیری درخواست‌های مرتبط با خدمات ترخیص کالا در مرز و گمرک بیله‌سوار از طریق ترخیص‌کار معرفی‌شده در کوتاژیار فراهم است. برای بررسی امکان انجام کار، نوع کالا، رویه گمرکی، مبدأ و مقصد و وضعیت اسناد باید پیش از هماهنگی مشخص شوند.
-      </p>
-      <div class="mt-8 rounded-3xl border border-navy-100 bg-white p-7 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">موقعیت قابل پیگیری</span>
-          <span class="text-sm text-muted-foreground">استان اردبیل · مرز بیله‌سوار</span>
+    <div class="mx-auto max-w-4xl">
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="rounded-3xl border border-navy-100 bg-white p-6 shadow-sm">
+          <h2 class="text-xl font-bold text-navy-900">ترخیص کالا از گمرک بیله‌سوار</h2>
+          <p class="mt-3 leading-8 text-muted-foreground">
+            برای درخواست ترخیص در مرز و گمرک بیله‌سوار، اطلاعات محموله و نوع عملیات موردنیاز را ارسال کنید تا امکان پیگیری اولیه بررسی شود.
+          </p>
+          <a href="/business-services/customs-clearance-bileh-savar/" class="mt-5 inline-flex font-bold text-gold-700 underline underline-offset-4">اطلاعات ترخیص کالا در بیله‌سوار</a>
         </div>
-        <h3 class="mt-4 text-xl font-bold text-navy-900">ترخیص کالا از گمرک بیله‌سوار</h3>
-        <p class="mt-3 leading-8 text-muted-foreground">
-          برای دریافت اطلاعات اولیه و هماهنگی درباره ترخیص کالا در این گمرک، جزئیات محموله و نوع خدمت موردنیاز را برای کوتاژیار ارسال کنید.
+        <div class="rounded-3xl border border-navy-100 bg-white p-6 shadow-sm">
+          <h2 class="text-xl font-bold text-navy-900">سایر خدمات و گمرکات</h2>
+          <p class="mt-3 leading-8 text-muted-foreground">
+            اگر برای واردات، صادرات یا ترخیص در گمرک دیگری به مجری نیاز دارید، درخواستتان را ارسال کنید. امکان معرفی و هماهنگی پس از بررسی ظرفیت همکاران و شرایط پرونده اعلام می‌شود.
+          </p>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex font-bold text-gold-700 underline underline-offset-4">استعلام از طریق واتساپ</a>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <h2 class="text-2xl font-bold text-navy-900">چه خدماتی را می‌توانید درخواست کنید؟</h2>
+        <ul class="mt-4 grid gap-3 leading-8 text-muted-foreground sm:grid-cols-2">
+          <li class="rounded-xl bg-navy-50 p-4">هماهنگی خدمات ترخیص کالا</li>
+          <li class="rounded-xl bg-navy-50 p-4">پیگیری اولیه امور واردات و صادرات</li>
+          <li class="rounded-xl bg-navy-50 p-4">استعلام شرایط و هزینه‌های خدمات گمرکی</li>
+          <li class="rounded-xl bg-navy-50 p-4">درخواست معرفی مجری در گمرک موردنظر</li>
+        </ul>
+        <p class="mt-4 text-sm leading-8 text-muted-foreground">
+          ثبت درخواست به معنی تأیید امکان انجام خدمت یا تضمین ترخیص نیست. امکان ارائه خدمت، مدارک، مجوزها، هزینه و زمان‌بندی باید پیش از هرگونه توافق بررسی شود.
         </p>
-        <a href="/business-services/customs-clearance-bileh-savar/" class="mt-5 inline-flex font-bold text-gold-700 underline underline-offset-4">مشاهده خدمات ترخیص کالا در بیله‌سوار</a>
       </div>
     </div>
   </section>
 
   <section class="bg-navy-50">
     <div class="container-site section-pad mx-auto max-w-3xl">
-      <h2 class="text-xl font-bold text-navy-900">برای معرفی ترخیص‌کار در سایر گمرکات</h2>
-      <p class="mt-3 leading-8 text-muted-foreground">
-        این بخش به‌تدریج می‌تواند بر اساس اطلاعات و همکاری‌های تأییدشده، ترخیص‌کاران و خدمات قابل ارائه در گمرکات دیگر را نیز معرفی کند. تا زمان تکمیل اطلاعات هر موقعیت، از درج نام یا مشخصات تأییدنشده خودداری می‌کنیم.
-      </p>
-      <div class="mt-6">
-        <Button href="https://wa.me/989143403431?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A8%D8%A7%D8%B2%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%20%D9%88%20%D8%AA%D8%B1%D8%AE%DB%8C%D8%B5%20%DA%A9%D8%A7%D9%84%D8%A7%20%D9%BE%DB%8C%D8%A7%D9%85%20%D9%85%DB%8C%E2%80%8C%D8%AF%D9%87%D9%85." variant="gold" size="lg">ارتباط با کوتاژیار</Button>
+      <h2 class="text-2xl font-bold text-navy-900">چطور درخواست خود را ثبت کنید؟</h2>
+      <ol class="mt-5 list-decimal space-y-3 pr-6 leading-8 text-muted-foreground">
+        <li>از طریق واتساپ پیام دهید و نوع خدمت موردنیاز را بنویسید.</li>
+        <li>نام کالا، گمرک یا مرز موردنظر، مبدأ و مقصد و وضعیت محموله را اعلام کنید.</li>
+        <li>در صورت نیاز، اطلاعات و اسناد تکمیلی برای بررسی اولیه ارسال می‌شود.</li>
+        <li>پس از بررسی امکان ارائه خدمت، برای هماهنگی و مراحل بعدی راهنمایی می‌شوید.</li>
+      </ol>
+      <div class="mt-7">
+        <Button href={whatsapp} variant="gold" size="lg">ثبت درخواست خدمات بازرگانی در واتساپ</Button>
       </div>
     </div>
   </section>
