@@ -1,0 +1,224 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+
+const title = 'هزینه ترخیص کالا از گمرک چگونه محاسبه می‌شود؟ | راهنمای هزینه‌ها';
+const description =
+  'اجزای هزینه ترخیص کالا از گمرک را بشناسید: حقوق ورودی، مالیات و عوارض، انبارداری، حمل، تخلیه، مجوزها و حق‌العمل‌کاری؛ همراه با چک‌لیست برآورد هزینه واردات.';
+const canonical = 'https://kotajyar.ir/knowledge/customs-clearance-cost/';
+
+const faqs = [
+  {
+    question: 'هزینه ترخیص کالا از گمرک شامل چه مواردی است؟',
+    answer: 'هزینه نهایی می‌تواند شامل حقوق ورودی و عوارض قانونی، مالیات‌های قابل اعمال، انبارداری، تخلیه و بارگیری، خدمات پایانه، حمل، بیمه، بازرسی یا آزمایش، مجوزها و دستمزد کارگزار باشد. همه این موارد برای هر کالا و پرونده یکسان نیستند.'
+  },
+  {
+    question: 'آیا هزینه ترخیص کالا درصد ثابتی از ارزش کالا است؟',
+    answer: 'خیر. نرخ و مبنای محاسبه به ردیف تعرفه، ارزش گمرکی، کشور مبدأ، مقررات و مجوزهای مرتبط و شرایط محموله بستگی دارد. اعلام یک درصد ثابت برای همه کالاها قابل اتکا نیست.'
+  },
+  {
+    question: 'برای استعلام هزینه ترخیص چه اطلاعاتی لازم است؟',
+    answer: 'شرح دقیق کالا، ردیف تعرفه در صورت مشخص بودن، ارزش و ارز معامله، کشور مبدأ، وزن و تعداد بسته‌ها، روش و هزینه حمل، گمرک مقصد و وضعیت مجوزها به برآورد اولیه کمک می‌کند.'
+  },
+  {
+    question: 'آیا هزینه انبارداری جزو حقوق ورودی است؟',
+    answer: 'خیر. انبارداری و هزینه‌های خدماتی پایانه معمولاً جدا از حقوق ورودی و مالیات‌های قانونی محاسبه می‌شوند و به مدت توقف، نوع کالا، محل نگهداری و تعرفه ارائه‌دهنده خدمت وابسته‌اند.'
+  },
+  {
+    question: 'چطور می‌توان هزینه ترخیص را کاهش داد؟',
+    answer: 'با تعیین صحیح تعرفه پیش از خرید، بررسی مجوزها و محدودیت‌ها، تکمیل اسناد، انتخاب روش حمل متناسب، هماهنگی زمان ورود و پیگیری به‌موقع پرونده می‌توان از هزینه‌های قابل پیشگیری مانند توقف و اصلاح اسناد کم کرد. اظهار خلاف واقع یا کم‌اظهاری راهکار قانونی نیست.'
+  },
+  {
+    question: 'آیا کوتاژیار مبلغ قطعی ترخیص را اعلام می‌کند؟',
+    answer: 'کوتاژیار می‌تواند اطلاعات اولیه را برای بررسی و هماهنگی دریافت کند؛ مبلغ قطعی باید با توجه به اسناد پرونده، تعرفه و مقررات روز و صورتحساب مراجع و ارائه‌دهندگان خدمات تعیین شود.'
+  }
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: '2026-12-27',
+  dateModified: '2026-12-27',
+  inLanguage: 'fa-IR',
+  author: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+  publisher: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical }
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+  }))
+};
+---
+
+<Layout title={title} description={description} pathname="/knowledge/customs-clearance-cost/">
+  <PageHero
+    eyebrow="راهنمای واردات و تشریفات گمرکی"
+    title="هزینه ترخیص کالا از گمرک چگونه محاسبه می‌شود؟"
+    description="راهنمای اجزای هزینه ترخیص، عوامل اثرگذار بر مبلغ نهایی و اطلاعات لازم برای برآورد اولیه پیش از واردات."
+    breadcrumb={[{ label: 'مرکز دانش', href: '/knowledge/' }, { label: 'هزینه ترخیص کالا از گمرک' }]}
+  />
+
+  <article class="container-site section-pad">
+    <div class="mx-auto max-w-4xl">
+      <div class="mb-8 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+        <span class="rounded-full bg-gold-50 px-4 py-2 font-bold text-gold-700">راهنمای هزینه‌های واردات</span>
+        <span>زمان مطالعه: حدود ۸ دقیقه</span>
+        <span>آخرین بازبینی: ۶ دی ۱۴۰۵</span>
+      </div>
+
+      <p class="text-base leading-9 text-foreground/80">
+        یکی از پرسش‌های مهم پیش از واردات، <strong>هزینه ترخیص کالا از گمرک</strong> است. پاسخ دقیق فقط با دانستن قیمت خرید کالا به دست نمی‌آید؛ نوع کالا، ردیف تعرفه، ارزش گمرکی، کشور مبدأ، شیوه حمل، گمرک ورودی، مجوزهای لازم و مدت توقف محموله می‌توانند مبلغ نهایی را تغییر دهند.
+      </p>
+      <p class="mt-5 text-base leading-9 text-foreground/80">
+        در این راهنما اجزای اصلی هزینه را از هم جدا می‌کنیم تا پیش از ثبت سفارش یا حمل، برآورد واقع‌بینانه‌تری داشته باشید. ارقام و نرخ‌های قانونی ممکن است تغییر کنند؛ بنابراین این مطلب جایگزین استعلام تعرفه و محاسبه پرونده در زمان اقدام نیست.
+      </p>
+
+      <nav class="my-9 rounded-2xl border border-navy-100 bg-navy-50/60 p-6" aria-label="فهرست مطالب">
+        <h2 class="font-bold text-navy-900">در این راهنما می‌خوانید</h2>
+        <ul class="mt-3 grid gap-2 text-sm leading-7 text-navy-800 sm:grid-cols-2">
+          <li><a class="underline underline-offset-4" href="#cost-components">اجزای هزینه ترخیص</a></li>
+          <li><a class="underline underline-offset-4" href="#customs-value">ارزش گمرکی و تعرفه</a></li>
+          <li><a class="underline underline-offset-4" href="#extra-costs">هزینه‌های جانبی</a></li>
+          <li><a class="underline underline-offset-4" href="#estimate">چک‌لیست برآورد هزینه</a></li>
+          <li><a class="underline underline-offset-4" href="#reduce-cost">راه‌های کنترل هزینه</a></li>
+          <li><a class="underline underline-offset-4" href="#faq">پرسش‌های متداول</a></li>
+        </ul>
+      </nav>
+
+      <section id="cost-components" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">۱. اجزای اصلی هزینه ترخیص کالا از گمرک</h2>
+        <p class="mt-4 leading-9 text-muted-foreground">
+          بهتر است هزینه‌ها را در چند گروه مستقل بررسی کنید. تفکیک این موارد مانع از آن می‌شود که هزینه‌های قانونی گمرکی با هزینه خدمات بندری، انبارداری یا دستمزد کارگزار اشتباه گرفته شوند.
+        </p>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">حقوق ورودی و عوارض قانونی</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">بر اساس ردیف تعرفه، ارزش گمرکی و مقررات قابل اعمال محاسبه می‌شود. نرخ یک کالا را نمی‌توان به کالای دیگر تعمیم داد.</p>
+          </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">مالیات و وجوه قابل پرداخت</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">مالیات بر ارزش افزوده و سایر وجوه قانونی، در صورت شمول، مطابق مقررات و مبانی محاسبه روز تعیین می‌شوند.</p>
+          </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">خدمات گمرکی و پایانه‌ای</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">هزینه‌هایی مانند تخلیه، بارگیری، جابه‌جایی، توزین، خدمات پایانه و انبارداری می‌توانند جداگانه به پرونده اضافه شوند.</p>
+          </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">هزینه‌های حمل و بیمه</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">هزینه حمل داخلی یا بین‌المللی، بیمه، انتقال و خدمات مرتبط با مسیر و نوع محموله را در بودجه واردات لحاظ کنید.</p>
+          </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">مجوز، بازرسی و آزمایش</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">بسته به ماهیت کالا ممکن است بررسی استاندارد، آزمایشگاه، مجوز تخصصی یا ارزیابی‌های دیگر لازم باشد.</p>
+          </div>
+          <div class="rounded-2xl border border-navy-100 bg-white p-6">
+            <h3 class="font-bold text-navy-900">حق‌العمل‌کاری و خدمات اجرایی</h3>
+            <p class="mt-2 text-sm leading-8 text-muted-foreground">دستمزد ترخیص‌کار یا کارگزار بر اساس توافق، دامنه خدمات، پیچیدگی پرونده و مسئولیت‌های قراردادی تعیین می‌شود.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="customs-value" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">۲. ارزش گمرکی و ردیف تعرفه چه نقشی دارند؟</h2>
+        <p class="mt-4 leading-9 text-muted-foreground">
+          دو داده مهم در محاسبات گمرکی، ارزش قابل قبول کالا و طبقه‌بندی صحیح آن در نظام تعرفه‌ای است. شرح تجاری کالا به‌تنهایی برای تعیین ردیف تعرفه کافی نیست؛ جنس، کاربرد، ترکیب، مشخصات فنی و نحوه عرضه ممکن است در طبقه‌بندی اثر داشته باشند.
+        </p>
+        <p class="mt-4 leading-9 text-muted-foreground">
+          ارزش گمرکی نیز الزاماً برابر با مبلغ درج‌شده در یک پیش‌فاکتور نیست. اسناد معامله، شرایط تحویل، هزینه‌های حمل و بیمه و ضوابط ارزش‌گذاری باید با پرونده تطبیق داده شوند. اگر درباره HS Code یا ارزش اظهارشده ابهام دارید، قبل از حمل کالا موضوع را با متخصص مربوط و مرجع رسمی بررسی کنید.
+        </p>
+        <div class="mt-6 rounded-2xl border-r-4 border-gold-500 bg-gold-50 p-6 text-sm leading-8 text-gold-900">
+          <strong>نکته مهم:</strong> انتخاب تعرفه نادرست یا اعلام ارزش غیرواقعی می‌تواند باعث مطالبه مابه‌التفاوت، اصلاح اظهار، جریمه یا تأخیر شود. برای کاهش هزینه، اطلاعات صحیح و مستند ارائه کنید؛ نه اظهار خلاف واقع.
+        </div>
+      </section>
+
+      <section id="extra-costs" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">۳. هزینه‌های جانبی که باید پیش‌بینی کنید</h2>
+        <p class="mt-4 leading-9 text-muted-foreground">
+          در بعضی پرونده‌ها، هزینه‌های جانبی سهم قابل توجهی از بودجه را تشکیل می‌دهند. مدت ماندگاری کالا در انبار، نوع بسته‌بندی، نیاز به کانتینر خاص، محل تخلیه، تعداد ردیف‌های تعرفه و لزوم نمونه‌برداری می‌تواند بر مبلغ اثر بگذارد.
+        </p>
+        <ul class="mt-5 list-disc space-y-3 pr-6 text-sm leading-8 text-muted-foreground">
+          <li>انبارداری و تمدید مدت نگهداری کالا؛</li>
+          <li>تخلیه، بارگیری، بارشماری، توزین و جابه‌جایی؛</li>
+          <li>هزینه‌های حمل از بندر یا مرز تا مقصد نهایی؛</li>
+          <li>بیمه، بازرسی، نمونه‌برداری و آزمایش‌های لازم؛</li>
+          <li>هزینه اصلاح یا تکمیل اسناد، ترجمه یا خدمات تخصصی؛</li>
+          <li>دستمزد کارگزار و خدمات هماهنگی، مطابق قرارداد.</li>
+        </ul>
+      </section>
+
+      <section id="estimate" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">۴. برای برآورد هزینه ترخیص چه اطلاعاتی آماده کنیم؟</h2>
+        <p class="mt-4 leading-9 text-muted-foreground">هرچه اطلاعات اولیه دقیق‌تر باشد، احتمال برآورد ناقص کمتر می‌شود. پیش از استعلام، این موارد را آماده کنید:</p>
+        <div class="mt-5 overflow-hidden rounded-2xl border border-navy-100">
+          <table class="w-full text-right text-sm">
+            <tbody class="divide-y divide-navy-100">
+              <tr><th class="w-1/3 bg-navy-50 p-4 font-bold text-navy-900">مشخصات کالا</th><td class="p-4 leading-7 text-muted-foreground">نام تجاری و فنی، جنس، کاربرد، مدل، برند و کاتالوگ یا دیتاشیت</td></tr>
+              <tr><th class="bg-navy-50 p-4 font-bold text-navy-900">مقدار و بسته‌بندی</th><td class="p-4 leading-7 text-muted-foreground">تعداد، وزن خالص و ناخالص، حجم، نوع بسته‌بندی و تعداد پالت یا کانتینر</td></tr>
+              <tr><th class="bg-navy-50 p-4 font-bold text-navy-900">اطلاعات معامله</th><td class="p-4 leading-7 text-muted-foreground">ارزش و ارز معامله، پیش‌فاکتور، شرایط تحویل و کشور مبدأ</td></tr>
+              <tr><th class="bg-navy-50 p-4 font-bold text-navy-900">حمل و ورود</th><td class="p-4 leading-7 text-muted-foreground">روش حمل، مسیر، گمرک ورودی، زمان تقریبی ورود و هزینه حمل و بیمه</td></tr>
+              <tr><th class="bg-navy-50 p-4 font-bold text-navy-900">تعرفه و مجوز</th><td class="p-4 leading-7 text-muted-foreground">HS Code پیشنهادی در صورت وجود و مجوزها یا استعلام‌های انجام‌شده</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reduce-cost" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">۵. چگونه هزینه ترخیص و ریسک تأخیر را کنترل کنیم؟</h2>
+        <ol class="mt-5 list-decimal space-y-3 pr-6 text-sm leading-8 text-muted-foreground">
+          <li><strong class="text-navy-900">پیش از خرید، تعرفه را بررسی کنید:</strong> طبقه‌بندی و محدودیت‌های واردات را قبل از نهایی کردن سفارش ارزیابی کنید.</li>
+          <li><strong class="text-navy-900">مجوزها را زودتر شناسایی کنید:</strong> برای کالاهای مشمول مجوز، زمان و مدارک لازم را پیش از حمل پیگیری کنید.</li>
+          <li><strong class="text-navy-900">اسناد را با هم تطبیق دهید:</strong> شرح کالا، تعداد، وزن، ارزش و مشخصات فروشنده در اسناد باید سازگار باشند.</li>
+          <li><strong class="text-navy-900">برنامه حمل و ورود داشته باشید:</strong> هماهنگی حمل، مدارک و ظرفیت انبار به کاهش توقف‌های غیرضروری کمک می‌کند.</li>
+          <li><strong class="text-navy-900">هزینه‌های خدماتی را جداگانه بپرسید:</strong> از ارائه‌دهنده خدمات، ریز اقلام و مبنای محاسبه را به‌صورت مکتوب دریافت کنید.</li>
+        </ol>
+      </section>
+
+      <section class="mt-12 rounded-3xl border border-navy-100 bg-navy-50/60 p-7 md:p-9">
+        <h2 class="text-xl font-extrabold text-navy-900">منابع و مراجع برای بررسی مقررات روز</h2>
+        <p class="mt-3 text-sm leading-8 text-muted-foreground">برای کنترل آخرین ضوابط، تعرفه‌ها و الزامات هر کالا، اطلاعات را از سامانه‌ها و مراجع رسمی استعلام کنید. مقررات و رویه‌ها ممکن است تغییر کنند.</p>
+        <ul class="mt-4 space-y-3 text-sm leading-7">
+          <li><a class="font-bold text-gold-700 underline underline-offset-4" href="https://www.irica.ir/" target="_blank" rel="noopener noreferrer">گمرک جمهوری اسلامی ایران</a> — اطلاعیه‌ها و اطلاعات رسمی گمرکی.</li>
+          <li><a class="font-bold text-gold-700 underline underline-offset-4" href="https://www.ntsw.ir/" target="_blank" rel="noopener noreferrer">سامانه جامع تجارت</a> — پیگیری فرایندها و الزامات تجاری مرتبط.</li>
+        </ul>
+      </section>
+
+      <section id="faq" class="mt-12 scroll-mt-28">
+        <h2 class="text-2xl font-extrabold text-navy-900">پرسش‌های متداول درباره هزینه ترخیص کالا</h2>
+        <div class="mt-5 space-y-4">
+          {faqs.map((faq) => (
+            <details class="group rounded-2xl border border-navy-100 bg-white p-5">
+              <summary class="cursor-pointer list-none font-bold text-navy-900">{faq.question}</summary>
+              <p class="mt-3 text-sm leading-8 text-muted-foreground">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 rounded-3xl bg-navy-900 p-8 text-center text-white md:p-10">
+        <h2 class="text-xl font-extrabold">برای بررسی اولیه هزینه‌های ترخیص کالای خود اطلاعات دارید؟</h2>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-8 text-white/75">
+          شرح کالا، مقدار، کشور مبدأ و گمرک موردنظر را ارسال کنید تا درخواست شما از نظر اطلاعات اولیه بررسی و در صورت امکان برای هماهنگی خدمات مرتبط پیگیری شود. مبلغ نهایی فقط پس از بررسی اسناد و مقررات روز قابل تعیین است.
+        </p>
+        <a
+          href="https://wa.me/989143403431?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C%20%D8%A7%D9%88%D9%84%DB%8C%D9%87%20%D9%87%D8%B2%DB%8C%D9%86%D9%87%20%D8%AA%D8%B1%D8%AE%DB%8C%D8%B5%20%DA%A9%D8%A7%D9%84%D8%A7%20%D8%B1%D8%A7%D9%87%D9%86%D9%85%D8%A7%DB%8C%DB%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-flex rounded-xl bg-gold-400 px-7 py-3 font-bold text-navy-950 transition hover:bg-gold-300"
+        >ارسال درخواست در واتساپ</a>
+      </section>
+
+      <p class="mt-8 text-xs leading-7 text-muted-foreground">
+        سلب مسئولیت: این مطلب آموزشی و عمومی است و نرخ یا مبلغ قطعی برای کالای مشخص اعلام نمی‌کند. تعیین تعرفه، ارزش، مجوزها، مالیات و وجوه قابل پرداخت باید بر اساس اسناد پرونده و مقررات لازم‌الاجرا در زمان اظهار توسط مراجع ذی‌صلاح انجام شود.
+      </p>
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Layout>
