@@ -125,6 +125,7 @@ const breadcrumbLd = {
   title={title}
   description={description}
   pathname={`/requests/${listing.slug}`}
+  noindex={!listing.is_indexable}
 >
   <script
     type="application/ld+json"
