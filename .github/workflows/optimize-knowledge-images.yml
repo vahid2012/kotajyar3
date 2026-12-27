@@ -1,0 +1,58 @@
+name: Optimize knowledge images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/optimize-knowledge-images.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install image optimizer
+        run: npm install --no-save sharp
+      - name: Compress WebP images
+        run: |
+          node <<'NODE'
+          const sharp = require('sharp');
+          const fs = require('fs');
+          const files = [
+            'public/images/knowledge/business-systems-cover.webp',
+            'public/images/knowledge/business-systems-guide.webp'
+          ];
+          (async () => {
+            for (const file of files) {
+              const before = fs.statSync(file).size;
+              const temp = file + '.optimized.webp';
+              await sharp(file).webp({ quality: 82, effort: 6, smartSubsample: true }).toFile(temp);
+              const after = fs.statSync(temp).size;
+              if (after < before) {
+                fs.renameSync(temp, file);
+                console.log(file + ': ' + before + ' -> ' + after + ' bytes (' + Math.round((1-after/before)*100) + '% saved)');
+              } else {
+                fs.unlinkSync(temp);
+                console.log(file + ': kept original; optimized version was not smaller');
+              }
+            }
+          })().catch(err => { console.error(err); process.exit(1); });
+          NODE
+      - name: Commit optimized images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/knowledge/business-systems-cover.webp public/images/knowledge/business-systems-guide.webp
+          if ! git diff --cached --quiet; then
+            git commit -m "perf: optimize knowledge images [skip ci]"
+            git push origin main
+          fi
