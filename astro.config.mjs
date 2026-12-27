@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { loadEnv } from 'vite';
 import { fileURLToPath } from 'node:url';
-import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
 import react from '@astrojs/react';
@@ -63,7 +63,6 @@ function workingSitemap() {
           if (rel === '404.html' || rel.endsWith('/404.html')) continue;
           let p = '/' + rel.split(sep).join('/');
           if (p.includes('/admin')) continue;
-          if (p.includes('/knowledge/')) continue;
           if (p.endsWith('/index.html')) {
             p = p.slice(0, -'index.html'.length);
           } else if (p.endsWith('.html')) {
@@ -73,9 +72,24 @@ function workingSitemap() {
           if (!p.endsWith('/')) p += '/';
 
           const fullUrl = encodeURI(p === '/' ? `${site}/` : `${site}${p}`);
-          if (!seen.has(fullUrl)) {
-            seen.add(fullUrl);
-            urls.push(`  <url><loc>${fullUrl}</loc></url>`);
+          const html = readFileSync(join(outDir, rel), 'utf8');
+          const robotsMatch = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']+)["']/i);
+          if (robotsMatch?.[1].toLowerCase().includes('noindex')) continue;
+
+          const canonicalMatch = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i);
+          const canonicalUrl = canonicalMatch?.[1] ?? fullUrl;
+          const normalizeUrl = (value) => {
+            const parsed = new URL(value, site);
+            const pathname = parsed.pathname.replace(/\\/$/, '') || '/';
+            return `${parsed.origin}${pathname}`;
+          };
+
+          // Include only indexable pages whose canonical points to themselves.
+          if (normalizeUrl(canonicalUrl) !== normalizeUrl(fullUrl)) continue;
+
+          if (!seen.has(canonicalUrl)) {
+            seen.add(canonicalUrl);
+            urls.push(`  <url><loc>${canonicalUrl}</loc></url>`);
           }
         }
 
@@ -91,6 +105,7 @@ function workingSitemap() {
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           `  <sitemap><loc>${site}/sitemap-0.xml</loc></sitemap>`,
+          `  <sitemap><loc>${site}/sitemap-listings.xml</loc></sitemap>`,
           '</sitemapindex>',
           '',
         ].join('\n');
