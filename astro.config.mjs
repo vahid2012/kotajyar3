@@ -70,6 +70,8 @@ function workingSitemap() {
           }
           if (!p.startsWith('/')) p = '/' + p;
           if (!p.endsWith('/')) p += '/';
+          // Public listing pages are controlled by the dedicated indexable-listings sitemap.
+          if (p.startsWith('/requests/')) continue;
 
           const fullUrl = encodeURI(p === '/' ? `${site}/` : `${site}${p}`);
           const html = readFileSync(join(outDir, rel), 'utf8');
