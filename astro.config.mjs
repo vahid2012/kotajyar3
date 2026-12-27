@@ -73,14 +73,14 @@ function workingSitemap() {
 
           const fullUrl = encodeURI(p === '/' ? `${site}/` : `${site}${p}`);
           const html = readFileSync(join(outDir, rel), 'utf8');
-          const robotsMatch = html.match(/<meta\\s+name=["']robots["']\\s+content=["']([^"']+)["']/i);
+          const robotsMatch = html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i);
           if (robotsMatch?.[1].toLowerCase().includes('noindex')) continue;
 
-          const canonicalMatch = html.match(/<link\\s+rel=["']canonical["']\\s+href=["']([^"']+)["']/i);
+          const canonicalMatch = html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i);
           const canonicalUrl = canonicalMatch?.[1] ?? fullUrl;
           const normalizeUrl = (value) => {
             const parsed = new URL(value, site);
-            const pathname = parsed.pathname.replace(/\\/$/, '') || '/';
+            const pathname = parsed.pathname.replace(/\/$/, '') || '/';
             return `${parsed.origin}${pathname}`;
           };
 
