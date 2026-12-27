@@ -4,6 +4,12 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/admin
+  Cache-Control: no-store
+
+/admin/*
+  Cache-Control: no-store
+
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
