@@ -56,3 +56,5 @@ jobs:
             git commit -m "perf: optimize knowledge images [skip ci]"
             git push origin main
           fi
+
+# Trigger one-time image optimization run.
