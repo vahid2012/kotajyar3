@@ -6,7 +6,10 @@ const supabaseUrl = String(
 ).trim();
 
 const supabaseAnonKey = String(
-  import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY || ''
+  import.meta.env.PUBLIC_SUPABASE_ANON_KEY ||
+  import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  import.meta.env.VITE_SUPABASE_ANON_KEY ||
+  ''
 ).trim();
 
 const urlIsValid = /^https:\/\/[a-zA-Z0-9.-]+$/.test(supabaseUrl);
