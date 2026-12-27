@@ -60,24 +60,41 @@ export default function AdminDashboard() {
   const [tab, setTab] = useState<'requests' | 'listings'>('requests');
   const [listPrint, setListPrint] = useState(false);
 
-  // Session check
+  // Session check: verify authorization both on initial load and after every auth change.
   useEffect(() => {
     if (!supabaseConfigured) {
       setSession('out');
       return;
     }
-    supabase.auth.getSession().then(async ({ data }) => {
-      if (!data.session) {
+
+    let active = true;
+    const verifyAdmin = async (hasSession: boolean) => {
+      if (!active) return;
+      if (!hasSession) {
         setSession('out');
         return;
       }
-      const { data: isAdmin } = await supabase.rpc('is_kotajyar_admin');
-      setSession(isAdmin ? 'in' : 'forbidden');
+      setSession('checking');
+      const { data: isAdmin, error } = await supabase.rpc('is_kotajyar_admin');
+      if (active) setSession(!error && isAdmin ? 'in' : 'forbidden');
+    };
+
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (error) {
+        if (active) setSession('out');
+        return;
+      }
+      void verifyAdmin(Boolean(data.session));
     });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
-      if (!s) setSession('out');
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      void verifyAdmin(Boolean(session));
     });
-    return () => sub.subscription.unsubscribe();
+
+    return () => {
+      active = false;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   // Data loading
