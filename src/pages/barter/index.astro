@@ -1,0 +1,136 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Button from '@/components/Button.astro';
+import { CONTACT } from '@/lib/site';
+import { ArrowLeft, Repeat2, PackageCheck, Scale, ShieldCheck, FileSearch, Handshake } from 'lucide-react';
+
+const title = 'مبادله کالا به کالا | تهاتر تجاری و معاوضه کالا | کوتاژیار';
+const description =
+  'فرصت مبادله کالا به کالا و تهاتر تجاری را در کوتاژیار مطرح کنید؛ معرفی کالا، اعلام کالای موردنیاز، بررسی اولیه شرایط و هماهنگی ارتباط میان طرف‌های تجاری.';
+
+const whatsapp = 'https://wa.me/989143403431?text=' + encodeURIComponent(
+  'سلام، برای ثبت پیشنهاد مبادله کالا به کالا در کوتاژیار پیام می‌دهم. لطفاً راهنمایی بفرمایید.'
+);
+
+const steps = [
+  { title: 'معرفی کالای قابل عرضه', text: 'نوع کالا، مقدار، کیفیت، محل تحویل و ارزش تقریبی کالای پیشنهادی را اعلام کنید.' },
+  { title: 'اعلام کالای موردنیاز', text: 'مشخص کنید در ازای کالای خود چه محصول یا خدمتی می‌خواهید و چه شرایطی برای مبادله دارید.' },
+  { title: 'بررسی و تطبیق اولیه', text: 'اطلاعات پیشنهاد از نظر تناسب اولیه بررسی می‌شود و در صورت وجود امکان همکاری، هماهنگی ارتباط انجام خواهد شد.' },
+];
+
+const faqs = [
+  { question: 'مبادله کالا به کالا یا تهاتر چیست؟', answer: 'تهاتر تجاری توافقی است که در آن دو طرف، کالا یا خدمات خود را به‌صورت مستقیم یا با تعدیل ارزش و پرداخت مابه‌التفاوت با یکدیگر مبادله می‌کنند.' },
+  { question: 'برای ثبت پیشنهاد تهاتر چه اطلاعاتی لازم است؟', answer: 'نام و مشخصات کالا، مقدار و واحد، کیفیت و استاندارد، محل و زمان تحویل، ارزش پیشنهادی، کالای موردنیاز و اطلاعات تماس تجاری را آماده کنید.' },
+  { question: 'آیا کوتاژیار انجام معامله یا ارزش کالا را تضمین می‌کند؟', answer: 'خیر. کوتاژیار بستر دریافت پیشنهاد، بررسی اولیه اطلاعات و هماهنگی ارتباط است. ارزش‌گذاری، اصالت کالا، اعتبار طرف مقابل، مجوزها و اجرای معامله باید مستقلاً بررسی و در قرارداد مشخص شوند.' },
+  { question: 'آیا امکان تهاتر بین‌المللی وجود دارد؟', answer: 'امکان آن به قوانین صادرات و واردات کشورهای مبدأ و مقصد، محدودیت‌های تجاری و مالی، مجوزها، تشریفات گمرکی و توافق طرفین بستگی دارد و باید موردی بررسی شود.' },
+];
+---
+
+<Layout title={title} description={description} pathname="/barter/">
+  <PageHero
+    eyebrow="فرصت‌های همکاری تجاری"
+    title="مبادله کالا به کالا و تهاتر تجاری"
+    description="کالایی برای عرضه دارید و در مقابل به محصول دیگری نیازمندید؟ پیشنهاد تهاتر خود را ثبت کنید تا امکان بررسی و هماهنگی ارتباط با طرف‌های تجاری ارزیابی شود."
+    breadcrumb={[{ label: 'مبادله کالا به کالا' }]}
+  />
+
+  <section class="container-site section-pad">
+    <div class="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-gold-50 px-4 py-2 text-sm font-bold text-gold-800">
+          <Repeat2 class="h-4 w-4" aria-hidden="true" />
+          تهاتر کالا و خدمات
+        </span>
+        <h2 class="mt-5 text-2xl font-bold leading-relaxed text-navy-950 md:text-3xl">تبدیل ظرفیت مازاد به کالای موردنیاز کسب‌وکار</h2>
+        <p class="mt-4 leading-9 text-foreground/75">
+          گاهی یک مجموعه کالایی برای عرضه دارد اما به محصول، مواد اولیه، تجهیزات یا خدمات دیگری نیازمند است.
+          در مبادله کالا به کالا، طرفین می‌توانند بدون اتکا به پرداخت کامل نقدی، درباره معاوضه مستقیم یا پرداخت مابه‌التفاوت توافق کنند.
+          کوتاژیار امکان معرفی پیشنهادهای تهاتر و بررسی اولیه تناسب آن‌ها را فراهم می‌کند.
+        </p>
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+          <Button href={whatsapp} variant="gold" size="lg">ثبت پیشنهاد تهاتر در واتس‌اپ</Button>
+          <Button href="/requests" variant="outline" size="lg">مشاهده فرصت‌های تجاری</Button>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-navy-100 bg-navy-50 p-7 md:p-9">
+        <h2 class="text-xl font-bold text-navy-900">چه مواردی قابل پیشنهاد است؟</h2>
+        <ul class="mt-5 space-y-4 text-sm leading-8 text-foreground/80">
+          <li class="flex gap-3"><PackageCheck class="mt-1 h-5 w-5 shrink-0 text-gold-600" /> مواد اولیه، محصولات صنعتی و تولیدی</li>
+          <li class="flex gap-3"><Scale class="mt-1 h-5 w-5 shrink-0 text-gold-600" /> محصولات کشاورزی و کالاهای عمده</li>
+          <li class="flex gap-3"><Handshake class="mt-1 h-5 w-5 shrink-0 text-gold-600" /> تجهیزات، ماشین‌آلات و قطعات</li>
+          <li class="flex gap-3"><Repeat2 class="mt-1 h-5 w-5 shrink-0 text-gold-600" /> خدمات قابل معاوضه با کالا یا خدمات دیگر</li>
+        </ul>
+        <p class="mt-5 rounded-xl bg-white p-4 text-xs leading-7 text-muted-foreground">پذیرش هر پیشنهاد به نوع کالا، قوانین مربوط، امکان بررسی و توافق طرفین بستگی دارد.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy-50/70">
+    <div class="container-site section-pad">
+      <h2 class="text-center text-2xl font-bold text-navy-950">مراحل ثبت و پیگیری پیشنهاد تهاتر</h2>
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+        {steps.map((step, index) => (
+          <article class="rounded-2xl border border-navy-100 bg-white p-7 shadow-sm">
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-navy-800 text-sm font-bold text-white">{index + 1}</span>
+            <h3 class="mt-5 text-lg font-bold text-navy-900">{step.title}</h3>
+            <p class="mt-3 text-sm leading-8 text-muted-foreground">{step.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container-site section-pad">
+    <div class="mx-auto max-w-4xl">
+      <h2 class="text-2xl font-bold text-navy-950">اطلاعات لازم برای بررسی پیشنهاد مبادله</h2>
+      <p class="mt-3 leading-8 text-muted-foreground">برای اینکه پیشنهاد شما دقیق‌تر بررسی شود، این اطلاعات را در پیام خود بنویسید:</p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2">
+        {[
+          ['کالای قابل عرضه', 'نام دقیق، برند یا مشخصات فنی و تصاویر در صورت وجود'],
+          ['مقدار و کیفیت', 'میزان موجودی، واحد اندازه‌گیری، درجه کیفیت و استاندارد'],
+          ['کالای موردنیاز', 'محصول یا خدمتی که در ازای کالای خود درخواست می‌کنید'],
+          ['ارزش و مابه‌التفاوت', 'ارزش تقریبی هر دو طرف و امکان پرداخت اختلاف ارزش'],
+          ['محل و زمان تحویل', 'شهر یا کشور، شرایط حمل و بازه زمانی تحویل'],
+          ['مشخصات طرف تجاری', 'نام مجموعه، حوزه فعالیت و راه ارتباطی معتبر'],
+        ].map(([heading, detail]) => (
+          <div class="rounded-2xl border border-navy-100 p-5">
+            <h3 class="font-bold text-navy-900">{heading}</h3>
+            <p class="mt-2 text-sm leading-7 text-muted-foreground">{detail}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-8 rounded-2xl border border-gold-200 bg-gold-50 p-6">
+        <div class="flex gap-3">
+          <ShieldCheck class="mt-1 h-6 w-6 shrink-0 text-gold-700" />
+          <div>
+            <h3 class="font-bold text-navy-900">نکات ضروری پیش از تهاتر</h3>
+            <p class="mt-2 text-sm leading-8 text-gold-900">پیش از توافق نهایی، مالکیت و اصالت کالا، کیفیت و کمیت، ارزش روز، هزینه حمل و انبارداری، مالیات و عوارض، مجوزهای لازم و شرایط تحویل را بررسی کنید. توافق نهایی را در قرارداد مکتوب با شرح دقیق تعهدات، زمان‌بندی و سازوکار حل اختلاف ثبت کنید.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy-gradient text-white">
+    <div class="container-site section-pad text-center">
+      <FileSearch class="mx-auto h-10 w-10 text-gold-400" aria-hidden="true" />
+      <h2 class="mt-5 text-2xl font-bold">پیشنهاد مبادله کالای خود را مطرح کنید</h2>
+      <p class="mx-auto mt-4 max-w-2xl leading-8 text-navy-100/80">شرح کالای قابل عرضه و کالای موردنیاز را ارسال کنید. تیم کوتاژیار پس از دریافت اطلاعات، امکان بررسی اولیه و هماهنگی را ارزیابی می‌کند.</p>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex items-center justify-center rounded-xl bg-gold-500 px-8 py-4 font-bold text-navy-950 transition hover:bg-gold-400">ارسال پیشنهاد در واتس‌اپ <ArrowLeft class="mr-2 h-4 w-4" /></a>
+      <p class="mt-5 text-xs leading-7 text-navy-200">ثبت پیشنهاد به معنای تأیید اصالت کالا، اعتبار طرف مقابل یا تضمین انجام معامله نیست.</p>
+    </div>
+  </section>
+
+  <section class="container-site section-pad">
+    <h2 class="text-center text-2xl font-bold text-navy-950">سؤالات متداول درباره تهاتر کالا</h2>
+    <div class="mx-auto mt-8 max-w-3xl space-y-3">
+      {faqs.map((faq) => (
+        <details class="group rounded-xl border border-navy-100 bg-white p-5">
+          <summary class="cursor-pointer list-none font-bold leading-8 text-navy-900">{faq.question}</summary>
+          <p class="mt-3 border-t border-navy-100 pt-3 text-sm leading-8 text-muted-foreground">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>
