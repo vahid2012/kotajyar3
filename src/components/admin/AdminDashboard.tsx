@@ -232,7 +232,9 @@ export default function AdminDashboard() {
         </button>
       </div>
 
-      {tab === 'listings' ? (
+      {tab === 'barter' ? (
+        <BarterAdminManager />
+      ) : tab === 'listings' ? (
         <ListingManager requests={requests} onListingSaved={loadRequests} />
       ) : (
       <>
