@@ -1,0 +1,269 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'تهاتر کالا به کالا چیست؟ علت ایجاد و مزایای آن | کوتاژیار';
+const description = 'با علت شکل‌گیری تهاتر کالا به کالا و مزایای آن برای کاهش نیاز به نقدینگی، مدیریت موجودی انبار و توسعه تجارت آشنا شوید. ثبت درخواست تهاتر در کوتاژیار.';
+const articleUrl = 'https://kotajyar.ir/knowledge/barter-trade/';
+
+const faqs = [
+  { question: 'تهاتر کالا به کالا چیست؟', answer: 'تهاتر کالا به کالا معامله‌ای است که در آن دو طرف، کالا یا خدمات خود را بر اساس ارزش و شرایط مورد توافق مبادله می‌کنند. در صورت برابر نبودن ارزش‌ها، می‌توانند درباره پرداخت مابه‌التفاوت توافق کنند.' },
+  { question: 'چرا کسب‌وکارها از تهاتر استفاده می‌کنند؟', answer: 'کاهش نیاز به پرداخت نقدی، استفاده از موجودی مازاد، مدیریت کمبود نقدینگی، ایجاد ارتباط تجاری و یافتن مسیرهای جایگزین تأمین از دلایل بررسی تهاتر هستند.' },
+  { question: 'آیا در تهاتر هیچ پولی پرداخت نمی‌شود؟', answer: 'خیر. اگر ارزش کالاها یا خدمات برابر نباشد، طرفین می‌توانند مابه‌التفاوت را طبق قرارداد به شکل مورد توافق تسویه کنند.' },
+  { question: 'چه کالاهایی قابلیت تهاتر دارند؟', answer: 'مواد اولیه، محصولات کشاورزی، مصالح ساختمانی، ماشین‌آلات، قطعات صنعتی، مواد معدنی و کالاهای مصرفی می‌توانند با توجه به نیاز طرفین، ارزش‌گذاری، قابلیت تحویل و مقررات مربوط موضوع پیشنهاد تهاتر باشند.' },
+  { question: 'آیا تهاتر باعث معافیت گمرکی یا مالیاتی می‌شود؟', answer: 'خیر. تهاتر به‌خودی‌خود موجب معافیت از مقررات گمرکی، مالیاتی، ارزی یا مجوزهای قانونی نمی‌شود و هر معامله باید مطابق الزامات مربوط انجام شود.' },
+  { question: 'چگونه درخواست تهاتر خود را در کوتاژیار ثبت کنم؟', answer: 'در صفحه تهاتر کوتاژیار، کالای قابل ارائه، کالای موردنیاز، مقدار، مشخصات کیفی، محل تحویل و شرایط پیشنهادی را ثبت کنید تا امکان بررسی و پیگیری فرصت‌های مرتبط فراهم شود.' },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  author: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+  publisher: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' },
+  inLanguage: 'fa-IR',
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'صفحه اصلی', item: 'https://kotajyar.ir/' },
+    { '@type': 'ListItem', position: 2, name: 'مرکز دانش', item: 'https://kotajyar.ir/knowledge/' },
+    { '@type': 'ListItem', position: 3, name: 'تهاتر کالا به کالا', item: articleUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  })),
+};
+---
+
+<Layout title={title} description={description} pathname="/knowledge/barter-trade/">
+  <Fragment slot="head">
+    <link rel="canonical" href={articleUrl} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={articleUrl} />
+    <meta property="og:locale" content="fa_IR" />
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <main dir="rtl" class="bg-slate-50 text-slate-800">
+    <section class="relative overflow-hidden bg-slate-950 text-white">
+      <div class="absolute inset-0 opacity-20">
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-amber-400 blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-orange-500 blur-3xl"></div>
+      </div>
+      <div class="relative mx-auto max-w-6xl px-5 py-16 md:py-24">
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-sm text-slate-300">
+          <a href="/" class="hover:text-amber-300">صفحه اصلی</a><span>/</span>
+          <a href="/knowledge/" class="hover:text-amber-300">مرکز دانش</a><span>/</span>
+          <span class="text-amber-300">تهاتر کالا به کالا</span>
+        </nav>
+        <div class="max-w-4xl">
+          <span class="mb-5 inline-flex rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-300">راهنمای تجارت و مبادله کالا</span>
+          <h1 class="mb-6 text-3xl font-black leading-tight md:text-5xl">تهاتر کالا به کالا چیست و چرا به راهکاری مهم در تجارت تبدیل شده است؟</h1>
+          <p class="mb-8 max-w-3xl text-base leading-9 text-slate-300 md:text-lg">
+            محدودیت نقدینگی، دشواری پرداخت، موجودی فروش‌نرفته و نیازهای تأمین، گاهی معامله نقدی را دشوار می‌کنند. تهاتر راهی برای مبادله ارزش اقتصادی کالاها و خدمات است؛ روشی که در صورت ارزیابی درست و توافق شفاف، می‌تواند فرصت‌های تازه‌ای برای کسب‌وکارها ایجاد کند.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/tahator-barter/" class="rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300">ثبت درخواست تهاتر کالا</a>
+            <a href="#benefits" class="rounded-xl border border-white/30 px-7 py-4 font-bold text-white transition hover:bg-white/10">آشنایی با مزایای تهاتر</a>
+          </div>
+        </div>
+        <div class="mt-12 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><div class="mb-2 text-sm text-slate-400">مدیریت منابع</div><div class="font-bold text-white">کاهش نیاز به نقدینگی</div></div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><div class="mb-2 text-sm text-slate-400">گردش موجودی</div><div class="font-bold text-white">استفاده از کالای مازاد</div></div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5"><div class="mb-2 text-sm text-slate-400">توسعه ارتباطات</div><div class="font-bold text-white">فرصت‌های همکاری تجاری</div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <article class="min-w-0 space-y-10">
+        <section>
+          <h2 class="mb-4 text-2xl font-black text-slate-900">تهاتر کالا به کالا چیست؟</h2>
+          <p class="mb-4 leading-9 text-slate-700">
+            تهاتر کالا به کالا نوعی معامله است که در آن دو شخص یا مجموعه تجاری، کالا یا خدمات خود را بدون آنکه تمام ارزش معامله الزاماً با وجه نقد پرداخت شود، با یکدیگر مبادله می‌کنند. در این روش، هر طرف چیزی را ارائه می‌دهد که برای طرف مقابل ارزش و کاربرد اقتصادی دارد.
+          </p>
+          <p class="leading-9 text-slate-700">
+            برای مثال، تولیدکننده‌ای را در نظر بگیرید که محصول قابل عرضه دارد اما برای ادامه فعالیت به مواد اولیه یا بسته‌بندی نیازمند است. اگر مجموعه دیگری به محصول او نیاز داشته باشد و کالای موردنیاز تولیدکننده را در اختیار داشته باشد، می‌توانند درباره مبادله مستقیم یا تهاتر همراه با پرداخت مابه‌التفاوت توافق کنند.
+          </p>
+          <p class="mt-4 rounded-xl bg-amber-50 p-4 text-sm leading-8 text-amber-900">
+            نکته مهم: تهاتر الزاماً به معنای مبادله دو کالای هم‌ارزش و بدون پول نیست. ارزش‌گذاری، شرایط تحویل و نحوه تسویه اختلاف ارزش باید پیش از معامله روشن شود.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">چرا راهکار تهاتر کالا به کالا ایجاد شد؟</h2>
+          <p class="mb-5 leading-9 text-slate-700">
+            مبادله کالا قدمتی طولانی دارد؛ اما در تجارت امروز نیز نیاز به آن از بین نرفته است. ساختار پیچیده زنجیره تأمین، فشار بر سرمایه در گردش، نوسان قیمت‌ها و دشواری‌های پرداخت باعث شده‌اند شرکت‌ها در کنار خریدوفروش نقدی، روش‌های مکملی مانند تهاتر را بررسی کنند.
+          </p>
+          <div class="space-y-4">
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-extrabold text-slate-900">۱. محدودیت در پرداخت و انتقال وجه</h3>
+              <p class="text-sm leading-8 text-slate-600">در برخی معاملات، انتقال پول با هزینه، تأخیر، محدودیت بانکی یا پیچیدگی ارزی همراه است. تهاتر در معاملات واجد شرایط می‌تواند بخشی از نیاز به پرداخت نقدی را کاهش دهد؛ البته جایگزین مقررات بانکی و ارزی یا الزامات قانونی نیست.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-extrabold text-slate-900">۲. کمبود نقدینگی و فشار بر سرمایه در گردش</h3>
+              <p class="text-sm leading-8 text-slate-600">کسب‌وکار ممکن است دارایی و کالای قابل عرضه داشته باشد، اما برای خرید مواد اولیه یا تجهیزات نقدینگی کافی در اختیار نداشته باشد. مبادله بخشی از ارزش کالاهای موجود با نیازهای عملیاتی می‌تواند فشار پرداخت نقدی را کمتر کند.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-extrabold text-slate-900">۳. انباشت موجودی و کالاهای کم‌گردش</h3>
+              <p class="text-sm leading-8 text-slate-600">موجودی فروش‌نرفته هزینه انبارداری و خواب سرمایه ایجاد می‌کند. تهاتر می‌تواند راهی برای تبدیل بخشی از این موجودی به کالا یا خدمات موردنیاز باشد؛ مشروط بر اینکه ارزش و قابلیت مصرف آن به‌درستی ارزیابی شود.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-extrabold text-slate-900">۴. نوسانات قیمت و هزینه‌های معامله</h3>
+              <p class="text-sm leading-8 text-slate-600">تغییرات نرخ ارز و قیمت مواد اولیه، برنامه‌ریزی مالی را دشوار می‌کند. توافق تهاتری می‌تواند در برخی معاملات وابستگی به پرداخت کامل نقدی را کاهش دهد؛ اما ریسک تغییر قیمت و هزینه جایگزینی کالا همچنان باید در قرارداد لحاظ شود.</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 class="mb-2 font-extrabold text-slate-900">۵. نیاز به یافتن بازار و مسیر تأمین جدید</h3>
+              <p class="text-sm leading-8 text-slate-600">گاهی کالای یک مجموعه برای مجموعه‌ای دیگر ارزشمند است، حتی اگر فروش آن در بازار فعلی دشوار باشد. تهاتر امکان شناسایی نیازهای مکمل و شکل‌گیری ارتباطات تازه میان تولیدکنندگان، تأمین‌کنندگان و بازرگانان را فراهم می‌کند.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="benefits">
+          <h2 class="mb-5 text-2xl font-black text-slate-900">مهم‌ترین فواید تهاتر کالا برای بازرگانان و تولیدکنندگان</h2>
+          <p class="mb-5 leading-9 text-slate-700">اگر طرف معامله معتبر باشد و ارزش‌گذاری و تعهدات به‌روشنی تعیین شوند، تهاتر می‌تواند مزایای عملی زیر را برای کسب‌وکار ایجاد کند:</p>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-2xl border border-amber-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">کاهش نیاز به وجه نقد</h3><p class="text-sm leading-8 text-slate-600">استفاده از کالا یا خدمات قابل عرضه برای تأمین بخشی از نیازهای مجموعه، بدون پرداخت تمام مبلغ معامله به‌صورت نقدی.</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">مدیریت بهتر موجودی انبار</h3><p class="text-sm leading-8 text-slate-600">تبدیل کالاهای مازاد یا کم‌گردش به اقلامی که در فعالیت روزمره یا زنجیره تأمین کاربرد بیشتری دارند.</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">استفاده مؤثرتر از ظرفیت دارایی‌ها</h3><p class="text-sm leading-8 text-slate-600">به‌کارگیری ارزش اقتصادی محصولات موجود به‌جای راکد ماندن آن‌ها و کمک به گردش منابع در کسب‌وکار.</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">ایجاد ارتباطات تجاری جدید</h3><p class="text-sm leading-8 text-slate-600">آشنایی با مجموعه‌هایی که نیازهای مکمل دارند و امکان تبدیل یک مبادله موردی به همکاری تأمین مستمر را بررسی می‌کنند.</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">انعطاف در ساختار توافق</h3><p class="text-sm leading-8 text-slate-600">امکان توافق درباره نوع و مقدار کالا، زمان تحویل، محل تحویل، شیوه بازرسی و تسویه مابه‌التفاوت.</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-5"><h3 class="mb-2 font-extrabold text-slate-900">توسعه فرصت‌های تجاری</h3><p class="text-sm leading-8 text-slate-600">بررسی مبادله در زنجیره‌های تأمین داخلی و خارجی، با رعایت مقررات صادرات، واردات، گمرک و ارز.</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">چه کالاهایی را می‌توان تهاتر کرد؟</h2>
+          <p class="mb-5 leading-9 text-slate-700">نوع کالا به نیاز طرفین، امکان ارزش‌گذاری، قابلیت تحویل و مقررات مربوط بستگی دارد. گروه‌های زیر می‌توانند موضوع پیشنهاد تهاتر باشند:</p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            {[
+              ['مواد اولیه و محصولات پتروشیمی', 'مواد پایه، مواد شیمیایی مجاز و اقلام موردنیاز صنایع'],
+              ['محصولات کشاورزی و غذایی', 'محصولات زراعی، باغی و مواد غذایی با مشخصات قابل ارزیابی'],
+              ['مصالح و تجهیزات ساختمانی', 'مصالح مصرفی، تجهیزات و اقلام پروژه‌های عمرانی'],
+              ['ماشین‌آلات و قطعات صنعتی', 'تجهیزات، قطعات یدکی و ماشین‌آلات قابل انتقال'],
+              ['مواد معدنی و فلزات', 'مواد معدنی و محصولات فلزی با عیار و مشخصات روشن'],
+              ['کالاهای تولیدی و مصرفی', 'محصولات کارخانه‌ای، کالاهای عمده و اقلام موردنیاز توزیع‌کنندگان'],
+            ].map(([heading, detail]) => (
+              <div class="rounded-xl border border-slate-200 bg-white p-4">
+                <h3 class="mb-1 font-bold text-slate-900">{heading}</h3>
+                <p class="text-sm leading-7 text-slate-600">{detail}</p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-4 leading-9 text-slate-700">برای مثال، یک تولیدکننده ممکن است محصول نهایی خود را در برابر مواد بسته‌بندی یا مواد اولیه مبادله کند. همچنین یک شرکت پیمانکاری می‌تواند درباره تهاتر بخشی از مصالح موردنیاز پروژه با محصولات یا خدمات قابل ارائه خود مذاکره کند. امکان هر معامله باید جداگانه بررسی شود و درج کالا در یک فهرست به معنای وجود خریدار یا تأیید معامله نیست.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">مراحل انجام یک معامله تهاتری موفق</h2>
+          <div class="space-y-4">
+            {[
+              ['۱', 'نیاز و کالای قابل عرضه را مشخص کنید', 'نوع کالا، مقدار، کیفیت، محل نگهداری و کالای موردنیاز خود را دقیق بنویسید.'],
+              ['۲', 'مشخصات فنی و ارزش را ارزیابی کنید', 'گرید، استاندارد، تاریخ تولید یا انقضا، وضعیت بسته‌بندی و قیمت قابل استناد را تعیین کنید.'],
+              ['۳', 'طرف معامله را راستی‌آزمایی کنید', 'هویت، مالکیت کالا، توان تحویل، سوابق تجاری و مجوزهای مرتبط را بررسی کنید.'],
+              ['۴', 'شرایط مبادله را مکتوب کنید', 'زمان و محل تحویل، روش بازرسی، مسئولیت حمل، ضمانت اجرا و تسویه اختلاف ارزش را در قرارداد بیاورید.'],
+              ['۵', 'الزامات قانونی و اسناد را بررسی کنید', 'در معاملات مشمول، مقررات مالیاتی، گمرکی، ارزی، استاندارد و مجوزهای لازم را رعایت کنید.'],
+              ['۶', 'تحویل و تسویه را مستند انجام دهید', 'تحویل هر دو طرف را با اسناد و صورت‌جلسه قابل پیگیری ثبت کنید.'],
+            ].map(([number, heading, detail]) => (
+              <div class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-900 font-black text-amber-300">{number}</div>
+                <div><h3 class="mb-1 font-extrabold text-slate-900">{heading}</h3><p class="text-sm leading-8 text-slate-600">{detail}</p></div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-5 text-2xl font-black text-slate-900">ریسک‌های تهاتر و نکاتی که نباید نادیده بگیرید</h2>
+          <p class="mb-4 leading-9 text-slate-700">تهاتر در کنار مزایا، ریسک‌هایی هم دارد. اختلاف در ارزش‌گذاری، تفاوت کیفیت واقعی با نمونه، تأخیر در تحویل، دشواری فروش مجدد کالا و ابهام در مسئولیت هزینه‌ها می‌توانند به اختلاف منجر شوند.</p>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+            <ul class="space-y-2 text-sm leading-8 text-amber-950">
+              <li>• قیمت هر دو کالا را با معیار و تاریخ مشخص ارزیابی کنید.</li>
+              <li>• نمونه، مشخصات فنی و معیار پذیرش کالا را در قرارداد ثبت کنید.</li>
+              <li>• مالکیت و امکان قانونی انتقال کالا را احراز کنید.</li>
+              <li>• هزینه حمل، بیمه، بارگیری، انبارداری و مالیات را تعیین تکلیف کنید.</li>
+              <li>• برای تأخیر، مغایرت، عدم تحویل و فسخ قرارداد ضمانت اجرا در نظر بگیرید.</li>
+            </ul>
+          </div>
+          <p class="mt-4 leading-9 text-slate-700">در تهاتر بین‌المللی، علاوه بر قرارداد، طبقه‌بندی تعرفه‌ای، مجوزهای صادرات و واردات، محدودیت‌های تجاری، تشریفات گمرکی و مقررات ارزی باید متناسب با طرفین و مسیر معامله بررسی شوند. تهاتر به‌تنهایی هیچ‌یک از این الزامات را حذف نمی‌کند.</p>
+        </section>
+
+        <section class="overflow-hidden rounded-3xl bg-slate-900 p-7 text-white md:p-9">
+          <div class="mb-3 text-sm font-bold text-amber-300">بستر معرفی درخواست‌های تهاتر</div>
+          <h2 class="mb-4 text-2xl font-black">چرا درخواست تهاتر خود را در کوتاژیار ثبت کنید؟</h2>
+          <p class="mb-6 leading-9 text-slate-300">یکی از چالش‌های اصلی تهاتر، پیدا کردن مجموعه‌ای است که به کالای پیشنهادی شما نیاز داشته باشد و در مقابل، کالای موردنیازتان را ارائه کند. کوتاژیار بستری برای معرفی شفاف درخواست‌های تجاری و تهاتری فراهم می‌کند تا صاحبان کالا بتوانند پیشنهاد خود را مطرح و فرصت‌های مرتبط را پیگیری کنند.</p>
+          <ul class="mb-7 grid gap-3 text-sm leading-8 text-slate-200 sm:grid-cols-2">
+            <li>✓ معرفی کالای قابل تهاتر و مشخصات آن</li>
+            <li>✓ اعلام کالای موردنیاز و شرایط پیشنهادی</li>
+            <li>✓ درج مقدار، کیفیت و محل تحویل</li>
+            <li>✓ بررسی و پیگیری پیشنهادهای مرتبط</li>
+          </ul>
+          <a href="/tahator-barter/" class="inline-flex rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300">ثبت درخواست تهاتر در کوتاژیار</a>
+        </section>
+
+        <section id="faq">
+          <h2 class="mb-6 text-2xl font-black text-slate-900">پرسش‌های متداول درباره تهاتر کالا به کالا</h2>
+          <div class="space-y-3">
+            {faqs.map((faq) => (
+              <details class="group rounded-2xl border border-slate-200 bg-white p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-slate-900">
+                  <span>{faq.question}</span><span class="text-xl text-cyan-700 transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-4 border-t border-slate-100 pt-4 text-sm leading-8 text-slate-600">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 class="mb-4 text-xl font-black text-slate-900">صفحات مرتبط در کوتاژیار</h2>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <a href="/tahator-barter/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">صفحه تهاتر و ثبت درخواست</a>
+            <a href="/knowledge/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">مرکز دانش تجارت بین‌الملل</a>
+            <a href="/request/export/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">ثبت درخواست صادرات کالا</a>
+            <a href="/business-services/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">خدمات بازرگانی کوتاژیار</a>
+          </div>
+        </section>
+
+        <p class="text-xs leading-7 text-slate-500">سلب مسئولیت: این مطلب با هدف اطلاع‌رسانی تجاری تهیه شده و به‌منزله تضمین انجام معامله، وجود خریدار یا فروشنده، تأیید اعتبار طرفین یا اعلام معافیت قانونی نیست. شرایط هر معامله باید مستقلاً بررسی و مستند شود.</p>
+      </article>
+
+      <aside class="space-y-5">
+        <div class="sticky top-6 space-y-5">
+          <div class="rounded-2xl border border-slate-200 bg-white p-6">
+            <h2 class="mb-4 text-lg font-black text-slate-900">برای ثبت درخواست چه اطلاعاتی آماده کنید؟</h2>
+            <ul class="space-y-3 text-sm leading-7 text-slate-600">
+              <li>• نام و مشخصات کالای قابل عرضه</li>
+              <li>• مقدار و کیفیت یا گرید</li>
+              <li>• کالای موردنیاز در مقابل</li>
+              <li>• ارزش پیشنهادی و مابه‌التفاوت احتمالی</li>
+              <li>• محل و زمان تحویل</li>
+              <li>• مدارک و تصاویر کالا</li>
+            </ul>
+            <a href="/tahator-barter/" class="mt-6 block rounded-xl bg-emerald-600 px-5 py-3 text-center font-bold text-white transition hover:bg-emerald-700">ثبت درخواست تهاتر</a>
+          </div>
+          <div class="rounded-2xl bg-slate-900 p-6 text-white">
+            <div class="mb-3 text-sm font-bold text-amber-300">کوتاژیار</div>
+            <h2 class="mb-3 text-lg font-black">ارتباط میان صاحبان کالا و متقاضیان</h2>
+            <p class="mb-5 text-sm leading-7 text-slate-300">درخواست خود را با مشخصات روشن معرفی کنید و امکان همکاری تجاری را بررسی کنید.</p>
+            <a href="/" class="font-bold text-amber-300 hover:text-amber-200">آشنایی با خدمات کوتاژیار ←</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</Layout>
