@@ -5,7 +5,7 @@ const title = 'صادرات انواع نوشیدنی مجاز | HS Code، شر�
 const description =
   'صادرات نوشیدنی‌های مجاز شامل آب معدنی، آبمیوه، نوشابه، ماءالشعیر، نوشیدنی‌های گیاهی و سایر محصولات غیرالکلی؛ بررسی HS Code، استاندارد، مجوزها، بسته‌بندی و شرایط صادرات با کوتاژیار.';
 
-const articleUrl = 'https://kotajyar.ir/knowledge/beverage-export/';
+const articleUrl = 'https://kotajyar.ir/knowledge/beverage-export';
 const whatsapp = 'https://wa.me/989143403431';
 
 const faqs = [
@@ -75,14 +75,8 @@ const beverageGroups = [
 ];
 ---
 
-<Layout title={title} description={description} pathname="/knowledge/beverage-export/">
+<Layout title={title} description={description} pathname="/knowledge/beverage-export/" ogType="article">
   <Fragment slot="head">
-    <link rel="canonical" href={articleUrl} />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={articleUrl} />
-    <meta property="og:locale" content="fa_IR" />
 
     <script
       type="application/ld+json"
