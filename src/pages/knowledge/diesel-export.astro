@@ -3,9 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 
 const title = 'صادرات گازوئیل | خرید، تأمین و شرایط صادرات سوخت';
 const description =
-  'راهنمای صادرات گازوئیل؛ بررسی مشخصات فنی، میزان گوگرد، استانداردها، مدارک صادرات، شرایط تأمین، حمل‌ونقل و استعلام قیمت گازوئیل صادراتی از طریق کوتاژیار.';
-
-const whatsapp = 'https://wa.me/989143403431';
+  'راهنمای صادرات گازوئیل؛ بررسی مشخصات فنی، میزان گوگرد، استانداردها، مدارک صادرات، شرایط تأمین، حمل‌ونقل و بررسی اولیه درخواست صادرات گازوئیل در کوتاژیار.';
 
 const articleUrl = 'https://kotajyar.ir/knowledge/diesel-export/';
 
@@ -36,7 +34,7 @@ const faqs = [
       'گازوئیل معمولاً در خانواده تعرفه‌ای 2710 طبقه‌بندی می‌شود؛ اما تعیین ردیف دقیق به ترکیب محصول، ویژگی‌های فنی، میزان گوگرد و ساختار تعرفه کشور مربوط بستگی دارد. کد نهایی باید پیش از اظهار گمرکی از مرجع رسمی استعلام شود.',
   },
   {
-    question: 'چگونه درخواست خرید یا صادرات گازوئیل ثبت کنیم؟',
+    question: 'چگونه چگونه درخواست صادرات گازوئیل ثبت کنیم؟',
     answer:
       'کشور مقصد، حجم سفارش، مشخصات فنی و شرایط تحویل موردنظر را برای کوتاژیار ارسال کنید تا امکان بررسی درخواست و مراحل بعدی مشخص شود.',
   },
@@ -151,10 +149,8 @@ const faqSchema = {
 
           <div class="flex flex-wrap gap-3">
             <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300"
+              href="/request/export/"
+                            class="rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300"
             >
               استعلام تأمین و صادرات گازوئیل
             </a>
@@ -446,12 +442,12 @@ const faqSchema = {
           </p>
 
           <a
-            href={whatsapp}
+            href="/request/export/"
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 transition hover:bg-amber-300"
           >
-            ارسال درخواست در واتساپ
+            ثبت درخواست صادرات
           </a>
         </section>
 
@@ -494,6 +490,15 @@ const faqSchema = {
             <a href="/knowledge/sodium-sulfate-export/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
               صادرات سولفات سدیم
             </a>
+            <a href="/knowledge/diesel-export-destinations/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              کشورهای هدف صادرات گازوئیل
+            </a>
+            <a href="/knowledge/diesel-export-afghanistan/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              صادرات گازوئیل به افغانستان
+            </a>
+            <a href="/knowledge/diesel-export-pakistan/" class="rounded-xl bg-slate-50 p-4 font-bold text-cyan-800 hover:bg-cyan-50">
+              صادرات گازوئیل به پاکستان
+            </a>
           </div>
         </section>
 
@@ -522,10 +527,8 @@ const faqSchema = {
               <li>• شرایط پرداخت پیشنهادی</li>
             </ul>
             <a
-              href={whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-6 block rounded-xl bg-emerald-600 px-5 py-3 text-center font-bold text-white transition hover:bg-emerald-700"
+              href="/request/export/"
+                            class="mt-6 block rounded-xl bg-emerald-600 px-5 py-3 text-center font-bold text-white transition hover:bg-emerald-700"
             >
               ارسال مشخصات سفارش
             </a>

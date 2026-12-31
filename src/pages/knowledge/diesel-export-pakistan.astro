@@ -1,0 +1,73 @@
+---
+import Layout from '@/layouts/Layout.astro';
+
+const title = 'صادرات گازوئیل به پاکستان از ایران | بررسی بازار و شرایط صادرات';
+const description = 'بررسی بازار صادرات گازوئیل ایران به پاکستان؛ سابقه تجارت سوخت مرزی، مشخصات فنی، میزان گوگرد، الزامات خریدار، اسناد و کنترل قانونی معامله.';
+const url = 'https://kotajyar.ir/knowledge/diesel-export-pakistan/';
+const faqs = [
+  { question: 'آیا سابقه صادرات گازوئیل از ایران به پاکستان وجود دارد؟', answer: 'گزارش‌های صنعتی و رسانه‌ای در سال‌های گذشته از صادرات یا انتقال گازوئیل ایران به پاکستان و دیگر کشورهای همسایه نام برده‌اند. این گزارش‌ها تاریخی هستند و وضعیت جاری تجارت باید جداگانه بررسی شود.' },
+  { question: 'برای استعلام گازوئیل صادراتی به پاکستان چه اطلاعاتی لازم است؟', answer: 'حجم، مشخصات فنی و حداکثر گوگرد، محل تحویل، برنامه زمانی، اطلاعات حقوقی خریدار و اسناد و مجوزهای لازم باید مشخص شوند.' },
+  { question: 'چگونه قیمت گازوئیل صادراتی برای پاکستان محاسبه می‌شود؟', answer: 'قیمت نهایی به مشخصات محصول، مقدار، محل تحویل، هزینه‌های مجاز حمل و بیمه، شرایط پرداخت و امکان قانونی معامله بستگی دارد.' },
+  { question: 'آیا ثبت درخواست به معنی امکان قطعی صادرات است؟', answer: 'خیر. درخواست فقط برای بررسی اولیه است و هرگونه عرضه یا معامله به تأیید مجوزها، مقررات جاری و کنترل طرف‌های معامله وابسته است.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, author: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' }, publisher: { '@type': 'Organization', name: 'کوتاژیار', url: 'https://kotajyar.ir/' }, inLanguage: 'fa-IR' };
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })) };
+---
+<Layout title={title} description={description} pathname="/knowledge/diesel-export-pakistan/">
+  <Fragment slot="head">
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+  <main dir="rtl" class="bg-slate-50 text-slate-800">
+    <section class="bg-slate-950 text-white"><div class="mx-auto max-w-5xl px-5 py-16 md:py-20">
+      <nav class="mb-5 text-sm text-slate-300"><a href="/">صفحه اصلی</a> / <a href="/knowledge/">مرکز دانش</a> / <a href="/knowledge/diesel-export/">صادرات گازوئیل</a> / پاکستان</nav>
+      <span class="rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-sm font-bold text-amber-300">بررسی بازار منطقه‌ای</span>
+      <h1 class="mt-6 text-3xl font-black leading-tight md:text-5xl">صادرات گازوئیل ایران به پاکستان؛ بازار و الزامات معامله</h1>
+      <p class="mt-6 max-w-3xl text-base leading-9 text-slate-300 md:text-lg">پاکستان به دلیل هم‌مرزی با ایران و پیوندهای تجاری مناطق مرزی، بازاری قابل بررسی برای درخواست‌های خرید سوخت است. گزارش‌های تاریخی از تجارت گازوئیل میان ایران و کشورهای همسایه از جمله پاکستان یاد کرده‌اند؛ با این حال، تقاضای فعلی و امکان صادرات باید با داده‌های روز و مقررات رسمی تطبیق داده شود.</p>
+      <a href="/request/export/" class="mt-8 inline-flex rounded-xl bg-amber-400 px-7 py-4 font-extrabold text-slate-950 hover:bg-amber-300">ثبت درخواست صادرات گازوئیل</a>
+    </div></section>
+    <div class="mx-auto max-w-5xl space-y-10 px-5 py-12">
+      <section class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
+        <h2 class="text-xl font-black text-slate-900">سابقه بازار؛ نه ادعای تقاضای قطعی امروز</h2>
+        <p class="mt-3 leading-9 text-slate-700">گزارش رویترز در ژانویه ۲۰۲۰ برآوردهای FGE را درباره انتقال گازوئیل ایران به کشورهای همسایه از جمله پاکستان، افغانستان و عراق نقل کرده است. این منبع برای اثبات سابقه تاریخی تجارت مفید است، اما آمار روزآمد واردات پاکستان یا وجود خریدار فعال در حال حاضر را ثابت نمی‌کند.</p>
+        <a class="mt-3 inline-block font-bold text-cyan-800 underline" href="https://www.investing.com/news/commodities-news/defying-us-sanctions-iran-boosts-gasoil-sales-to-neighbors-2061077" target="_blank" rel="noopener noreferrer">مشاهده گزارش رویترز درباره فروش گازوئیل به کشورهای همسایه</a>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-slate-900">کلیدواژه‌های لانگ‌تیل صادرات گازوئیل به پاکستان</h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {['صادرات گازوئیل ایران به پاکستان','خرید عمده گازوئیل از ایران برای پاکستان','تأمین سوخت دیزل برای واردکنندگان پاکستان','قیمت گازوئیل صادراتی ایران به پاکستان','گازوئیل کم‌گوگرد ایران برای پاکستان','شرایط صادرات گازوئیل به پاکستان','فروش عمده گازوئیل به شرکت‌های پاکستانی','مدارک خرید و واردات گازوئیل در پاکستان'].map((item) => <li class="rounded-xl border border-slate-200 bg-white p-4 font-semibold text-slate-700">{item}</li>)}
+        </ul>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-slate-900">چک‌لیست استعلام خریدار پاکستانی</h2>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          {[
+            ['مشخصات کالا','گازوئیل موردنیاز، استاندارد مرجع، گوگرد و گواهی آنالیز'],
+            ['مقدار و تناوب','تناژ هر محموله و حجم ماهانه یا سالانه مورد درخواست'],
+            ['مقصد و تحویل','محل تحویل نهایی و شرایط حمل مورد تأیید'],
+            ['مشخصات خریدار','نام حقوقی، ثبت شرکت، ذی‌نفع نهایی و مجوزهای وارداتی'],
+            ['پرداخت','ارز و روش پرداخت مجاز و قابل راستی‌آزمایی'],
+            ['اسناد','مدارک مبدأ، کیفیت، حمل و گمرک متناسب با مقررات دو کشور'],
+          ].map(([h,d]) => <div class="rounded-xl border border-slate-200 bg-white p-5"><h3 class="font-extrabold">{h}</h3><p class="mt-2 text-sm leading-8 text-slate-600">{d}</p></div>)}
+        </div>
+      </section>
+      <section>
+        <h2 class="text-2xl font-black text-slate-900">کنترل مقررات و ریسک معامله</h2>
+        <p class="mt-4 leading-9 text-slate-700">معامله فرآورده نفتی با مبدأ ایران ممکن است مشمول محدودیت‌های صادراتی و تحریمی باشد. وضعیت خریدار، مالک نهایی، بانک‌ها، بیمه، حمل‌کنندگان، مبدأ و مقصد باید پیش از هرگونه تعهد از نظر قوانین قابل اعمال بررسی شود. این محتوا هیچ توصیه‌ای برای پنهان‌سازی مبدأ یا دور زدن تحریم‌ها ارائه نمی‌کند.</p>
+      </section>
+      <section class="rounded-3xl bg-slate-900 p-7 text-white">
+        <h2 class="text-2xl font-black">ثبت درخواست خرید یا صادرات گازوئیل به پاکستان</h2>
+        <p class="mt-3 leading-8 text-slate-300">مشخصات محصول، حجم، مقصد و اطلاعات شرکت خریدار را برای بررسی اولیه از طریق فرم صادرات ارسال کنید. ارسال درخواست، تعهدی برای تأمین یا انجام معامله ایجاد نمی‌کند.</p>
+        <a href="/request/export/" class="mt-5 inline-flex rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950">فرم درخواست صادرات</a>
+      </section>
+      <section><h2 class="mb-4 text-xl font-black">پرسش‌های متداول</h2><div class="space-y-3">{faqs.map((f) => <details class="rounded-xl border border-slate-200 bg-white p-5"><summary class="cursor-pointer font-bold">{f.question}</summary><p class="mt-3 leading-8 text-slate-600">{f.answer}</p></details>)}</div></section>
+      <p class="text-xs leading-7 text-slate-500">این صفحه محتوای اطلاع‌رسانی درباره بازار و سوابق تاریخی دارد؛ داده‌های تاریخی جایگزین بررسی تقاضای فعلی، مقررات روز و مجوزهای لازم نیستند. کوتاژیار موجودی، قیمت یا امکان قطعی معامله را تضمین نمی‌کند.</p>
+      <a href="/knowledge/diesel-export-destinations/" class="font-bold text-cyan-800 underline">مشاهده سایر بازارهای هدف صادرات گازوئیل</a>
+    </div>
+  </main>
+</Layout>
