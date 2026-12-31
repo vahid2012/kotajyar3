@@ -6,7 +6,7 @@ type Listing = {
   id: string; title: string; category: string; description: string;
   offered_quantity: number | null; offered_unit: string | null;
   wanted_items: string; estimated_value_toman: number | null;
-  province: string; city: string; images: string[]; created_at: string;
+  province: string; city: string; created_at: string;
 };
 const number = (n: number) => n.toLocaleString('fa-IR');
 const field = 'w-full rounded-xl border border-input bg-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-primary/15';
@@ -23,7 +23,7 @@ export default function BarterListingsBrowser() {
     setLoading(true); setError('');
     if (!supabaseConfigured) { setError('اتصال پایگاه داده تنظیم نشده است.'); setLoading(false); return; }
     const { data, error } = await supabase.from('barter_listings')
-      .select('id,title,category,description,offered_quantity,offered_unit,wanted_items,estimated_value_toman,province,city,images,created_at')
+      .select('id,title,category,description,offered_quantity,offered_unit,wanted_items,estimated_value_toman,province,city,created_at')
       .eq('status','active').order('created_at',{ascending:false}).limit(100);
     if (error) setError('دریافت آگهی‌ها ناموفق بود. لطفاً بعداً تلاش کنید.');
     else setItems((data || []) as Listing[]);
@@ -47,9 +47,8 @@ export default function BarterListingsBrowser() {
     </div>
     {loading && <p className="py-10 text-center text-muted-foreground">در حال دریافت پیشنهادها...</p>}
     {error && <div className="rounded-xl bg-red-50 p-5 text-center text-sm text-red-700">{error}<button onClick={load} className="mr-3 inline-flex items-center gap-1 font-bold"><RefreshCw className="h-4 w-4" />تلاش دوباره</button></div>}
-    {!loading && !error && shown.length === 0 && <div className="rounded-2xl border border-dashed p-10 text-center"><h3 className="font-bold text-navy-900">هنوز آگهی تأییدشده‌ای وجود ندارد</h3><p className="mt-2 text-sm text-muted-foreground">پس از ثبت و تأیید پیشنهادها، تصاویر و جزئیات آن‌ها در این بخش نمایش داده می‌شود.</p></div>}
+    {!loading && !error && shown.length === 0 && <div className="rounded-2xl border border-dashed p-10 text-center"><h3 className="font-bold text-navy-900">هنوز آگهی تأییدشده‌ای وجود ندارد</h3><p className="mt-2 text-sm text-muted-foreground">پس از ثبت و تأیید پیشنهادها، جزئیات آن‌ها در این بخش نمایش داده می‌شود.</p></div>}
     {!loading && !error && shown.length > 0 && <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">{shown.map(item=><article key={item.id} className="overflow-hidden rounded-2xl border border-navy-100 bg-white shadow-sm">
-      {item.images?.length ? <div className="grid aspect-[16/9] grid-cols-2 gap-1 overflow-hidden bg-navy-50">{item.images.slice(0,4).map((src,i)=><img key={src} src={src} alt={item.title+' - تصویر '+(i+1)} loading="lazy" className={'h-full min-h-0 w-full object-cover '+(item.images.length===1?'col-span-2':'')} />)}</div> : <div className="flex aspect-[16/9] items-center justify-center bg-navy-50 text-sm text-muted-foreground">تصویری ثبت نشده است</div>}
       <div className="space-y-3 p-5"><div className="flex items-center justify-between gap-2"><span className="rounded-full bg-gold-50 px-3 py-1 text-xs font-bold text-gold-800">{item.category}</span><span className="flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3.5 w-3.5" />{item.city}، {item.province}</span></div>
         <h3 className="text-lg font-bold text-navy-900">{item.title}</h3><p className="text-sm leading-7 text-foreground/75">{item.description}</p>
         {item.offered_quantity && <p className="text-sm"><b>مقدار قابل عرضه:</b> {number(item.offered_quantity)} {item.offered_unit || ''}</p>}
