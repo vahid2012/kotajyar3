@@ -33,7 +33,7 @@ ALTER TABLE public.barter_listing_contacts ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public can read active barter listings" ON public.barter_listings;
 CREATE POLICY "Public can read active barter listings"
 ON public.barter_listings FOR SELECT TO anon, authenticated
-USING (status = 'active' OR (auth.role() = 'authenticated' AND public.is_kotajyar_admin()));
+USING (status = 'active' OR ((SELECT auth.role()) = 'authenticated' AND (SELECT public.is_kotajyar_admin())));
 
 DROP POLICY IF EXISTS "Visitors can submit pending barter listings" ON public.barter_listings;
 CREATE POLICY "Visitors can submit pending barter listings"
@@ -43,12 +43,13 @@ WITH CHECK (status = 'pending' AND country = 'ایران');
 DROP POLICY IF EXISTS "Admins manage barter listings" ON public.barter_listings;
 CREATE POLICY "Admins manage barter listings"
 ON public.barter_listings FOR ALL TO authenticated
-USING (public.is_kotajyar_admin())
-WITH CHECK (public.is_kotajyar_admin());
+USING ((SELECT public.is_kotajyar_admin()))
+WITH CHECK ((SELECT public.is_kotajyar_admin()));
 
 CREATE OR REPLACE FUNCTION public.is_pending_barter_listing(p_listing_id uuid)
 RETURNS boolean
 LANGUAGE sql
+STABLE
 SECURITY DEFINER
 SET search_path = ''
 AS 'SELECT EXISTS (SELECT 1 FROM public.barter_listings l WHERE l.id = p_listing_id AND l.status = ''pending'')';
@@ -58,18 +59,18 @@ GRANT EXECUTE ON FUNCTION public.is_pending_barter_listing(uuid) TO anon, authen
 DROP POLICY IF EXISTS "Visitors can submit private barter contacts" ON public.barter_listing_contacts;
 CREATE POLICY "Visitors can submit private barter contacts"
 ON public.barter_listing_contacts FOR INSERT TO anon, authenticated
-WITH CHECK (public.is_pending_barter_listing(listing_id));
+WITH CHECK ((SELECT public.is_pending_barter_listing(listing_id)));
 
 DROP POLICY IF EXISTS "Admins can read private barter contacts" ON public.barter_listing_contacts;
 CREATE POLICY "Admins can read private barter contacts"
 ON public.barter_listing_contacts FOR SELECT TO authenticated
-USING (public.is_kotajyar_admin());
+USING ((SELECT public.is_kotajyar_admin()));
 
 DROP POLICY IF EXISTS "Admins manage private barter contacts" ON public.barter_listing_contacts;
 CREATE POLICY "Admins manage private barter contacts"
 ON public.barter_listing_contacts FOR ALL TO authenticated
-USING (public.is_kotajyar_admin())
-WITH CHECK (public.is_kotajyar_admin());
+USING ((SELECT public.is_kotajyar_admin()))
+WITH CHECK ((SELECT public.is_kotajyar_admin()));
 
 GRANT SELECT, INSERT ON public.barter_listings TO anon;
 GRANT SELECT, INSERT ON public.barter_listings TO authenticated;
@@ -77,8 +78,6 @@ GRANT UPDATE, DELETE ON public.barter_listings TO authenticated;
 GRANT INSERT ON public.barter_listing_contacts TO anon, authenticated;
 GRANT SELECT, UPDATE, DELETE ON public.barter_listing_contacts TO authenticated;
 
--- Public bucket: images are intentionally public once uploaded, but listing visibility
--- is still controlled by the table's moderation status.
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('barter-images', 'barter-images', true, 5242880, ARRAY['image/jpeg','image/png','image/webp'])
 ON CONFLICT (id) DO UPDATE SET
@@ -96,18 +95,12 @@ CREATE POLICY "Visitors can upload barter listing images"
 ON storage.objects FOR INSERT TO anon, authenticated
 WITH CHECK (
   bucket_id = 'barter-images'
-  AND (storage.foldername(name))[1] ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}
-
-DROP POLICY IF EXISTS "Admins can delete barter listing images" ON storage.objects;
-CREATE POLICY "Admins can delete barter listing images"
-ON storage.objects FOR DELETE TO authenticated
-USING (bucket_id = 'barter-images' AND public.is_kotajyar_admin());
-
+  AND (storage.foldername(name))[1] ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$'
   AND (storage.extension(name)) IN ('jpg','jpeg','png','webp')
-  AND public.is_pending_barter_listing(((storage.foldername(name))[1])::uuid)
+  AND (SELECT public.is_pending_barter_listing(((storage.foldername(name))[1])::uuid))
 );
 
 DROP POLICY IF EXISTS "Admins can delete barter listing images" ON storage.objects;
 CREATE POLICY "Admins can delete barter listing images"
 ON storage.objects FOR DELETE TO authenticated
-USING (bucket_id = 'barter-images' AND public.is_kotajyar_admin());
+USING (bucket_id = 'barter-images' AND (SELECT public.is_kotajyar_admin()));
