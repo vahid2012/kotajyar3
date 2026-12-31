@@ -6,6 +6,7 @@ export interface SeoProps {
   /** Optional relative path for social sharing image */
   ogImage?: string;
   noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
 const SITE_URL = 'https://kotajyar.ir';
@@ -15,6 +16,7 @@ export function buildSeo({
   pathname,
   ogImage,
   noindex,
+  ogType,
 }: SeoProps) {
   const canonical = new URL(
     pathname,
@@ -33,5 +35,6 @@ export function buildSeo({
       ? title
       : `${title} | کوتاژیار`,
     noindex: noindex ?? false,
+    ogType: ogType ?? 'website',
   };
 }
