@@ -46,15 +46,23 @@ ON public.barter_listings FOR ALL TO authenticated
 USING (public.is_kotajyar_admin())
 WITH CHECK (public.is_kotajyar_admin());
 
+CREATE OR REPLACE FUNCTION public.is_pending_barter_listing(p_listing_id uuid)
+RETURNS boolean
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = ''
+AS $
+  SELECT EXISTS (
+    SELECT 1 FROM public.barter_listings l
+    WHERE l.id = p_listing_id AND l.status = 'pending'
+  );
+$;
+GRANT EXECUTE ON FUNCTION public.is_pending_barter_listing(uuid) TO anon, authenticated;
+
 DROP POLICY IF EXISTS "Visitors can submit private barter contacts" ON public.barter_listing_contacts;
 CREATE POLICY "Visitors can submit private barter contacts"
 ON public.barter_listing_contacts FOR INSERT TO anon, authenticated
-WITH CHECK (
-  EXISTS (
-    SELECT 1 FROM public.barter_listings l
-    WHERE l.id = listing_id AND l.status = 'pending'
-  )
-);
+WITH CHECK (public.is_pending_barter_listing(listing_id));
 
 DROP POLICY IF EXISTS "Admins can read private barter contacts" ON public.barter_listing_contacts;
 CREATE POLICY "Admins can read private barter contacts"
