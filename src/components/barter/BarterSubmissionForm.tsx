@@ -37,7 +37,7 @@ export default function BarterSubmissionForm() {
     const phone = toEnglishDigits(String(form.get('phone') || '')).replace(/\s/g, '');
     try {
       if (!/^09\d{9}$/.test(phone)) throw new Error('شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
-      const listingId = crypto.randomUUID();
+      if (value && (!Number.isSafeInteger(Number(value)) || Number(value) < 0)) throw new Error('ارزش تقریبی باید عدد معتبر و کوچک‌تری باشد.');\n      const listingId = crypto.randomUUID();
       const imagePaths = files.map(file => {
         const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
         return listingId + '/' + crypto.randomUUID() + '.' + ext;
@@ -103,7 +103,7 @@ export default function BarterSubmissionForm() {
         <div className="mt-2 flex gap-2"><input name="offered_quantity" type="number" min="0.001" step="any" className={field} placeholder="مقدار" /><input name="offered_unit" maxLength={30} className={field} placeholder="واحد (تن، عدد...)" /></div>
       </label>
       <label className="block text-sm font-semibold">ارزش تقریبی کالا (تومان)
-        <input name="estimated_value_toman" inputMode="numeric" pattern="[0-9۰-۹,]*" className={field + ' mt-2'} placeholder="مثلاً ۲۵۰۰۰۰۰۰۰" />
+        <input name="estimated_value_toman" inputMode="numeric" pattern="[0-9۰-۹٠-٩,]*" className={field + ' mt-2'} placeholder="مثلاً ۲۵۰۰۰۰۰۰۰" />
       </label>
       <label className="block text-sm font-semibold">استان *
         <select name="province" required className={field + ' mt-2'}><option value="">انتخاب استان</option>{PROVINCES.map(item => <option key={item}>{item}</option>)}</select>
@@ -121,7 +121,7 @@ export default function BarterSubmissionForm() {
         <input name="contact_name" required minLength={2} maxLength={100} className={field + ' mt-2'} placeholder="نام مسئول پاسخ‌گو" />
       </label>
       <label className="block text-sm font-semibold">شماره موبایل *
-        <input name="phone" required inputMode="numeric" dir="ltr" pattern="09[0-9]{9}" maxLength={11} className={field + ' mt-2 text-left'} placeholder="09123456789" />
+        <input name="phone" required inputMode="numeric" dir="ltr" pattern="[0-9۰-۹٠-٩]{11}" maxLength={11} className={field + ' mt-2 text-left'} placeholder="09123456789" />
       </label>
     </div>
     <div>
