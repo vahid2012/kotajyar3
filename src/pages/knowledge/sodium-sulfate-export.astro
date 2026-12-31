@@ -4,7 +4,7 @@ import Layout from '@/layouts/Layout.astro';
 const title = 'صادرات سولفات سدیم | HS Code، بازارهای هدف و شرایط صادرات';
 const description =
   'راهنمای صادرات سولفات سدیم از ایران؛ بررسی HS Code 2833.11 و 2833.19، مشخصات فنی، کاربردها، مدارک صادرات، بسته‌بندی، حمل‌ونقل و روش پیدا کردن خریدار خارجی.';
-const pathname = '/knowledge/sodium-sulfate-export/';
+const pathname = '/knowledge/sodium-sulfate-export';
 
 const faqs = [
   {
@@ -98,14 +98,8 @@ const breadcrumbSchema = {
 };
 ---
 
-<Layout title={title} description={description} pathname={pathname}>
+<Layout title={title} description={description} pathname={pathname} ogType="article">
   <Fragment slot="head">
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={`https://kotajyar.ir${pathname}`} />
-    <meta property="og:locale" content="fa_IR" />
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
