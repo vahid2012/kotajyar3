@@ -1,2 +1,4 @@
-/barter/ /tahator/ 301
-/barter /tahator/ 301
+/barter/ /tahator-barter/ 301
+/barter /tahator-barter/ 301
+/tahator/ /tahator-barter/ 301
+/tahator /tahator-barter/ 301
