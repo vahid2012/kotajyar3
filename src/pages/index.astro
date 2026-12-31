@@ -364,27 +364,17 @@ const faqs = [
         description="کوتاژیار واحدی از Akay Holding است که ثبت درخواست‌های کوتاژ صادراتی و وارداتی و معرفی فرصت‌های تهاتر کالا به کالا را ساختارمند می‌کند. صادرکنندگان، واردکنندگان، خریداران و فروشندگان می‌توانند نیاز یا پیشنهاد خود را ثبت کنند تا اطلاعات آن بررسی اولیه شده و در صورت امکان، هماهنگی ارتباط تجاری پیگیری شود."
       />
 
-      <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-4">
         {[
           {
             icon: ClipboardList,
-            title: 'ثبت ساختارمند',
-            text: 'ثبت اطلاعات درخواست در فرم‌های اختصاصی صادرات و واردات.',
-          },
-          {
-            icon: FileCheck2,
-            title: 'بررسی اولیه',
-            text: 'بازبینی اطلاعات ثبت‌شده برای مشخص شدن مراحل پیگیری.',
+            title: 'ثبت درخواست‌های تجاری',
+            text: 'ثبت یکپارچه نیازهای صادراتی و وارداتی در فرم‌های اختصاصی سامانه.',
           },
           {
             icon: Handshake,
-            title: 'هماهنگی تجاری',
-            text: 'پیگیری امکان ارتباط میان متقاضیان و طرف‌های تجاری.',
-          },
-          {
-            icon: Search,
-            title: 'منبع‌یابی کالا',
-            text: 'پیگیری شناسایی محصول، تولیدکننده و تأمین‌کننده.',
+            title: 'معرفی فرصت‌های همکاری',
+            text: 'پیگیری اولیه فرصت‌های تجاری و امکان هماهنگی ارتباط میان طرف‌ها.',
           },
         ].map((item) => (
           <div class="rounded-2xl border border-navy-100 bg-white p-5 shadow-sm transition hover:border-navy-200 hover:shadow-md">
@@ -395,60 +385,6 @@ const faqs = [
             <p class="mt-1.5 text-sm leading-7 text-muted-foreground">{item.text}</p>
           </div>
         ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Sourcing services -->
-  <section class="navy-gradient relative overflow-hidden text-white">
-    <div class="container-site section-pad">
-      <SectionHeading
-        dark
-        eyebrow="خدمات منبع‌یابی"
-        title="منبع‌یابی محصولات برای صادرات و واردات"
-        description="پیدا کردن خریدار، فروشنده یا تأمین‌کننده مناسب یکی از مراحل مهم تجارت خارجی است. کوتاژیار امکان ثبت نیاز تجاری و پیگیری اولیه فرایند منبع‌یابی را فراهم می‌کند."
-      />
-
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
-            <Ship class="h-7 w-7" aria-hidden="true" />
-          </span>
-          <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای صادرات</h3>
-          <p class="mt-3 leading-8 text-navy-100/80">
-            اگر تولیدکننده یا فروشنده کالایی هستید و به دنبال بازار هدف یا خریدار بالقوه می‌گردید،
-            می‌توانید مشخصات محصول و شرایط عرضه را در سامانه ثبت کنید.
-          </p>
-          <Link
-            href="/request/export"
-            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
-          >
-            ثبت درخواست صادراتی
-            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div class="rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur transition hover:border-gold-500/40">
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-500/15 text-gold-400">
-            <Factory class="h-7 w-7" aria-hidden="true" />
-          </span>
-          <h3 class="mt-5 text-xl font-bold">منبع‌یابی برای واردات</h3>
-          <p class="mt-3 leading-8 text-navy-100/80">
-            اگر برای کسب‌وکار خود به دنبال کالای مشخص، تولیدکننده یا تأمین‌کننده خارجی هستید،
-            نیاز وارداتی و مشخصات کالا را ثبت کنید تا امکان پیگیری آن بررسی شود.
-          </p>
-          <Link
-            href="/request/import"
-            class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-gold-400 hover:text-gold-300"
-          >
-            ثبت درخواست وارداتی
-            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-
-      <div class="mt-8 text-center">
-        <Button href="/services" variant="white">مشاهده خدمات کوتاژیار</Button>
       </div>
     </div>
   </section>
@@ -509,67 +445,6 @@ const faqs = [
     </div>
   </section>
 
-  <!-- How it works -->
-  <section class="container-site section-pad">
-    <SectionHeading
-      eyebrow="فرایند کار"
-      title="همکاری با کوتاژیار در سه گام"
-      description="از ثبت اطلاعات تا پیگیری ارتباط تجاری، مراحل کار به‌صورت روشن تعریف شده‌اند."
-    />
-
-    <ol class="mt-12 grid gap-6 md:grid-cols-3">
-      {steps.map((step, i) => (
-        <li class="relative rounded-3xl border border-navy-100 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-          <span class="absolute -top-4 right-8 flex h-9 w-9 items-center justify-center rounded-full bg-gold-500 text-sm font-bold text-navy-950 shadow-md" aria-hidden="true">
-            {i + 1}
-          </span>
-          <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-navy-50 p-3 text-navy-700">
-            <step.icon class="h-7 w-7" aria-hidden="true" />
-          </span>
-          <h3 class="mt-5 text-lg font-bold text-navy-900">{step.title}</h3>
-          <p class="mt-3 text-sm leading-8 text-muted-foreground">{step.text}</p>
-        </li>
-      ))}
-    </ol>
-
-    <div class="mt-10 text-center">
-      <Button href="/how-it-works" variant="outline">مشاهده راهنمای کامل همکاری</Button>
-    </div>
-  </section>
-
-  <!-- Public requests -->
-  <section class="bg-white">
-    <div class="container-site section-pad">
-      <div class="grid items-center gap-8 rounded-3xl bg-navy-50 p-8 md:grid-cols-2 md:p-12">
-        <div>
-          <span class="text-xs font-bold text-gold-700">فرصت‌های تجاری</span>
-          <h2 class="mt-3 text-2xl font-bold leading-relaxed text-navy-950">
-            درخواست‌های کوتاژی و فرصت‌های تهاتر کالا را بررسی کنید
-          </h2>
-          <p class="mt-4 leading-8 text-foreground/70">
-            در بخش درخواست‌های کوتاژی و بازار تهاتر، فرصت‌های صادراتی، وارداتی و پیشنهادهای مبادله کالا به کالا را بررسی کنید.
-            اگر نیاز یا پیشنهاد تجاری دارید، اطلاعات آن را در سامانه ثبت کنید.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-3">
-          <Button href="/requests" variant="primary" size="lg">
-            مشاهده درخواست‌های کوتاژی
-          </Button>
-          <Button href="/request/export" variant="outline" size="lg">
-            ثبت فرصت صادراتی
-          </Button>
-          <Button href="/request/import" variant="outline" size="lg">
-            ثبت نیاز وارداتی
-          </Button>
-          <Button href="/tahator-barter/" variant="outline" size="lg">
-            مشاهده بازار تهاتر کالا به کالا
-          </Button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Trust -->
   <section class="container-site section-pad">
     <SectionHeading
@@ -606,7 +481,7 @@ const faqs = [
         description="پیش از ثبت درخواست، با مراحل فعالیت در سامانه و خدمات قابل ارائه آشنا شوید."
       />
 
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
         <Link
           href="/how-it-works"
           class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
@@ -637,20 +512,6 @@ const faqs = [
           </span>
         </Link>
 
-        <Link
-          href="/document-review"
-          class="group rounded-2xl border border-navy-100 bg-white p-6 transition hover:-translate-y-1 hover:shadow-md"
-        >
-          <FileCheck2 class="h-8 w-8 text-gold-600" aria-hidden="true" />
-          <h3 class="mt-4 font-bold text-navy-900">بررسی اولیه اسناد تجاری</h3>
-          <p class="mt-2 text-sm leading-7 text-muted-foreground">
-            درباره ثبت درخواست بررسی اولیه اسناد و اطلاعات بیشتر بدانید.
-          </p>
-          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy-700">
-            مشاهده صفحه
-            <ArrowLeft class="h-4 w-4" aria-hidden="true" />
-          </span>
-        </Link>
       </div>
     </div>
   </section>
