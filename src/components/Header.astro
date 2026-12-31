@@ -101,7 +101,7 @@ const tradeMenus = [
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
+                'site-nav-link relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors',
                 isActive(item.href)
                   ? 'text-navy-800'
                   : 'text-foreground/70 hover:bg-navy-800/5 hover:text-navy-800',
@@ -230,7 +230,7 @@ const tradeMenus = [
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'block rounded-lg px-4 py-3 text-sm font-semibold transition-colors',
+                'site-nav-link mobile-nav-link block rounded-lg px-4 py-3 text-sm font-semibold transition-colors',
                 isActive(item.href)
                   ? 'bg-navy-800/5 text-navy-800'
                   : 'text-foreground/75 hover:bg-navy-800/5 hover:text-navy-800',
@@ -318,6 +318,65 @@ const tradeMenus = [
   </div>
 </header>
 
+<style>
+  .site-nav-link::after {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.35rem;
+    left: 0.75rem;
+    height: 2px;
+    content: '';
+    background: linear-gradient(90deg, #c69a43, #e8c879);
+    border-radius: 999px;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms ease;
+  }
+
+  .site-nav-link:hover::after,
+  .site-nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav-link[aria-current='page'] {
+    background: rgb(198 154 67 / 9%);
+  }
+
+  .menu-enter {
+    animation: mobile-menu-enter 240ms cubic-bezier(.2,.8,.2,1) both;
+    transform-origin: top;
+  }
+
+  .mobile-nav-link {
+    animation: mobile-link-enter 300ms both;
+  }
+
+  .mobile-nav-link:nth-child(1) { animation-delay: 20ms; }
+  .mobile-nav-link:nth-child(2) { animation-delay: 40ms; }
+  .mobile-nav-link:nth-child(3) { animation-delay: 60ms; }
+  .mobile-nav-link:nth-child(4) { animation-delay: 80ms; }
+  .mobile-nav-link:nth-child(5) { animation-delay: 100ms; }
+
+  @keyframes mobile-menu-enter {
+    from { opacity: 0; transform: translateY(-8px) scaleY(.98); }
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+  }
+
+  @keyframes mobile-link-enter {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-nav-link::after,
+    .menu-enter,
+    .mobile-nav-link {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
 <script>
   const toggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -380,6 +439,7 @@ const tradeMenus = [
     if (!toggle || !mobileMenu || !iconOpen || !iconClose) return;
 
     mobileMenu.classList.toggle('hidden', !open);
+    mobileMenu.classList.toggle('menu-enter', open);
     iconOpen.classList.toggle('hidden', open);
     iconClose.classList.toggle('hidden', !open);
 
