@@ -51,12 +51,7 @@ RETURNS boolean
 LANGUAGE sql
 SECURITY DEFINER
 SET search_path = ''
-AS $
-  SELECT EXISTS (
-    SELECT 1 FROM public.barter_listings l
-    WHERE l.id = p_listing_id AND l.status = 'pending'
-  );
-$;
+AS 'SELECT EXISTS (SELECT 1 FROM public.barter_listings l WHERE l.id = p_listing_id AND l.status = ''pending'')';
 GRANT EXECUTE ON FUNCTION public.is_pending_barter_listing(uuid) TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Visitors can submit private barter contacts" ON public.barter_listing_contacts;
