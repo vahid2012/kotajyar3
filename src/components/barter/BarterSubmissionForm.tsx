@@ -30,12 +30,21 @@ export default function BarterSubmissionForm() {
     if (!supabaseConfigured) return setError('اتصال پایگاه داده تنظیم نشده است.');
     if (files.length > 5) return setError('حداکثر ۵ تصویر مجاز است.');
     setBusy(true);
-    const form = new FormData(event.currentTarget);
-    const value = String(form.get('estimated_value_toman') || '').replace(/[^0-9]/g, '');
-    const phone = String(form.get('phone') || '').replace(/\s/g, '');
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const toEnglishDigits = (input: string) => input.replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))).replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+    const value = toEnglishDigits(String(form.get('estimated_value_toman') || '')).replace(/[^0-9]/g, '');
+    const phone = toEnglishDigits(String(form.get('phone') || '')).replace(/\s/g, '');
     try {
       if (!/^09\d{9}$/.test(phone)) throw new Error('شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
-      const { data: listing, error: listingError } = await supabase.from('barter_listings').insert({
+      const listingId = crypto.randomUUID();
+      const imagePaths = files.map(file => {
+        const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
+        return listingId + '/' + crypto.randomUUID() + '.' + ext;
+      });
+      const imageUrls = imagePaths.map(path => supabase.storage.from('barter-images').getPublicUrl(path).data.publicUrl);
+      const { error: listingError } = await supabase.from('barter_listings').insert({
+        id: listingId,
         title: String(form.get('title')).trim(),
         category: String(form.get('category')),
         description: String(form.get('description')).trim(),
@@ -46,35 +55,27 @@ export default function BarterSubmissionForm() {
         province: String(form.get('province')),
         city: String(form.get('city')).trim(),
         country: 'ایران',
+        images: imageUrls,
         status: 'pending',
-      }).select('id').single();
-      if (listingError || !listing) throw listingError || new Error('ثبت آگهی ناموفق بود.');
+      });
+      if (listingError) throw listingError;
 
-      const uploadedUrls: string[] = [];
-      for (const file of files) {
-        const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
-        const path = listing.id + '/' + crypto.randomUUID() + '.' + ext;
-        const { error: uploadError } = await supabase.storage.from('barter-images').upload(path, file, {
-          contentType: file.type, cacheControl: '31536000', upsert: false,
+      for (let index = 0; index < files.length; index += 1) {
+        const { error: uploadError } = await supabase.storage.from('barter-images').upload(imagePaths[index], files[index], {
+          contentType: files[index].type, cacheControl: '31536000', upsert: false,
         });
         if (uploadError) throw uploadError;
-        uploadedUrls.push(supabase.storage.from('barter-images').getPublicUrl(path).data.publicUrl);
-      }
-
-      if (uploadedUrls.length) {
-        const { error: imageError } = await supabase.from('barter_listings').update({ images: uploadedUrls }).eq('id', listing.id);
-        if (imageError) throw imageError;
       }
 
       const { error: contactError } = await supabase.from('barter_listing_contacts').insert({
-        listing_id: listing.id,
+        listing_id: listingId,
         contact_name: String(form.get('contact_name')).trim(),
         phone,
       });
       if (contactError) throw contactError;
       setSuccess(true);
       setFiles([]);
-      (event.currentTarget as HTMLFormElement).reset();
+      formElement.reset();
     } catch (err) {
       console.error('Barter submission failed:', err);
       setError(err instanceof Error ? err.message : 'ثبت آگهی انجام نشد. لطفاً دوباره تلاش کنید.');
