@@ -1,0 +1,33 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import BarterSubmissionForm from '@/components/barter/BarterSubmissionForm';
+import BarterListingsBrowser from '@/components/barter/BarterListingsBrowser';
+
+const title = 'بازار تهاتر کالا در ایران | ثبت آگهی مبادله کالا و خدمات | کوتاژیار';
+const description = 'در بازار تهاتر کالا کوتاژیار، پیشنهاد مبادله کالا و خدمات را ثبت کنید، آگهی‌های تهاتر را ببینید و بر اساس استان و دسته‌بندی جستجو کنید.';
+---
+<Layout title={title} description={description} pathname="/tahator/">
+  <PageHero eyebrow="بازار مبادله داخلی" title="بازار تهاتر کالا و خدمات در ایران" description="کالای قابل عرضه یا خدمت موردنظر خود را معرفی کنید، پیشنهاد تهاتر ثبت کنید و آگهی‌های منتشرشده را بررسی کنید." breadcrumb={[{ label: 'بازار تهاتر کالا' }]} />
+  <section class="container-site section-pad">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div><h2 class="text-2xl font-bold text-navy-950">ثبت پیشنهاد تهاتر کالا</h2><p class="mt-3 mb-6 leading-8 text-muted-foreground">مشخصات کالا، مقدار، ارزش تقریبی و کالای موردنیاز را وارد کنید. اطلاعات تماس شما در آگهی عمومی نمایش داده نمی‌شود.</p><BarterSubmissionForm client:load /></div>
+      <div><h2 class="text-2xl font-bold text-navy-950">آگهی‌های تهاتر کالا</h2><p class="mt-3 mb-6 leading-8 text-muted-foreground">پیشنهادهای منتشرشده را مشاهده و بر اساس استان و دسته‌بندی جستجو کنید.</p><BarterListingsBrowser client:load /></div>
+    </div>
+  </section>
+  <section class="container-site pb-16">
+    <div class="mx-auto max-w-4xl rounded-3xl border border-navy-100 bg-white p-7 md:p-10">
+      <h2 class="text-2xl font-bold text-navy-950">تهاتر کالا چیست؟</h2>
+      <p class="mt-4 leading-8 text-muted-foreground">تهاتر یا مبادله پایاپای، روشی برای مبادله کالا یا خدمات در برابر کالا یا خدمات دیگر است. در این روش، طرفین درباره نوع کالا یا خدمت، مقدار، کیفیت، ارزش تقریبی و شرایط تحویل توافق می‌کنند. تهاتر می‌تواند برای کسب‌وکارهایی مفید باشد که کالایی برای عرضه دارند و هم‌زمان به محصول یا خدمتی دیگر نیازمندند.</p>
+      <h2 class="mt-8 text-xl font-bold text-navy-950">چطور پیشنهاد تهاتر ثبت کنیم؟</h2>
+      <p class="mt-3 leading-8 text-muted-foreground">برای ثبت آگهی، مشخصات روشن کالای قابل عرضه، مقدار و وضعیت آن، ارزش تقریبی و کالای موردنیاز را وارد کنید. درج اطلاعات دقیق‌تر به درک بهتر پیشنهاد کمک می‌کند. پیش از هر توافق، مشخصات، کیفیت، مالکیت و شرایط تحویل را مستقلاً بررسی و درباره جزئیات معامله با طرف مقابل توافق کنید.</p>
+      <h2 class="mt-8 text-xl font-bold text-navy-950">پرسش‌های متداول درباره بازار تهاتر</h2>
+      <h3 class="mt-5 font-bold text-navy-900">آیا در تهاتر حتماً باید کالا با کالا مبادله شود؟</h3>
+      <p class="mt-2 leading-8 text-muted-foreground">خیر. بسته به توافق طرفین، امکان مبادله کالا با کالا یا کالا با خدمات نیز وجود دارد.</p>
+      <h3 class="mt-5 font-bold text-navy-900">برای ثبت آگهی تهاتر چه اطلاعاتی لازم است؟</h3>
+      <p class="mt-2 leading-8 text-muted-foreground">شرح کالا یا خدمت، مقدار، محل، ارزش تقریبی و مورد موردنیاز را تا حد امکان دقیق ثبت کنید.</p>
+      <h3 class="mt-5 font-bold text-navy-900">آیا ثبت آگهی، انجام معامله را تضمین می‌کند؟</h3>
+      <p class="mt-2 leading-8 text-muted-foreground">خیر. ثبت آگهی صرفاً معرفی پیشنهاد است و انجام معامله به بررسی و توافق مستقیم طرفین بستگی دارد.</p>
+    </div>
+  </section>
+</Layout>
