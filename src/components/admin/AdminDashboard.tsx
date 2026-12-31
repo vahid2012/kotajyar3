@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Loader2, Printer, Search, ShieldAlert } from 'lucide-react';
 import AdminLogin, { AdminLogoutButton } from '@/components/admin/AdminAuth';
 import ListingManager from '@/components/admin/ListingManager';
+import BarterAdminManager from '@/components/admin/BarterAdminManager';
 import {
   supabase,
   supabaseConfigured,
@@ -57,7 +58,7 @@ export default function AdminDashboard() {
   const [statusFilter, setStatusFilter] = useState<'all' | RequestStatus>('all');
   const [detail, setDetail] = useState<RequestRow | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
-  const [tab, setTab] = useState<'requests' | 'listings'>('requests');
+  const [tab, setTab] = useState<'requests' | 'listings' | 'barter'>('requests');
   const [listPrint, setListPrint] = useState(false);
 
   // Session check: verify authorization both on initial load and after every auth change.
@@ -212,6 +213,15 @@ export default function AdminDashboard() {
         </button>
         <button
           type="button"
+          onClick={() => setTab('barter')}
+          className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
+            tab === 'barter' ? 'bg-navy-800 text-white' : 'text-navy-800 hover:bg-navy-50'
+          }`}
+        >
+          بازار تهاتر
+        </button>
+        <button
+          type="button"
           onClick={() => setTab('listings')}
           className={`flex-1 rounded-xl px-4 py-2.5 text-sm font-bold transition ${
             tab === 'listings' ? 'bg-navy-800 text-white' : 'text-navy-800 hover:bg-navy-50'
@@ -222,7 +232,9 @@ export default function AdminDashboard() {
         </button>
       </div>
 
-      {tab === 'listings' ? (
+      {tab === 'barter' ? (
+        <BarterAdminManager />
+      ) : tab === 'listings' ? (
         <ListingManager requests={requests} onListingSaved={loadRequests} />
       ) : (
       <>

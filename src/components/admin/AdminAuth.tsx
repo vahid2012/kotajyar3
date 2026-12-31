@@ -29,7 +29,7 @@ export default function AdminLogin({ onLogin }: { onLogin?: () => void }) {
       });
       if (authError) throw authError;
 
-      // Authorization: only the approved admin email passes — checked again by RLS.
+      // Authorization: only a user registered in admin_users passes; RLS enforces it too.
       const { data: isAdmin, error: rpcError } = await supabase.rpc('is_kotajyar_admin');
       if (rpcError || !isAdmin) {
         await supabase.auth.signOut();

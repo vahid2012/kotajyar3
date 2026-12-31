@@ -1,0 +1,18 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PageHero from '@/components/PageHero.astro';
+import BarterSubmissionForm from '@/components/barter/BarterSubmissionForm';
+import BarterListingsBrowser from '@/components/barter/BarterListingsBrowser';
+
+const title = 'بازار تهاتر کالا در ایران | ثبت و جستجوی آگهی مبادله کالا | کوتاژیار';
+const description = 'ثبت و جستجوی آگهی متنی تهاتر کالا در ایران؛ استان و شهر، مقدار، ارزش تقریبی به تومان و کالای موردنیاز را وارد کنید و پیشنهادهای تأییدشده را ببینید.';
+---
+<Layout title={title} description={description} pathname="/barter/">
+  <PageHero eyebrow="بازار مبادله داخلی" title="بازار تهاتر کالا در ایران" description="کالای خود را با کالای موردنیازتان مبادله کنید؛ مشخصات را به‌صورت متنی ثبت کنید و آگهی‌های تأییدشده سراسر ایران را ببینید." breadcrumb={[{ label: 'بازار تهاتر کالا' }]} />
+  <section class="container-site section-pad">
+    <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+      <div><h2 class="text-2xl font-bold text-navy-950">ثبت پیشنهاد تهاتر</h2><p class="mt-3 mb-6 leading-8 text-muted-foreground">اطلاعات کالا و راه تماس را ثبت کنید. اطلاعات تماس محرمانه است و در آگهی عمومی نمایش داده نمی‌شود.</p><BarterSubmissionForm client:load /></div>
+      <div><h2 class="text-2xl font-bold text-navy-950">آگهی‌های تهاتر تأییدشده</h2><p class="mt-3 mb-6 leading-8 text-muted-foreground">جزئیات کالاهای منتشرشده را ببینید و بر اساس استان و دسته‌بندی جستجو کنید.</p><BarterListingsBrowser client:load /></div>
+    </div>
+  </section>
+</Layout>
