@@ -25,7 +25,7 @@ export type NavItem = { label: string; href: string };
 export const NAV_MAIN: NavItem[] = [
   { label: 'خانه', href: '/' },
   { label: 'بازار تهاتر', href: '/tahator-barter/' },
-  { label: 'درخواست‌ها', href: '/requests' },
+  { label: 'درخواست‌های کوتاژی', href: '/requests' },
   { label: 'خدمات و تعرفه‌ها', href: '/services' },
   { label: 'مراحل همکاری', href: '/how-it-works' },
   { label: 'مرکز دانش', href: '/knowledge/' },

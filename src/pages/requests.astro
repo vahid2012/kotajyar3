@@ -3,9 +3,9 @@ import Layout from '@/layouts/Layout.astro';
 import PageHero from '@/components/PageHero.astro';
 import ListingsBrowser from '@/components/listings/ListingsBrowser';
 
-const title = 'درخواست‌های منتشرشده';
+const title = 'درخواست‌های کوتاژی';
 const description =
-  'فهرست درخواست‌های تجاری منتشرشده در کوتاژیار؛ مشاهده فرصت‌های هماهنگی کوتاژ صادراتی و وارداتی پس از تأیید و انتشار رسمی.';
+  'درخواست‌های کوتاژی منتشرشده در کوتاژیار؛ مشاهده و بررسی فرصت‌های تجاری صادراتی و وارداتی و درخواست‌های تأییدشده.';
 
 const env = (globalThis as any)?.process?.env ?? {};
 
@@ -96,8 +96,8 @@ if (supabaseUrl && supabaseAnonKey) {
   <PageHero
     eyebrow="بازار هماهنگی"
     title={title}
-    description="درخواست‌های تأییدشده‌ای که صاحبان آن‌ها با انتشار موافقت کرده‌اند، در این صفحه نمایش داده می‌شود."
-    breadcrumb={[{ label: 'درخواست‌های منتشرشده' }]}
+    description="در این بخش، درخواست‌های کوتاژی و فرصت‌های تجاری تأییدشده‌ای را می‌بینید که صاحبان آن‌ها با انتشار عمومی موافقت کرده‌اند."
+    breadcrumb={[{ label: 'درخواست‌های کوتاژی' }]}
   />
 
   <section class="container-site section-pad">
