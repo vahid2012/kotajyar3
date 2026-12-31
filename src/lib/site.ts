@@ -6,7 +6,7 @@ export const SITE = {
   domain: 'kotajyar.ir',
   url: 'https://kotajyar.ir',
   description:
-    'سامانه ثبت، بررسی اولیه و هماهنگی درخواست‌های مرتبط با کوتاژهای صادراتی و وارداتی، همراه با خدمات منبع‌یابی انواع محصولات برای بازارهای صادراتی و وارداتی.',
+    'سامانه ثبت، بررسی اولیه و هماهنگی درخواست‌های صادراتی، وارداتی و مبادله کالا به کالا، همراه با خدمات منبع‌یابی محصولات و فرصت‌های تهاتر تجاری.',
   ogImage: '/og-image.svg',
 } as const;
 
@@ -25,6 +25,7 @@ export type NavItem = { label: string; href: string };
 export const NAV_MAIN: NavItem[] = [
   { label: 'خانه', href: '/' },
   { label: 'درخواست‌ها', href: '/requests' },
+  { label: 'مبادله کالا', href: '/barter/' },
   { label: 'خدمات و تعرفه‌ها', href: '/services' },
   { label: 'مراحل همکاری', href: '/how-it-works' },
   { label: 'مرکز دانش', href: '/knowledge/' },
