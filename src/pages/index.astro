@@ -164,7 +164,7 @@ const faqs = [
 
         <h1 class="mt-6 text-3xl font-bold leading-[1.7] text-navy-950 md:text-[2.6rem] md:leading-[1.6]">
           کوتاژیار؛ سامانه ثبت درخواست‌های
-          <span class="text-gradient-gold">کوتاژ و تهاتر کالا به کالا</span>
+          <span class="text-google-spectrum">کوتاژ و تهاتر کالا به کالا</span>
         </h1>
 
         <p class="mt-5 max-w-xl text-base leading-9 text-foreground/75 md:text-lg">
@@ -693,3 +693,39 @@ const faqs = [
     </div>
   </section>
 </Layout>
+
+
+<style>
+  .text-google-spectrum {
+    display: inline;
+    background-image: linear-gradient(
+      105deg,
+      #4285f4 0%,
+      #4285f4 22%,
+      #ea4335 22%,
+      #ea4335 44%,
+      #fbbc05 44%,
+      #fbbc05 66%,
+      #34a853 66%,
+      #34a853 84%,
+      #4285f4 100%
+    );
+    background-size: 220% 100%;
+    background-position: 100% 50%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 8px rgb(66 133 244 / 12%));
+    animation: google-spectrum-flow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes google-spectrum-flow {
+    from { background-position: 100% 50%; }
+    to { background-position: 0% 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .text-google-spectrum { animation: none; }
+  }
+</style>
