@@ -20,22 +20,46 @@ function escapeXml(value: string): string {
  * Lists only active, explicitly indexable public listings.
  * Static pages are maintained by the build-time sitemap generator.
  */
+const PAGE_SIZE = 1000;
+const MAX_SITEMAP_URLS = 50_000;
+
 async function collectEntries(): Promise<Entry[]> {
   if (!supabaseConfigured) return [];
 
-  const { data, error } = await supabase
-    .from('public_listings')
-    .select('slug, updated_at')
-    .eq('status', 'active')
-    .eq('is_indexable', true)
-    .range(0, 999);
+  const listings: Pick<PublicListing, 'slug' | 'updated_at'>[] = [];
 
-  if (error || !data) return [];
+  // Supabase/PostgREST responses are commonly capped at 1,000 rows.
+  // Page through the full eligible set instead of silently omitting
+  // every public listing after the first 1,000.
+  for (let offset = 0; offset < MAX_SITEMAP_URLS; offset += PAGE_SIZE) {
+    const end = Math.min(offset + PAGE_SIZE, MAX_SITEMAP_URLS) - 1;
+    const { data, error } = await supabase
+      .from('public_listings')
+      .select('slug, updated_at')
+      .eq('status', 'active')
+      .eq('is_indexable', true)
+      .order('slug', { ascending: true })
+      .range(offset, end);
 
-  return (data as Pick<PublicListing, 'slug' | 'updated_at'>[]).map((listing) => ({
-    loc: `https://kotajyar.ir/requests/${encodeURIComponent(listing.slug)}`,
-    lastmod: listing.updated_at,
-  }));
+    if (error || !data) return [];
+
+    listings.push(...(data as Pick<PublicListing, 'slug' | 'updated_at'>[]));
+
+    if (data.length < PAGE_SIZE || listings.length >= MAX_SITEMAP_URLS) break;
+  }
+
+  return listings.map((listing) => {
+    const parsedLastmod = listing.updated_at ? new Date(listing.updated_at) : null;
+    const lastmod =
+      parsedLastmod && !Number.isNaN(parsedLastmod.getTime())
+        ? parsedLastmod.toISOString()
+        : undefined;
+
+    return {
+      loc: `https://kotajyar.ir/requests/${encodeURIComponent(listing.slug)}`,
+      lastmod,
+    };
+  });
 }
 
 export const GET: APIRoute = async () => {
