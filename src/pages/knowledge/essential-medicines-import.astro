@@ -9,11 +9,6 @@ const description =
 const pathname = '/knowledge/essential-medicines-import/';
 const canonical = `https://kotajyar.ir${pathname}`;
 
-const whatsappMessage =
-  'سلام، برای واردات و تأمین داروهای ضروری و موردنیاز مجموعه خود درخواست مشاوره و بررسی شرایط دارم. لطفاً راهنمایی بفرمایید.';
-
-const whatsappUrl = `https://wa.me/989143403431?text=${encodeURIComponent(whatsappMessage)}`;
-
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -160,10 +155,8 @@ const documents = [
 
           <div class="mt-8 flex flex-wrap gap-3">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-xl bg-teal-400 px-6 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
+              href="/request/import/"
+                            class="inline-flex items-center justify-center rounded-xl bg-teal-400 px-6 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
             >
               درخواست بررسی تأمین دارو
             </a>
@@ -571,12 +564,10 @@ const documents = [
                 مشخصات داروی موردنیاز و اطلاعات خرید خود را ارسال کنید تا درخواست اولیه بررسی شود.
               </p>
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-6 flex w-full items-center justify-center rounded-xl bg-teal-400 px-4 py-4 text-sm font-black text-[#102B43] hover:bg-teal-300"
+                href="/request/import/"
+                                class="mt-6 flex w-full items-center justify-center rounded-xl bg-teal-400 px-4 py-4 text-sm font-black text-[#102B43] hover:bg-teal-300"
               >
-                ارسال درخواست در واتساپ
+                ثبت درخواست واردات
               </a>
               <a
                 href="/request/import"
@@ -667,10 +658,8 @@ const documents = [
           </p>
           <div class="mt-8 flex flex-wrap justify-center gap-3">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="rounded-xl bg-teal-400 px-7 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
+              href="/request/import/"
+                            class="rounded-xl bg-teal-400 px-7 py-4 text-sm font-black text-[#102B43] transition hover:bg-teal-300"
             >
               ارتباط با واحد بازرگانی
             </a>
