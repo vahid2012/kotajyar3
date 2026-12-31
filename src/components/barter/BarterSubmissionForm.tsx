@@ -37,7 +37,8 @@ export default function BarterSubmissionForm() {
     const phone = toEnglishDigits(String(form.get('phone') || '')).replace(/\s/g, '');
     try {
       if (!/^09\d{9}$/.test(phone)) throw new Error('شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
-      if (value && (!Number.isSafeInteger(Number(value)) || Number(value) < 0)) throw new Error('ارزش تقریبی باید عدد معتبر و کوچک‌تری باشد.');\n      const listingId = crypto.randomUUID();
+      if (value && (!Number.isSafeInteger(Number(value)) || Number(value) < 0)) throw new Error('ارزش تقریبی باید عدد معتبر و کوچک‌تری باشد.');
+      const listingId = crypto.randomUUID();
       const imagePaths = files.map(file => {
         const ext = file.type === 'image/jpeg' ? 'jpg' : file.type === 'image/png' ? 'png' : 'webp';
         return listingId + '/' + crypto.randomUUID() + '.' + ext;
