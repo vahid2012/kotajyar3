@@ -52,6 +52,7 @@ LANGUAGE sql
 SECURITY DEFINER
 SET search_path = ''
 AS 'SELECT EXISTS (SELECT 1 FROM public.barter_listings l WHERE l.id = p_listing_id AND l.status = ''pending'')';
+REVOKE ALL ON FUNCTION public.is_pending_barter_listing(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.is_pending_barter_listing(uuid) TO anon, authenticated;
 
 DROP POLICY IF EXISTS "Visitors can submit private barter contacts" ON public.barter_listing_contacts;
@@ -95,8 +96,15 @@ CREATE POLICY "Visitors can upload barter listing images"
 ON storage.objects FOR INSERT TO anon, authenticated
 WITH CHECK (
   bucket_id = 'barter-images'
-  AND (storage.foldername(name))[1] ~ '^[0-9a-fA-F-]{36}$'
+  AND (storage.foldername(name))[1] ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89aAbB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}
+
+DROP POLICY IF EXISTS "Admins can delete barter listing images" ON storage.objects;
+CREATE POLICY "Admins can delete barter listing images"
+ON storage.objects FOR DELETE TO authenticated
+USING (bucket_id = 'barter-images' AND public.is_kotajyar_admin());
+
   AND (storage.extension(name)) IN ('jpg','jpeg','png','webp')
+  AND public.is_pending_barter_listing(((storage.foldername(name))[1])::uuid)
 );
 
 DROP POLICY IF EXISTS "Admins can delete barter listing images" ON storage.objects;
