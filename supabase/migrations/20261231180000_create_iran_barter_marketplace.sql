@@ -40,12 +40,6 @@ CREATE POLICY "Visitors can submit pending barter listings"
 ON public.barter_listings FOR INSERT TO anon, authenticated
 WITH CHECK (status = 'pending' AND country = 'ایران');
 
-DROP POLICY IF EXISTS "Visitors can attach images to pending barter listings" ON public.barter_listings;
-CREATE POLICY "Visitors can attach images to pending barter listings"
-ON public.barter_listings FOR UPDATE TO anon, authenticated
-USING (status = 'pending')
-WITH CHECK (status = 'pending' AND country = 'ایران');
-
 DROP POLICY IF EXISTS "Admins manage barter listings" ON public.barter_listings;
 CREATE POLICY "Admins manage barter listings"
 ON public.barter_listings FOR ALL TO authenticated
@@ -75,7 +69,6 @@ WITH CHECK (public.is_kotajyar_admin());
 
 GRANT SELECT, INSERT ON public.barter_listings TO anon;
 GRANT SELECT, INSERT ON public.barter_listings TO authenticated;
-GRANT UPDATE (images) ON public.barter_listings TO anon, authenticated;
 GRANT UPDATE, DELETE ON public.barter_listings TO authenticated;
 GRANT INSERT ON public.barter_listing_contacts TO anon, authenticated;
 GRANT SELECT, UPDATE, DELETE ON public.barter_listing_contacts TO authenticated;
