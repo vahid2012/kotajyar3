@@ -17,7 +17,7 @@
   font-display: swap;
 }
 @font-face {
- font-family: 'Vazirmatn';
+  font-family: 'Vazirmatn';
   src: url('/fonts/Vazirmatn-SemiBold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
@@ -67,17 +67,49 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-kerning: normal;
+    font-optical-sizing: auto;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
     text-rendering: optimizeLegibility;
     line-height: 1.9;
+    font-feature-settings: 'kern' 1;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
-    line-height: 1.5;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  p, li, dd, dt {
+    text-wrap: pretty;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  button, [role='button'], a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid hsl(var(--ring) / 0.75);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary));
+  }
+
+  img, svg, video {
+    max-width: 100%;
   }
 }
 
@@ -118,14 +150,94 @@
     @apply w-full rounded-lg border border-input bg-white px-4 py-3 text-sm text-foreground shadow-sm outline-none transition
       placeholder:text-muted-foreground/70
       focus:border-primary/60 focus:ring-2 focus:ring-primary/15;
+    min-height: 48px;
+    line-height: 1.7;
   }
 
   .field-input::placeholder {
     color: hsl(222 15% 55%);
+    opacity: 1;
   }
 
   textarea.field-input {
     @apply min-h-32 resize-y leading-8;
+  }
+}
+
+/* Consistent reading rhythm for long-form pages and knowledge articles. */
+.prose,
+.article-content,
+.page-content,
+.rich-text {
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
+.prose p,
+.article-content p,
+.page-content p,
+.rich-text p {
+  margin-block: 0.9em;
+  line-height: 2;
+}
+
+.prose h2,
+.article-content h2,
+.page-content h2,
+.rich-text h2 {
+  margin-block: 1.8em 0.65em;
+  line-height: 1.55;
+}
+
+.prose h3,
+.article-content h3,
+.page-content h3,
+.rich-text h3 {
+  margin-block: 1.45em 0.5em;
+  line-height: 1.6;
+}
+
+.prose li,
+.article-content li,
+.page-content li,
+.rich-text li {
+  margin-block: 0.35em;
+  line-height: 1.9;
+}
+
+.prose a,
+.article-content a,
+.page-content a,
+.rich-text a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15.5px;
+    line-height: 1.95;
+  }
+
+  .container-site {
+    padding-inline: 1rem;
+  }
+
+  .section-pad {
+    padding-block: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
