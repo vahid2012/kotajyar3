@@ -11,16 +11,6 @@ export default function BarterSubmissionForm() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  function addFiles(list: FileList | null) {
-    if (!list) return;
-    setError('');
-    const incoming = Array.from(list);
-    if (files.length + incoming.length > 5) return setError('حداکثر ۵ تصویر می‌توانید انتخاب کنید.');
-    if (incoming.some(file => !['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)) {
-      return setError('فقط تصویر JPG، PNG یا WebP تا حجم ۵ مگابایت مجاز است.');
-    }
-    setFiles(current => [...current, ...incoming]);
-  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
