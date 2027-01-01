@@ -2824,7 +2824,14 @@ export default function BarterSubmissionForm() {
    if(submitError)throw submitError;
    if(!createdId)throw new Error('شناسه ثبت پیشنهاد از پایگاه داده دریافت نشد.');
    setSuccess(true);formElement.reset();setProvince('');setCity('');setOffered([]);setWanted([]);setStep(1);setTradeMode('');
-  } catch(err) {console.error('Barter submission failed:',err);setError(err instanceof Error?err.message:'ثبت پیشنهاد انجام نشد. لطفاً دوباره تلاش کنید.');}
+  } catch(err) {
+   console.error('Barter submission failed:',err);
+   const e=err as {message?:unknown;details?:unknown;hint?:unknown;code?:unknown};
+   const parts=[e&&typeof e.message==='string'?e.message:'',e&&typeof e.details==='string'?e.details:'',e&&typeof e.hint==='string'?e.hint:''].filter(Boolean);
+   const code=e&&typeof e.code==='string'?` (${e.code})`:'';
+   const message=parts.join(' — ');
+   setError(message?`${message}${code}`:'ارتباط با پایگاه داده برقرار نشد. اتصال اینترنت یا تنظیمات Supabase را بررسی کنید و دوباره تلاش کنید.');
+  }
   finally{setBusy(false);}
  }
  if(success)return <div className="relative overflow-hidden rounded-[2rem] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-8 text-center shadow-xl sm:p-10"><div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-emerald-100/60 blur-3xl"/><CheckCircle2 className="relative mx-auto h-14 w-14 text-emerald-600"/><h3 className="relative mt-4 text-2xl font-black text-emerald-950">پیشنهاد تهاتر شما ثبت شد</h3><p className="relative mx-auto mt-3 max-w-md text-sm leading-8 text-emerald-900/80">آگهی پس از بررسی و تأیید مدیر در بازار تهاتر نمایش داده می‌شود. اطلاعات تماس شما محرمانه می‌ماند.</p><button type="button" onClick={()=>setSuccess(false)} className="relative mt-6 rounded-xl bg-emerald-700 px-6 py-3 font-bold text-white transition hover:bg-emerald-800">ثبت پیشنهاد جدید</button></div>;
