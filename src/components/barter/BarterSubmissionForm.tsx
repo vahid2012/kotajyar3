@@ -2814,14 +2814,10 @@ export default function BarterSubmissionForm() {
   if(!province||!city)return setError('لطفاً استان و شهر را انتخاب کنید.');
   if(!offered.length||!wanted.length)return setError('حداقل یک گزینه برای دارایی قابل تهاتر و مورد درخواستی انتخاب کنید.');
   setBusy(true);
-  const extra=['روش مبادله: '+tradeMode,'دارایی‌های قابل تهاتر: '+offered.join('، '),'دارایی‌های مورد درخواست: '+wanted.join('، '),'وضعیت دارایی: '+String(form.get('condition')||''),'نوع مالکیت/مدرک: '+String(form.get('ownership')||''),'زمان و شرایط تحویل: '+String(form.get('delivery')||''),'امکان پرداخت مابه‌التفاوت: '+String(form.get('cash_difference')||''),'جزئیات تکمیلی: '+String(form.get('asset_details')||'—')].join('
-');
+  const extra=['روش مبادله: '+tradeMode,'دارایی‌های قابل تهاتر: '+offered.join('، '),'دارایی‌های مورد درخواست: '+wanted.join('، '),'وضعیت دارایی: '+String(form.get('condition')||''),'نوع مالکیت/مدرک: '+String(form.get('ownership')||''),'زمان و شرایط تحویل: '+String(form.get('delivery')||''),'امکان پرداخت مابه‌التفاوت: '+String(form.get('cash_difference')||''),'جزئیات تکمیلی: '+String(form.get('asset_details')||'—')].join('\n');
   try {
    const id=crypto.randomUUID();
-   const {error:le}=await supabase.from('barter_listings').insert({id,title:String(form.get('title')).trim(),category:String(form.get('category')),description:String(form.get('description')).trim()+'
-
-'+extra,offered_quantity:form.get('offered_quantity')?Number(form.get('offered_quantity')):null,offered_unit:String(form.get('offered_unit')||'').trim()||null,wanted_items:wanted.join('، ')+'
-توضیحات: '+String(form.get('wanted_description')||'').trim(),estimated_value_toman:value?Number(value):null,province,city,country:'ایران',status:'pending'});
+   const {error:le}=await supabase.from('barter_listings').insert({id,title:String(form.get('title')).trim(),category:String(form.get('category')),description:String(form.get('description')).trim()+'\n\n'+extra,offered_quantity:form.get('offered_quantity')?Number(form.get('offered_quantity')):null,offered_unit:String(form.get('offered_unit')||'').trim()||null,wanted_items:wanted.join('، ')+'\nتوضیحات: '+String(form.get('wanted_description')||'').trim(),estimated_value_toman:value?Number(value):null,province,city,country:'ایران',status:'pending'});
    if(le)throw le;
    const {error:ce}=await supabase.from('barter_listing_contacts').insert({listing_id:id,contact_name:String(form.get('contact_name')).trim(),phone});
    if(ce)throw ce;
