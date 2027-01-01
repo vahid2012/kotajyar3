@@ -2806,15 +2806,22 @@ export default function BarterSubmissionForm() {
  async function submit(event:React.FormEvent<HTMLFormElement>) {
   event.preventDefault();setError('');
   if(!supabaseConfigured)return setError('اتصال پایگاه داده تنظیم نشده است.');
-  const formElement=event.currentTarget,form=new FormData(formElement);\n  if(!tradeMode)return setError('روش مبادله را انتخاب کنید.');\n  for(const name of ['category','title','description','contact_name','phone','terms']){const el=formElement.elements.namedItem(name) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement|null;if(el&&!el.checkValidity()){el.reportValidity();return;}}\n  const phone=digit(String(form.get('phone')||'')).replace(/\s/g,''),value=digit(String(form.get('estimated_value_toman')||'')).replace(/[^0-9]/g,'');
+  const formElement=event.currentTarget,form=new FormData(formElement);
+  if(!tradeMode)return setError('روش مبادله را انتخاب کنید.');
+  for(const name of ['category','title','description','contact_name','phone','terms']){const el=formElement.elements.namedItem(name) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement|null;if(el&&!el.checkValidity()){el.reportValidity();return;}}
+  const phone=digit(String(form.get('phone')||'')).replace(/\s/g,''),value=digit(String(form.get('estimated_value_toman')||'')).replace(/[^0-9]/g,'');
   if(!/^09\d{9}$/.test(phone))return setError('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');
   if(!province||!city)return setError('لطفاً استان و شهر را انتخاب کنید.');
   if(!offered.length||!wanted.length)return setError('حداقل یک گزینه برای دارایی قابل تهاتر و مورد درخواستی انتخاب کنید.');
   setBusy(true);
-  const extra=['روش مبادله: '+tradeMode,'دارایی‌های قابل تهاتر: '+offered.join('، '),'دارایی‌های مورد درخواست: '+wanted.join('، '),'وضعیت دارایی: '+String(form.get('condition')||''),'نوع مالکیت/مدرک: '+String(form.get('ownership')||''),'زمان و شرایط تحویل: '+String(form.get('delivery')||''),'امکان پرداخت مابه‌التفاوت: '+String(form.get('cash_difference')||''),'جزئیات تکمیلی: '+String(form.get('asset_details')||'—')].join('\n');
+  const extra=['روش مبادله: '+tradeMode,'دارایی‌های قابل تهاتر: '+offered.join('، '),'دارایی‌های مورد درخواست: '+wanted.join('، '),'وضعیت دارایی: '+String(form.get('condition')||''),'نوع مالکیت/مدرک: '+String(form.get('ownership')||''),'زمان و شرایط تحویل: '+String(form.get('delivery')||''),'امکان پرداخت مابه‌التفاوت: '+String(form.get('cash_difference')||''),'جزئیات تکمیلی: '+String(form.get('asset_details')||'—')].join('
+');
   try {
    const id=crypto.randomUUID();
-   const {error:le}=await supabase.from('barter_listings').insert({id,title:String(form.get('title')).trim(),category:String(form.get('category')),description:String(form.get('description')).trim()+'\n\n'+extra,offered_quantity:form.get('offered_quantity')?Number(form.get('offered_quantity')):null,offered_unit:String(form.get('offered_unit')||'').trim()||null,wanted_items:wanted.join('، ')+'\nتوضیحات: '+String(form.get('wanted_description')||'').trim(),estimated_value_toman:value?Number(value):null,province,city,country:'ایران',status:'pending'});
+   const {error:le}=await supabase.from('barter_listings').insert({id,title:String(form.get('title')).trim(),category:String(form.get('category')),description:String(form.get('description')).trim()+'
+
+'+extra,offered_quantity:form.get('offered_quantity')?Number(form.get('offered_quantity')):null,offered_unit:String(form.get('offered_unit')||'').trim()||null,wanted_items:wanted.join('، ')+'
+توضیحات: '+String(form.get('wanted_description')||'').trim(),estimated_value_toman:value?Number(value):null,province,city,country:'ایران',status:'pending'});
    if(le)throw le;
    const {error:ce}=await supabase.from('barter_listing_contacts').insert({listing_id:id,contact_name:String(form.get('contact_name')).trim(),phone});
    if(ce)throw ce;
