@@ -2798,7 +2798,8 @@ function CheckTile({value,selected,onChange}:{value:string;selected:boolean;onCh
 
 export default function BarterSubmissionForm() {
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[success,setSuccess]=useState(false);
- const [province,setProvince]=useState(''),[city,setCity]=useState(''),[offered,setOffered]=useState<string[]>([]),[wanted,setWanted]=useState<string[]>([]),[step,setStep]=useState(1),[tradeMode,setTradeMode]=useState('');\n const formRef=useRef<HTMLFormElement>(null);
+ const [province,setProvince]=useState(''),[city,setCity]=useState(''),[offered,setOffered]=useState<string[]>([]),[wanted,setWanted]=useState<string[]>([]),[step,setStep]=useState(1),[tradeMode,setTradeMode]=useState('');
+ const formRef=useRef<HTMLFormElement>(null);
  const cities=useMemo(()=>province?[...new Set(CITIES[province]||[])].sort((a,b)=>a.localeCompare(b,'fa')):[],[province]);
  const toggle=(list:string[],set:(v:string[])=>void,v:string)=>set(list.includes(v)?list.filter(x=>x!==v):[...list,v]);
 
