@@ -1,105 +1,86 @@
-import { useState } from 'react';
-import { Loader2, CheckCircle2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { Loader2, CheckCircle2, ArrowLeft, ArrowRight, CarFront, Building2, Wheat, Sparkles, MapPin, ShieldCheck, ClipboardList } from 'lucide-react';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 
-const PROVINCES = ['آذربایجان شرقی','آذربایجان غربی','اردبیل','اصفهان','البرز','ایلام','بوشهر','تهران','چهارمحال و بختیاری','خراسان جنوبی','خراسان رضوی','خراسان شمالی','خوزستان','زنجان','سمنان','سیستان و بلوچستان','فارس','قزوین','قم','کردستان','کرمان','کرمانشاه','کهگیلویه و بویراحمد','گلستان','گیلان','لرستان','مازندران','مرکزی','هرمزگان','همدان','یزد'];
-const CATEGORIES = ['کشاورزی و مواد غذایی','صنعتی و ماشین‌آلات','مواد اولیه و شیمیایی','ساختمانی و معدنی','لوازم و تجهیزات','خدمات','سایر'];
-const field = 'w-full rounded-xl border border-input bg-white px-4 py-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
+const PROVINCES=['آذربایجان شرقی','آذربایجان غربی','اردبیل','اصفهان','البرز','ایلام','بوشهر','تهران','چهارمحال و بختیاری','خراسان جنوبی','خراسان رضوی','خراسان شمالی','خوزستان','زنجان','سمنان','سیستان و بلوچستان','فارس','قزوین','قم','کردستان','کرمان','کرمانشاه','کهگیلویه و بویراحمد','گلستان','گیلان','لرستان','مازندران','مرکزی','هرمزگان','همدان','یزد'];
+const CITIES:Record<string,string[]>={
+'آذربایجان شرقی':['تبریز','اسکو','آذرشهر','اهر','بستان‌آباد','بناب','جلفا','چاراویماق','خداآفرین','سراب','شبستر','عجب‌شیر','کلیبر','مراغه','مرند','ملکان','میانه','ورزقان','هریس','هشترود','لیلان','ترکمانچای','صوفیان','خواجه','سهند','مهربان','دوزدوزان','ترک','خاروانا','سیه‌رود','شندآباد'],
+'آذربایجان غربی':['ارومیه','اشنویه','بوکان','پیرانشهر','تکاب','چالدران','چایپاره','خوی','سردشت','سلماس','شاهین‌دژ','شوط','ماکو','مهاباد','میاندوآب','نقده','باروق','چهاربرج','بازرگان','قره‌ضیاءالدین','قطور','کشاورز','محمدیار','سیلوانه','سیمینه'],
+'اردبیل':['اردبیل','اصلاندوز','بیله‌سوار','پارس‌آباد','خلخال','سرعین','کوثر','گرمی','مشگین‌شهر','نمین','نیر','انگوت','جعفرآباد','قصابه','لاهرود','رضی','هیر','کلور'],
+'اصفهان':['اصفهان','آران و بیدگل','اردستان','برخوار','بوئین‌میاندشت','تیران و کرون','چادگان','خمینی‌شهر','خوانسار','خور و بیابانک','دهاقان','سمیرم','شاهین‌شهر و میمه','شهرضا','فریدن','فریدون‌شهر','فلاورجان','کاشان','گلپایگان','لنجان','مبارکه','نائین','نجف‌آباد','نطنز','ورزنه','هرند','جرقویه','کوهپایه','زرین‌شهر','داران','دامنه','دیزیچه','باغ‌بهادران','پیربکران','دولت‌آباد','گزبرخوار','حبیب‌آباد','خورزوق','سده لنجان','قهدریجان','ابریشم','بهارستان'],
+'البرز':['کرج','اشتهارد','چهارباغ','طالقان','فردیس','نظرآباد','هشتگرد','محمدشهر','ماهدشت','کمال‌شهر','گرمدره','تنکمان','گلسار','آسارا','مشکین‌دشت'],
+'ایلام':['ایلام','آبدانان','ارکواز','ایوان','بدره','دره‌شهر','دهلران','زرنه','سرابله','لومار','مهران','ملکشاهی','موسیان','میمه','چوار','پهله','صالح‌آباد','توحید','مورموری'],
+'بوشهر':['بوشهر','برازجان','اهرم','آب‌پخش','امام حسن','انارستان','بندر دیر','بندر دیلم','بندر کنگان','بندر گناوه','بردخون','جم','چغادک','دلوار','ریز','شنبه','عالی‌شهر','عسلویه','کاکی','خارک','خورموج','نخل تقی','بردستان','آبدان','بنک','سیراف'],
+'تهران':['تهران','اسلامشهر','پاکدشت','پردیس','پیشوا','دماوند','رباط‌کریم','ری','شمیرانات','شهریار','فیروزکوه','قدس','قرچک','ملارد','ورامین','بهارستان','چهاردانگه','باقرشهر','کهریزک','رودهن','بومهن','فشم','لواسان','صباشهر','اندیشه','وحیدیه','فردوسیه','صفادشت','فرون‌آباد','جوادآباد','آبسرد','کیلان','ارجمند','شاهدشهر'],
+'چهارمحال و بختیاری':['شهرکرد','اردل','بروجن','بن','سامان','فارسان','فلارد','کوهرنگ','کیار','لردگان','خانمیرزا','فرخ‌شهر','باباحیدر','جونقان','سورشجان','طاقانک','هفشجان','ناغان','گندمان','بلداجی','فرادنبه','سودجان','چلگرد','مال‌خلیفه','آلونی'],
+'خراسان جنوبی':['بیرجند','بشرویه','خوسف','زیرکوه','سرایان','سربیشه','طبس','فردوس','قائنات','نهبندان','درمیان','خضری دشت‌بیاض','اسدیه','آیسک','ارسک','سه‌قلعه','شوسف','عشق‌آباد','محمدشهر'],
+'خراسان رضوی':['مشهد','باخرز','بجستان','بردسکن','بینالود','تایباد','تربت جام','تربت حیدریه','جغتای','جوین','چناران','خلیل‌آباد','خواف','خوشاب','داورزن','درگز','رشتخوار','زاوه','زبرخان','سبزوار','سرخس','فریمان','فیروزه','قوچان','کاشمر','کلات','گناباد','مه‌ولات','نیشابور','طرقبه','شاندیز','احمدآباد','رضویه','شادمهر','چکنه','قدمگاه','سلامی','سنگان','نیل‌شهر','کاریز','مشهدریزه','انابد','شهرآباد','ششتمد','نقاب','سلطان‌آباد'],
+'خراسان شمالی':['بجنورد','اسفراین','بام و صفی‌آباد','جاجرم','راز و جرگلان','شیروان','فاروج','گرمه','مانه','آشخانه','حصار گرمخان','پیش‌قلعه','لوجلی','سنخواست','شوقان','تیتکانلو','صفی‌آباد'],
+'خوزستان':['اهواز','آبادان','آغاجاری','امیدیه','اندیکا','اندیمشک','ایذه','باغ‌ملک','باوی','بندر ماهشهر','بهبهان','خرمشهر','دزفول','دشت آزادگان','رامشیر','رامهرمز','شادگان','شوش','شوشتر','کارون','کرخه','گتوند','لالی','مسجدسلیمان','هفتکل','هندیجان','هویزه','حمیدیه','ملاثانی','شیبان','سردشت','چمران','مینوشهر','الوان','حر','صفی‌آباد','سالند','قلعه‌تل','صیدون','جایزان','زهره','سوسنگرد','بستان','رفیع','دارخوین'],
+'زنجان':['زنجان','ابهر','ایجرود','خدابنده','خرمدره','سلطانیه','طارم','ماهنشان','قیدار','هیدج','صائین‌قلعه','زرین‌رود','سجاس','گرماب','دندی','آب‌بر','چورزق','ارمغانخانه'],
+'سمنان':['سمنان','آرادان','دامغان','سرخه','شاهرود','گرمسار','مهدی‌شهر','میامی','ایوانکی','بسطام','مجن','بیارجمند','کلاته‌خیج','کهن‌آباد','درجزین','شهمیرزاد','دیباج','امیریه'],
+'سیستان و بلوچستان':['زاهدان','ایرانشهر','چابهار','خاش','دلگان','زابل','زهک','سراوان','سرباز','سیب و سوران','فنوج','قصرقند','کنارک','مهرستان','میرجاوه','نیک‌شهر','نیمروز','هامون','هیرمند','راسک','بمپور','بنت','بزمان','پیشین','جالق','گشت','محمدان','نوک‌آباد','ادیمی','دوست‌محمد','گلمورتی','اسپکه','نگور','پلان','زرآباد'],
+'فارس':['شیراز','آباده','ارسنجان','استهبان','اقلید','بوانات','پاسارگاد','جهرم','خرامه','خرم‌بید','خفر','خنج','داراب','رستم','زرین‌دشت','سپیدان','سروستان','فسا','فراشبند','فیروزآباد','قیر و کارزین','کازرون','کوار','گراش','لارستان','لامرد','مرودشت','ممسنی','مهر','نی‌ریز','اوز','بیضا','جویم','زرقان','لطیفی','گله‌دار','اشکنان','دهرم','باب‌انار','قطب‌آباد','خاوران','سیدان','کامفیروز','سعادت‌شهر','صفاشهر','ایج','رونیز','ششده','قره‌بلاغ','نوبندگان','میانشهر'],
+'قزوین':['قزوین','آبیک','آوج','البرز','بوئین‌زهرا','تاکستان','محمدیه','محمودآباد نمونه','اقبالیه','الوند','بیدستان','دانسفهان','شال','اسفرورین','خرمدشت','ضیاءآباد','نرجه','معلم‌کلایه','رازمیان','سیردان'],
+'قم':['قم','جعفریه','دستجرد','سلفچگان','قنوات','کهک','قاهان'],
+'کردستان':['سنندج','بانه','بیجار','دهگلان','دیواندره','سروآباد','سقز','قروه','کامیاران','مریوان','موچش','یاسوکند','زرینه','چناره','دزج','بابارشانی','دلبران','اورامان تخت','کانی‌دینار','برده‌رشه','شویشه','صاحب','توپ‌آغاج'],
+'کرمان':['کرمان','ارزوئیه','انار','بافت','بردسیر','بم','جیرفت','رابر','راور','رفسنجان','رودبار جنوب','ریگان','زرند','سیرجان','شهربابک','عنبرآباد','فاریاب','فهرج','قلعه‌گنج','کوهبنان','منوجان','نرماشیر','گنبکی','جازموریان','بلوک','دوساری','راین','ماهان','بروات','دهج','خورسند','کشکوئیه','یزدان‌شهر','کیان‌شهر','ریحان‌شهر','چترود','اختیارآباد','اندوهجرد','شهداد','گلباف','زنگی‌آباد'],
+'کرمانشاه':['کرمانشاه','اسلام‌آباد غرب','پاوه','ثلاث باباجانی','جوانرود','دالاهو','روانسر','سرپل ذهاب','سنقر','صحنه','قصر شیرین','کنگاور','گیلانغرب','هرسین','ماهیدشت','بیستون','هلشی','رباط','شاهو','تازه‌آباد','گهواره','ریجاب','میان‌راهان','سطر','کوزران','حمیل','گودین'],
+'کهگیلویه و بویراحمد':['یاسوج','باشت','بهمئی','چرام','دنا','دهدشت','لنده','مارگون','گچساران','لیکک','سی‌سخت','دوگنبدان','چیتاب','پاتاوه','قلعه‌رئیسی','دیشموک','سوق','مادوان','گراب سفلی'],
+'گلستان':['گرگان','آزادشهر','آق‌قلا','بندر ترکمن','بندر گز','رامیان','علی‌آباد کتول','کردکوی','کلاله','گالیکش','گمیشان','گنبد کاووس','مینودشت','مراوه‌تپه','نوده خاندوز','اینچه‌برون','فاضل‌آباد','خان‌ببین','دلند','نگین‌شهر','سیمین‌شهر','سرخنکلاته','جلین','نوکنده','مزرعه'],
+'گیلان':['رشت','آستارا','آستانه اشرفیه','املش','بندرانزلی','خمام','رودبار','رودسر','سیاهکل','شفت','صومعه‌سرا','فومن','لاهیجان','لنگرود','ماسال','تالش','رضوانشهر','خشکبیجار','کوچصفهان','لولمان','سنگر','چاف و چمخاله','کلاچای','رحیم‌آباد','واجارگاه','چابکسر','دیلمان','احمدسرگوراب','ماسوله','گوراب زرمیخ','مرجقل','بازار جمعه','لیسار','اسالم','هشتپر','حویق','لوندویل','جیرنده','لوشان','منجیل','رستم‌آباد'],
+'لرستان':['خرم‌آباد','ازنا','الیگودرز','بروجرد','پل‌دختر','چگنی','دلفان','دورود','رومشکان','سلسله','کوهدشت','معمولان','الشتر','نورآباد','سراب‌دوره','ویسیان','زاغه','سپیددشت','اشترینان','چالانچولان','فیروزآباد','هفت‌چشمه','درب گنبد','کوهنانی','گراب'],
+'مازندران':['ساری','آمل','بابل','بابلسر','بهشهر','تنکابن','جویبار','چالوس','کلاردشت','رامسر','سوادکوه','سوادکوه شمالی','سیمرغ','عباس‌آباد','فریدون‌کنار','قائم‌شهر','گلوگاه','محمودآباد','میاندورود','نکا','نور','نوشهر','آلاشت','زیرآب','شیرگاه','پل سفید','گتاب','رستمکلا','کیاسر','مرزن‌آباد','هچیرود','کلارآباد','نشتارود','خرم‌آباد','شیرود','کتالم و سادات‌شهر','امیرکلا','زرگرمحله','خوش‌رودپی','کیاکلا','سورک','رینه','گزنک','بلده','چمستان','رویان','ایزدشهر','سرخرود','کلوده','کجور','پول'],
+'مرکزی':['اراک','آشتیان','تفرش','خمین','خنداب','دلیجان','زرندیه','ساوه','شازند','فراهان','کمیجان','محلات','مهاجران','غرق‌آباد','نوبران','مامونیه','پرندک','زاویه','خشکرود','آوه','نیمور','نراق','سنجان','کارچان','داودآباد','آستانه','شهباز','هندودر','توره','خنجین','فرمهین','میلاجرد','ساروق'],
+'هرمزگان':['بندرعباس','ابوموسی','بستک','بشاگرد','بندر لنگه','پارسیان','جاسک','حاجی‌آباد','خمیر','رودان','سیریک','قشم','میناب','کیش','دهبارز','فین','قلعه قاضی','تخت','سندرک','گوهران','درگهان','سوزا','هرمز','فارغان','زیارتعلی','کنگ','چارک','بندر مقام','لمزان','رویدر','جناح','کوهستک','گروک','بیکاه','تازیان پایین'],
+'همدان':['همدان','اسدآباد','بهار','تویسرکان','رزن','فامنین','کبودرآهنگ','ملایر','نهاوند','قهاوند','لالجین','مریانج','جورقان','صالح‌آباد','آجین','فرسفج','سرکان','ازندریان','جوکار','زنگنه','برزول','گیان','فیروزان','شیرین‌سو','گل‌تپه','دمق','قروه درجزین'],
+'یزد':['یزد','ابرکوه','اردکان','اشکذر','بافق','بهاباد','تفت','خاتم','مروست','مهریز','میبد','زارچ','احمدآباد','عقدا','ندوشن','هرات','بافران','شاهدیه','حمیدیا','بهادران']
+};
+const CATEGORIES=['خودرو و وسایل نقلیه','ملک و مستغلات','زمین و باغ','ماشین‌آلات و تجهیزات صنعتی','کشاورزی و دامداری','مواد غذایی و محصولات کشاورزی','مصالح ساختمانی و آهن‌آلات','مواد اولیه و محصولات پتروشیمی','لوازم خانگی و اداری','کالاهای دیجیتال و تجهیزات الکترونیکی','طلا، جواهر و فلزات گران‌بها','خدمات و تخصص','سهام، حق امتیاز و دارایی‌های تجاری','سایر'];
+const ASSETS=['خودرو سواری','خودرو سنگین و کامیون','موتورسیکلت','ماشین‌آلات راه‌سازی','ماشین‌آلات کشاورزی','ملک مسکونی','ملک تجاری و اداری','زمین مسکونی','زمین کشاورزی و باغ','سوله و کارخانه','آپارتمان','ویلا','طلا و جواهر','ارز و فلزات','مواد غذایی','محصولات کشاورزی','مصالح ساختمانی','آهن‌آلات','مواد پتروشیمی','تجهیزات صنعتی','لوازم خانگی','کالای دیجیتال','خدمات فنی و مهندسی','خدمات حمل‌ونقل','خدمات تبلیغات و بازاریابی','سهام و سهم‌الشرکه','حق امتیاز کسب‌وکار','سایر'];
+const field='mt-2 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 shadow-sm outline-none transition duration-200 placeholder:text-slate-400 hover:border-slate-300 focus:border-amber-500 focus:ring-4 focus:ring-amber-100';
+const label='block text-sm font-bold text-slate-700';
+const card='rounded-3xl border border-slate-200/80 bg-white/90 p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-lg sm:p-6';
+const digit=(v:string)=>v.replace(/[۰-۹]/g,d=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d))).replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+
+function CheckTile({value,selected,onChange}:{value:string;selected:boolean;onChange:(v:string)=>void}) {
+ return <label className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm transition-all duration-200 ${selected?'border-amber-400 bg-amber-50 text-amber-950 shadow-sm':'border-slate-200 bg-white text-slate-700 hover:border-amber-200 hover:bg-amber-50/40'}`}><input type="checkbox" checked={selected} onChange={()=>onChange(value)} className="h-4 w-4 accent-amber-500"/><span>{value}</span></label>;
+}
 
 export default function BarterSubmissionForm() {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState(false);
+ const [busy,setBusy]=useState(false),[error,setError]=useState(''),[success,setSuccess]=useState(false);
+ const [province,setProvince]=useState(''),[city,setCity]=useState(''),[offered,setOffered]=useState<string[]>([]),[wanted,setWanted]=useState<string[]>([]),[step,setStep]=useState(1),[tradeMode,setTradeMode]=useState('');
+ const cities=useMemo(()=>province?[...new Set(CITIES[province]||[])].sort((a,b)=>a.localeCompare(b,'fa')):[],[province]);
+ const toggle=(list:string[],set:(v:string[])=>void,v:string)=>set(list.includes(v)?list.filter(x=>x!==v):[...list,v]);
 
+ async function submit(event:React.FormEvent<HTMLFormElement>) {
+  event.preventDefault();setError('');
+  if(!supabaseConfigured)return setError('اتصال پایگاه داده تنظیم نشده است.');
+  const formElement=event.currentTarget,form=new FormData(formElement),phone=digit(String(form.get('phone')||'')).replace(/\s/g,''),value=digit(String(form.get('estimated_value_toman')||'')).replace(/[^0-9]/g,'');
+  if(!/^09\d{9}$/.test(phone))return setError('شماره موبایل باید ۱۱ رقم و با ۰۹ شروع شود.');
+  if(!province||!city)return setError('لطفاً استان و شهر را انتخاب کنید.');
+  if(!offered.length||!wanted.length)return setError('حداقل یک گزینه برای دارایی قابل تهاتر و مورد درخواستی انتخاب کنید.');
+  setBusy(true);
+  const extra=['روش مبادله: '+tradeMode,'دارایی‌های قابل تهاتر: '+offered.join('، '),'دارایی‌های مورد درخواست: '+wanted.join('، '),'وضعیت دارایی: '+String(form.get('condition')||''),'نوع مالکیت/مدرک: '+String(form.get('ownership')||''),'زمان و شرایط تحویل: '+String(form.get('delivery')||''),'امکان پرداخت مابه‌التفاوت: '+String(form.get('cash_difference')||''),'جزئیات تکمیلی: '+String(form.get('asset_details')||'—')].join('\n');
+  try {
+   const id=crypto.randomUUID();
+   const {error:le}=await supabase.from('barter_listings').insert({id,title:String(form.get('title')).trim(),category:String(form.get('category')),description:String(form.get('description')).trim()+'\n\n'+extra,offered_quantity:form.get('offered_quantity')?Number(form.get('offered_quantity')):null,offered_unit:String(form.get('offered_unit')||'').trim()||null,wanted_items:wanted.join('، ')+'\nتوضیحات: '+String(form.get('wanted_description')||'').trim(),estimated_value_toman:value?Number(value):null,province,city,country:'ایران',status:'pending'});
+   if(le)throw le;
+   const {error:ce}=await supabase.from('barter_listing_contacts').insert({listing_id:id,contact_name:String(form.get('contact_name')).trim(),phone});
+   if(ce)throw ce;
+   setSuccess(true);formElement.reset();setProvince('');setCity('');setOffered([]);setWanted([]);setStep(1);setTradeMode('');
+  } catch(err) {console.error('Barter submission failed:',err);setError(err instanceof Error?err.message:'ثبت پیشنهاد انجام نشد. لطفاً دوباره تلاش کنید.');}
+  finally{setBusy(false);}
+ }
+ if(success)return <div className="relative overflow-hidden rounded-[2rem] border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-8 text-center shadow-xl sm:p-10"><div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-emerald-100/60 blur-3xl"/><CheckCircle2 className="relative mx-auto h-14 w-14 text-emerald-600"/><h3 className="relative mt-4 text-2xl font-black text-emerald-950">پیشنهاد تهاتر شما ثبت شد</h3><p className="relative mx-auto mt-3 max-w-md text-sm leading-8 text-emerald-900/80">آگهی پس از بررسی و تأیید مدیر در بازار تهاتر نمایش داده می‌شود. اطلاعات تماس شما محرمانه می‌ماند.</p><button type="button" onClick={()=>setSuccess(false)} className="relative mt-6 rounded-xl bg-emerald-700 px-6 py-3 font-bold text-white transition hover:bg-emerald-800">ثبت پیشنهاد جدید</button></div>;
 
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError('');
-    if (!supabaseConfigured) return setError('اتصال پایگاه داده تنظیم نشده است.');
-    setBusy(true);
-    const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    const toEnglishDigits = (input: string) => input.replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit))).replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
-    const value = toEnglishDigits(String(form.get('estimated_value_toman') || '')).replace(/[^0-9]/g, '');
-    const phone = toEnglishDigits(String(form.get('phone') || '')).replace(/\s/g, '');
-    try {
-      if (!/^09\d{9}$/.test(phone)) throw new Error('شماره موبایل باید با ۰۹ شروع شود و ۱۱ رقم باشد.');
-      if (value && (!Number.isSafeInteger(Number(value)) || Number(value) < 0)) throw new Error('ارزش تقریبی باید عدد معتبر و کوچک‌تری باشد.');
-      const listingId = crypto.randomUUID();
-      const { error: listingError } = await supabase.from('barter_listings').insert({
-        id: listingId,
-        title: String(form.get('title')).trim(),
-        category: String(form.get('category')),
-        description: String(form.get('description')).trim(),
-        offered_quantity: form.get('offered_quantity') ? Number(form.get('offered_quantity')) : null,
-        offered_unit: String(form.get('offered_unit') || '').trim() || null,
-        wanted_items: String(form.get('wanted_items')).trim(),
-        estimated_value_toman: value ? Number(value) : null,
-        province: String(form.get('province')),
-        city: String(form.get('city')).trim(),
-        country: 'ایران',
-        status: 'pending',
-      });
-      if (listingError) throw listingError;
-
-      const { error: contactError } = await supabase.from('barter_listing_contacts').insert({
-        listing_id: listingId,
-        contact_name: String(form.get('contact_name')).trim(),
-        phone,
-      });
-      if (contactError) throw contactError;
-      setSuccess(true);
-      formElement.reset();
-    } catch (err) {
-      console.error('Barter submission failed:', err);
-      setError(err instanceof Error ? err.message : 'ثبت آگهی انجام نشد. لطفاً دوباره تلاش کنید.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  if (success) return <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-center">
-    <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-    <h3 className="mt-4 text-xl font-bold text-emerald-900">پیشنهاد شما ثبت شد</h3>
-    <p className="mt-2 leading-8 text-emerald-800">پس از بررسی و تأیید، آگهی شما به‌صورت متنی در بازار تهاتر نمایش داده می‌شود. اطلاعات تماس شما عمومی نخواهد شد.</p>
-    <button type="button" onClick={() => setSuccess(false)} className="mt-5 rounded-xl bg-navy-800 px-5 py-3 text-sm font-bold text-white">ثبت پیشنهاد دیگر</button>
-  </div>;
-
-  return <form onSubmit={submit} className="space-y-6">
-    <div className="grid gap-5 md:grid-cols-2">
-      <label className="block text-sm font-semibold">عنوان آگهی *
-        <input name="title" required minLength={3} maxLength={160} className={field + ' mt-2'} placeholder="مثلاً تهاتر ۵ تن برنج با روغن" />
-      </label>
-      <label className="block text-sm font-semibold">دسته‌بندی *
-        <select name="category" required className={field + ' mt-2'}><option value="">انتخاب کنید</option>{CATEGORIES.map(item => <option key={item}>{item}</option>)}</select>
-      </label>
-      <label className="block text-sm font-semibold">کالای قابل عرضه / مقدار
-        <div className="mt-2 flex gap-2"><input name="offered_quantity" type="number" min="0.001" step="any" className={field} placeholder="مقدار" /><input name="offered_unit" maxLength={30} className={field} placeholder="واحد (تن، عدد...)" /></div>
-      </label>
-      <label className="block text-sm font-semibold">ارزش تقریبی کالا (تومان)
-        <input name="estimated_value_toman" inputMode="numeric" pattern="[0-9۰-۹٠-٩,]*" className={field + ' mt-2'} placeholder="مثلاً ۲۵۰۰۰۰۰۰۰" />
-      </label>
-      <label className="block text-sm font-semibold">استان *
-        <select name="province" required className={field + ' mt-2'}><option value="">انتخاب استان</option>{PROVINCES.map(item => <option key={item}>{item}</option>)}</select>
-      </label>
-      <label className="block text-sm font-semibold">شهر *
-        <input name="city" required minLength={2} maxLength={80} className={field + ' mt-2'} placeholder="نام شهر" />
-      </label>
-      <label className="block text-sm font-semibold md:col-span-2">در ازای آن چه کالایی می‌خواهید؟ *
-        <input name="wanted_items" required minLength={3} maxLength={500} className={field + ' mt-2'} placeholder="مثلاً میلگرد، مواد اولیه یا کالای توافقی" />
-      </label>
-      <label className="block text-sm font-semibold md:col-span-2">شرح کالا، کیفیت و شرایط مبادله *
-        <textarea name="description" required minLength={20} maxLength={4000} rows={5} className={field + ' mt-2'} placeholder="مشخصات، کیفیت، زمان و شرایط تحویل را بنویسید..." />
-      </label>
-      <label className="block text-sm font-semibold">نام و نام خانوادگی *
-        <input name="contact_name" required minLength={2} maxLength={100} className={field + ' mt-2'} placeholder="نام مسئول پاسخ‌گو" />
-      </label>
-      <label className="block text-sm font-semibold">شماره موبایل *
-        <input name="phone" required inputMode="numeric" dir="ltr" pattern="[0-9۰-۹٠-٩]{11}" maxLength={11} className={field + ' mt-2 text-left'} placeholder="09123456789" />
-      </label>
-    </div>
-    {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-    <p className="text-xs leading-6 text-muted-foreground">آگهی پس از بررسی مدیر منتشر می‌شود. نام و شماره تماس شما در صفحه عمومی نمایش داده نمی‌شود.</p>
-    <button disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-gold-500 px-8 py-4 font-bold text-navy-950 disabled:opacity-60">{busy && <Loader2 className="h-4 w-4 animate-spin" />}ثبت پیشنهاد تهاتر</button>
-  </form>;
+ return <form onSubmit={submit} className="relative space-y-6">
+  <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 p-6 text-white shadow-xl sm:p-7"><div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-amber-400/20 blur-3xl"/><div className="absolute -bottom-20 right-1/3 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl"/><div className="relative flex items-start justify-between gap-4"><div><span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold text-amber-200"><Sparkles className="h-3.5 w-3.5"/>ثبت هوشمند پیشنهاد</span><h3 className="mt-4 text-2xl font-black sm:text-3xl">دارایی‌ات را به فرصت تبدیل کن</h3><p className="mt-2 max-w-md text-sm leading-7 text-slate-300">نوع دارایی، پیشنهاد معاوضه و شرایط مدنظرت را مشخص کن تا پیشنهاد دقیق‌تری ثبت شود.</p></div><div className="hidden rounded-2xl border border-white/10 bg-white/10 p-4 sm:block"><ClipboardList className="h-9 w-9 text-amber-300"/></div></div><div className="relative mt-7 grid grid-cols-3 gap-2">{['نوع تهاتر','جزئیات پیشنهاد','موقعیت و تماس'].map((n,i)=><div key={n} className="space-y-2"><div className="h-1.5 overflow-hidden rounded-full bg-white/15"><div className={`h-full rounded-full transition-all duration-500 ${step>=i+1?'w-full bg-amber-400':'w-0'}`}/></div><p className={`text-[11px] sm:text-xs ${step===i+1?'font-bold text-amber-200':'text-slate-400'}`}>{i+1}. {n}</p></div>)}</div></div>
+  {step===1&&<section className={card+' animate-in fade-in slide-in-from-bottom-3 duration-500'}><div className="mb-5 flex items-center gap-3"><span className="rounded-2xl bg-amber-100 p-3 text-amber-800"><Wheat className="h-5 w-5"/></span><div><h3 className="text-lg font-black text-slate-900">چه نوع تهاتری مدنظر دارید؟</h3><p className="mt-1 text-xs text-slate-500">روش مبادله و دسته اصلی پیشنهاد را مشخص کنید.</p></div></div><label className={label}>روش مبادله *</label><div className="mt-3 grid gap-3 sm:grid-cols-2">{['کالا با کالا','کالا با ملک یا خودرو','کالا با خدمات','ملک یا خودرو با ملک یا خودرو','دارایی با کالا و خدمات','تهاتر همراه با پرداخت مابه‌التفاوت'].map(x=><label key={x} className={`flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md ${tradeMode===x?'border-amber-400 bg-amber-50 shadow-sm':'border-slate-200 bg-white'}`}><input type="radio" name="trade_mode" value={x} checked={tradeMode===x} onChange={()=>setTradeMode(x)} className="h-4 w-4 accent-amber-500"/><span className="text-sm font-semibold text-slate-800">{x}</span></label>)}</div><label className={label+' mt-6'}>دسته‌بندی اصلی پیشنهاد *</label><select name="category" required className={field}><option value="">انتخاب دسته</option>{CATEGORIES.map(x=><option key={x}>{x}</option>)}</select><div className="mt-6 grid gap-3 sm:grid-cols-3">{[{t:'خودرو و ماشین‌آلات',I:CarFront,d:'سواری، سنگین، صنعتی'},{t:'ملک و زمین',I:Building2,d:'مسکونی، تجاری، زمین'},{t:'کالا و خدمات',I:Wheat,d:'محصول، مواد اولیه، خدمات'}].map(({t,I,d})=><div key={t} className="rounded-2xl bg-slate-50 p-4"><I className="h-6 w-6 text-amber-700"/><p className="mt-2 text-sm font-bold text-slate-800">{t}</p><p className="mt-1 text-xs text-slate-500">{d}</p></div>)}</div></section>}
+  {step===2&&<section className={card+' animate-in fade-in slide-in-from-bottom-3 duration-500'}><div className="mb-5 flex items-center gap-3"><span className="rounded-2xl bg-indigo-50 p-3 text-indigo-700"><ClipboardList className="h-5 w-5"/></span><div><h3 className="text-lg font-black text-slate-900">جزئیات دارایی و معاوضه</h3><p className="mt-1 text-xs text-slate-500">می‌توانید چند گزینه را هم‌زمان انتخاب کنید.</p></div></div><div className="space-y-3"><label className={label}>چه چیزهایی برای تهاتر دارید؟ * <span className="font-normal text-slate-400">(چند انتخابی)</span></label><div className="grid gap-2 sm:grid-cols-2">{ASSETS.map(x=><CheckTile key={x} value={x} selected={offered.includes(x)} onChange={v=>toggle(offered,setOffered,v)}/>)}</div><p className="text-xs text-slate-500">انتخاب‌شده: {offered.length} مورد</p></div><div className="mt-7 space-y-3"><label className={label}>در مقابل چه چیزی می‌خواهید؟ * <span className="font-normal text-slate-400">(چند انتخابی)</span></label><div className="grid gap-2 sm:grid-cols-2">{ASSETS.map(x=><CheckTile key={x} value={x} selected={wanted.includes(x)} onChange={v=>toggle(wanted,setWanted,v)}/>)}</div><p className="text-xs text-slate-500">انتخاب‌شده: {wanted.length} مورد</p></div><div className="mt-7 grid gap-5 sm:grid-cols-2"><label className={label}>عنوان آگهی *<input name="title" required minLength={5} maxLength={160} className={field} placeholder="مثلاً معاوضه آپارتمان با خودرو و مصالح"/></label><label className={label}>وضعیت دارایی<select name="condition" className={field}><option>نو و استفاده‌نشده</option><option>در حد نو</option><option>کارکرده و سالم</option><option>نیازمند تعمیر</option><option>در حال ساخت / تکمیل</option><option>توافقی / متغیر</option></select></label><label className={label}>مقدار دارایی قابل عرضه<input name="offered_quantity" type="number" min="0.001" step="any" className={field} placeholder="مثلاً ۱"/></label><label className={label}>واحد مقدار<input name="offered_unit" maxLength={30} className={field} placeholder="دستگاه، متر، تن، هکتار..."/></label><label className={label}>ارزش تقریبی (تومان)<input name="estimated_value_toman" inputMode="numeric" pattern="[0-9۰-۹٠-٩,]*" className={field} placeholder="مثلاً ۳۵۰۰۰۰۰۰۰۰"/></label><label className={label}>وضعیت مالکیت / مدارک<select name="ownership" className={field}><option>سند یا مدارک کامل</option><option>قولنامه / مبایعه‌نامه</option><option>وکالتی</option><option>در رهن یا دارای محدودیت</option><option>مدارک در حال تکمیل</option><option>نیازمند بررسی و توافق</option></select></label><label className={label+' sm:col-span-2'}>شرح دقیق دارایی، مشخصات و شرایط *<textarea name="description" required minLength={20} maxLength={3000} rows={4} className={field} placeholder="برای خودرو: مدل، سال، کارکرد؛ برای ملک: متراژ، کاربری، سند؛ برای کالا: برند، کیفیت و مقدار..."/></label><label className={label+' sm:col-span-2'}>توضیحات تکمیلی مورد درخواستی<textarea name="wanted_description" maxLength={1200} rows={2} className={field} placeholder="مدل، محدوده قیمت، شهر یا ویژگی‌های موردنظر خود را بنویسید."/></label><label className={label}>شرایط تحویل<select name="delivery" className={field}><option>توافقی</option><option>تحویل فوری</option><option>تحویل در محل دارایی</option><option>تحویل در شهر طرف مقابل</option><option>تحویل مرحله‌ای</option></select></label><label className={label}>پرداخت مابه‌التفاوت<select name="cash_difference" className={field}><option>توافقی</option><option>بدون پرداخت نقدی</option><option>امکان دریافت مابه‌التفاوت</option><option>امکان پرداخت مابه‌التفاوت</option><option>فقط تهاتر کامل</option></select></label><label className={label+' sm:col-span-2'}>جزئیات اختصاصی (اختیاری)<textarea name="asset_details" maxLength={1200} rows={2} className={field} placeholder="مثلاً نوع کاربری ملک، موقعیت زمین یا ظرفیت دستگاه (اطلاعات حساس را درج نکنید)."/></label></div></section>}
+  {step===3&&<section className={card+' animate-in fade-in slide-in-from-bottom-3 duration-500'}><div className="mb-5 flex items-center gap-3"><span className="rounded-2xl bg-emerald-50 p-3 text-emerald-700"><MapPin className="h-5 w-5"/></span><div><h3 className="text-lg font-black text-slate-900">موقعیت و راه ارتباطی</h3><p className="mt-1 text-xs text-slate-500">انتخاب استان، شهر و اطلاعات مسئول پیشنهاد.</p></div></div><div className="grid gap-5 sm:grid-cols-2"><label className={label}>استان محل دارایی *<select required value={province} onChange={e=>{setProvince(e.target.value);setCity('')}} className={field}><option value="">ابتدا استان را انتخاب کنید</option>{PROVINCES.map(x=><option key={x}>{x}</option>)}</select></label><label className={label}>شهر محل دارایی *<select required disabled={!province} value={city} onChange={e=>setCity(e.target.value)} className={field}><option value="">{province?'شهر را انتخاب کنید':'ابتدا استان را انتخاب کنید'}</option>{cities.map(x=><option key={x}>{x}</option>)}</select></label><label className={label}>نام و نام خانوادگی مسئول پاسخ‌گو *<input name="contact_name" required minLength={2} maxLength={100} className={field} placeholder="نام کامل"/></label><label className={label}>شماره موبایل *<input name="phone" required inputMode="numeric" dir="ltr" pattern="[0-9۰-۹٠-٩]{11}" maxLength={11} className={field+' text-left'} placeholder="09123456789"/></label></div><div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4"><div className="flex items-start gap-3"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"/><div><p className="text-sm font-bold text-emerald-900">حریم خصوصی اطلاعات تماس</p><p className="mt-1 text-xs leading-6 text-emerald-800">شماره موبایل و نام شما در آگهی عمومی نمایش داده نمی‌شود و صرفاً برای پیگیری پیشنهاد استفاده خواهد شد. لطفاً اطلاعات محرمانه یا شماره اسناد را در شرح آگهی ننویسید.</p></div></div></div><label className="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl border border-slate-200 p-4 text-sm leading-7 text-slate-700"><input required type="checkbox" className="mt-1 h-4 w-4 accent-amber-500"/><span>اطلاعات واردشده صحیح است و مالک یا نماینده مجاز برای مذاکره درباره دارایی معرفی‌شده هستم. می‌پذیرم انتشار آگهی منوط به بررسی و تأیید کوتاژیار است.</span></label></section>}
+  {error&&<p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-700">{error}</p>}
+  <div className="flex flex-col-reverse justify-between gap-3 sm:flex-row">{step>1?<button type="button" onClick={()=>{setError('');setStep(s=>s-1)}} className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-5 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50"><ArrowRight className="h-4 w-4"/>مرحله قبل</button>:<span/>}{step<3?<button type="button" onClick={()=>{setError('');if(step===1&&!tradeMode)return setError('روش مبادله را انتخاب کنید.');if(step===2&&(!offered.length||!wanted.length))return setError('دارایی قابل عرضه و مورد درخواست را انتخاب کنید.');setStep(s=>s+1)}} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-400 px-7 py-3.5 text-sm font-black text-slate-950 shadow-lg shadow-amber-500/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl">ادامه و تکمیل اطلاعات<ArrowLeft className="h-4 w-4"/></button>:<button type="submit" disabled={busy} className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-emerald-700 to-emerald-600 px-7 py-3.5 text-sm font-black text-white shadow-lg shadow-emerald-700/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60">{busy?<Loader2 className="h-4 w-4 animate-spin"/>:<CheckCircle2 className="h-4 w-4"/>}ثبت نهایی پیشنهاد تهاتر</button>}</div>
+  <p className="text-center text-[11px] leading-6 text-slate-400">ثبت آگهی رایگان است؛ انتشار پس از بررسی انجام می‌شود و ثبت فرم به‌معنای تضمین انجام معامله نیست.</p>
+ </form>;
 }
