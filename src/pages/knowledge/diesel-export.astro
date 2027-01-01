@@ -5,7 +5,7 @@ const title = 'صادرات گازوئیل | خرید، تأمین و شرایط
 const description =
   'راهنمای صادرات گازوئیل؛ بررسی مشخصات فنی، میزان گوگرد، استانداردها، مدارک صادرات، شرایط تأمین، حمل‌ونقل و بررسی اولیه درخواست صادرات گازوئیل در کوتاژیار.';
 
-const articleUrl = 'https://kotajyar.ir/knowledge/diesel-export/';
+const articleUrl = 'https://kotajyar.ir/knowledge/diesel-export';
 
 const faqs = [
   {
@@ -101,14 +101,8 @@ const faqSchema = {
 };
 ---
 
-<Layout title={title} description={description} pathname="/knowledge/diesel-export/">
+<Layout title={title} description={description} pathname="/knowledge/diesel-export/" ogType="article">
   <Fragment slot="head">
-    <link rel="canonical" href={articleUrl} />
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={articleUrl} />
-    <meta property="og:locale" content="fa_IR" />
 
     <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />

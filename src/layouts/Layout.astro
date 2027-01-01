@@ -24,7 +24,7 @@ const seo = buildSeo(Astro.props);
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0E152F" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={seo.ogType} />
     <meta property="og:site_name" content="کوتاژیار | KOTAJYAR" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:title" content={seo.fullTitle} />
@@ -64,6 +64,7 @@ const seo = buildSeo(Astro.props);
         streetAddress: 'خیابان تیلا، پلاک ۹',
       },
     })} />
+    <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
     <a
